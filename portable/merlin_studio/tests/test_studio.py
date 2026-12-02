@@ -430,6 +430,63 @@ class StudioHTTPTests(unittest.TestCase):
         self.assertEqual(status, 200, result)
         return result["result"]
 
+    def test_research_queue_persists_and_checks_provider_bytes(self):
+        import research_queue
+        from contextlib import closing
+
+        route = "/api/research/jobs"
+        self.assertEqual(self.request("GET", route)[0], 503)
+        self.server.research_dir = self.data / "research"
+        self.assertEqual(self.request("GET", route), (200, {"jobs": []}))
+        payload = {"query": "phase retrieval", "source": "crossref", "limit": 2}
+        self.assertEqual(self.request("POST", route, payload, authenticated=False)[0], 403)
+        self.assertEqual(self.request("POST", route, {**payload, "limit": 0})[0], 400)
+        status, receipt = self.request("POST", route, payload)
+        self.assertEqual(status, 201)
+        job = route + "/" + receipt["id"]
+        self.assertEqual(self.request("GET", job)[1]["status"], "queued")
+        evidence = job + "/evidence/crossref"
+        self.assertEqual(self.request("GET", evidence)[0], 404)
+        self.stop_server()
+        self.start_server()
+        self.server.research_dir = self.data / "research"
+        self.assertEqual(self.request("GET", job)[1]["status"], "queued")
+        raw = b'{"message":{"items":[]}}'
+        digest = hashlib.sha256(raw).hexdigest()
+        stop = threading.Event()
+
+        class FixtureSearch:
+            def search(self, query, *, source, limit, capture):
+                capture(source, raw)
+                stop.set()
+                return {"source_response_sha256": {source: digest}}
+
+        with closing(research_queue.open_queue(self.server.research_dir)) as db:
+            research_queue.work(self.server.research_dir, db, FixtureSearch(), stop)
+            self.assertEqual(self.request("GET", job)[1]["evidence_sources"], ["crossref"])
+            self.assertEqual(self.request("GET", evidence), (200, raw.decode()))
+            with db:
+                db.execute("UPDATE research_evidence SET body=?", (b"changed",))
+        self.assertEqual(self.request("GET", evidence)[0], 409)
+        self.request("POST", "/api/settings", {"network_enabled": False})
+        self.assertEqual(self.request("POST", route, payload)[0], 403)
+
+    def test_raw_json_contract_does_not_rewrite_other_replies(self):
+        from engine import JSON_ONLY, normalize_json_response
+
+        self.assertTrue(JSON_ONLY.search("Return exactly one JSON object and nothing else. Use keys a and b."))
+        self.assertTrue(JSON_ONLY.search("Reply with only a JSON array."))
+        self.assertIsNone(JSON_ONLY.search("Show an example JSON object inside a Markdown block."))
+        for content, expected, result in (
+            ('```json\n{"n": 2}\n```', "object", '{"n": 2}'),
+            ('```\n[2, 5]\n```', "array", "[2, 5]"),
+            ('```json\n[1]\n```', "object", '```json\n[1]\n```'),
+            ('```json\n{"n": NaN}\n```', "object", '```json\n{"n": NaN}\n```'),
+            ('Explanation\n```json\n{}\n```', "object", 'Explanation\n```json\n{}\n```'),
+        ):
+            with self.subTest(content=content, expected=expected):
+                self.assertEqual(normalize_json_response(content, expected), result)
+
     def test_offline_command_and_artifact_restore_after_server_restart(self):
         cid = self.conversation()
         rid = self.start_run(cid, "/write notes/a.txt\nretained offline content")
