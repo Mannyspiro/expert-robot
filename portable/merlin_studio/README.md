@@ -124,3 +124,17 @@ python3 -m unittest discover -s tests -p 'test_studio.py' -v
 `VERIFY.py` compares shipped files with `PACKAGE_MANIFEST.json`. For a ZIP, use `python3 VERIFY.py /path/to/package.zip`. Hashes detect changed bytes relative to this manifest; they are not a publisher signature or proof of model quality. User state and optional files added after extraction are outside the extracted-directory verification.
 
 The included integration tests use temporary local state and synthetic model responses. They do not establish live model inference, desktop operation, external-network retrieval, rendered-browser acceptance, or a Windows/macOS/Linux qualification matrix.
+
+## Lean verification
+
+On Linux x86-64, install bubblewrap, zstd, Git, curl, and util-linux. Run
+`bash scripts/merlin/prepare_lean.sh --mathlib` from the repository root and set
+the printed `MERLIN_LEAN_ROOT` and `MERLIN_MATHLIB_PATH` in Studio's environment
+before starting it. Omit `--mathlib` to use core Lean only. Studio reports
+availability and checks supported integer expressions before asking the model.
+
+Use `Lean: ∀ n : Nat, n + 0 = n` to check a proposition, or ask a mathematical
+question and review its proposed formal statement alongside the receipt.
+A receipt covers the exact proposition and its audited axioms. Syntax errors,
+incomplete proofs, nonstandard axiom dependencies and timeouts do not yield
+a verified claim.

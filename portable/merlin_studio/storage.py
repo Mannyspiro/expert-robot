@@ -211,7 +211,7 @@ class Store:
             row = db.execute("SELECT status FROM studio_runs WHERE id=?", (run_id,)).fetchone()
             return row is not None and row[0] in ("running", "waiting_approval")
 
-    def finish(self, run_id, content=None, *, status="completed", error=None):
+    def finish(self, run_id, content=None, *, status="completed", error=None, verification=None):
         if status not in ("completed", "failed", "cancelled"):
             raise ValueError("Invalid terminal status")
         with self.db() as db:
@@ -225,6 +225,8 @@ class Store:
                 self._message(db, row[0], "assistant", content)
             db.execute("UPDATE studio_runs SET status=?,error=?,approval_json=NULL,updated_at=? WHERE id=?",
                        (status, error, now(), run_id))
+            if verification is not None:
+                self._event(db, run_id, "lean_verification", receipt=verification)
             self._event(db, run_id, status, content=error or "Request " + status)
         return True
 
