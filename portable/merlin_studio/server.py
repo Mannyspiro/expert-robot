@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from contextlib import closing
 import hmac
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
@@ -20,11 +21,13 @@ import webbrowser
 from engine import Application
 from storage import identity
 from second_brain import SecondBrainPanel
+import research_queue
 
 ROOT = Path(__file__).resolve().parent
 MAX_BODY = 384 * 1024
 STREAM_WINDOW_SECONDS = 30
 STREAM_WINDOW_BYTES = 2 * 1024 * 1024
+RESEARCH_ROUTE = re.compile(r"/api/research/jobs(?:/([0-9a-f]{32})(?:/evidence/(crossref|arxiv))?)?")
 TERMINAL_STATUSES = frozenset(("completed", "failed", "cancelled", "interrupted"))
 
 
@@ -40,9 +43,10 @@ class StudioServer(ThreadingHTTPServer):
         self.server_name = "127.0.0.1"
         self.server_port = self.server_address[1]
 
-    def __init__(self, address, app, *, second_brain=None):
+    def __init__(self, address, app, *, second_brain=None, research_dir=None):
         self.app = app
         self.second_brain = second_brain
+        self.research_dir = research_dir
         self.session_token = secrets.token_urlsafe(32)
         self.stream_slots = threading.BoundedSemaphore(16)
         self.streams_closed = threading.Event()
@@ -204,6 +208,31 @@ class Handler(BaseHTTPRequestHandler):
             raise ValueError("Request must be a JSON object")
         return value
 
+    def research_get(self, job_id, source):
+        if self.server.research_dir is None:
+            return self.send_data({"error": "Literature research is disabled"}, 503)
+        with closing(research_queue.open_queue(self.server.research_dir)) as db:
+            if source:
+                try:
+                    body = research_queue.read_evidence(db, job_id, source)
+                except ValueError as exc:
+                    return self.send_data({"error": str(exc)}, 409)
+                return self.send_data(body, content_type="application/octet-stream")
+            result = research_queue.get_job(db, job_id) if job_id else {"jobs": research_queue.list_jobs(db)}
+        return self.send_data(result)
+
+    def research_submit(self, value):
+        if self.server.research_dir is None:
+            return self.send_data({"error": "Literature research is disabled"}, 503)
+        if not self.server.app.current_settings()["network_enabled"]:
+            raise PermissionError("Enable network research in Studio Settings to submit a job")
+        if set(value) - {"query", "source", "limit"}:
+            raise ValueError("Unexpected research request fields")
+        with closing(research_queue.open_queue(self.server.research_dir)) as db:
+            job_id = research_queue.submit_job(db, value.get("query"), value.get("source", "all"),
+                                               value.get("limit", 10))
+        return self.send_data({"id": job_id}, 201)
+
     def do_GET(self):
         try:
             self.boundary()
@@ -214,10 +243,14 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_data((ROOT / "web" / "index.html").read_bytes(), content_type="text/html; charset=utf-8")
             if path in ("/second-brain", "/second-brain/"):
                 return self.send_data((ROOT / "web" / "second-brain.html").read_bytes(), content_type="text/html; charset=utf-8")
+            match = RESEARCH_ROUTE.fullmatch(path)
+            if match:
+                return self.research_get(*match.groups())
             if path == "/api/health":
                 return self.send_data({"ready": True, "service": "merlin-studio", "version": "0.2.0"})
             if path == "/api/status":
                 return self.send_data({**app.status(), "session_token": self.server.session_token,
+                                       "research_queue": self.server.research_dir is not None,
                                        "plugin_text_chat": True})
             if path == "/api/resources":
                 self.require_token()
@@ -266,6 +299,8 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_data(actions[action]())
             if path == "/api/conversations":
                 return self.send_data({"conversation": app.store.create_conversation(value.get("title", "New conversation"))}, 201)
+            if path == "/api/research/jobs":
+                return self.research_submit(value)
             if path == "/api/plugin/chat":
                 message = value.get("message")
                 if (set(value) - {"conversation_id", "message"} or not isinstance(message, str)
@@ -315,7 +350,7 @@ class Handler(BaseHTTPRequestHandler):
 
 
 def create_server(host="127.0.0.1", port=0, data_dir=None, *, model_factory=None,
-                  start_bundled=True, second_brain_vault=None, second_brain_import=False):
+                  start_bundled=True, second_brain_vault=None, second_brain_import=False, research_dir=None):
     if host != "127.0.0.1":
         raise ValueError("Studio binds only to 127.0.0.1")
     if type(second_brain_import) is not bool or (second_brain_import and second_brain_vault is None):
@@ -324,7 +359,7 @@ def create_server(host="127.0.0.1", port=0, data_dir=None, *, model_factory=None
     try:
         panel = (SecondBrainPanel(second_brain_vault, app.store, enable_import=second_brain_import)
                  if second_brain_vault is not None else None)
-        return StudioServer((host, port), app, second_brain=panel)
+        return StudioServer((host, port), app, second_brain=panel, research_dir=research_dir)
     except BaseException:
         app.close()
         raise
@@ -339,10 +374,11 @@ def main():
                         help="explicit local Obsidian Markdown folder (read-only by default)")
     parser.add_argument("--second-brain-import", action="store_true",
                         help="EXPERIMENTAL: permit review-confirmed plaintext imports into local registry")
+    parser.add_argument("--research-dir", type=Path, help="enable access to a durable literature queue")
     args = parser.parse_args()
     server = create_server(port=args.port, data_dir=args.data_dir,
                            second_brain_vault=args.second_brain_vault,
-                           second_brain_import=args.second_brain_import)
+                           second_brain_import=args.second_brain_import, research_dir=args.research_dir)
     url = "http://127.0.0.1:" + str(server.server_port) + "/studio/"
     print("Merlin Studio: " + url, flush=True)
     print("Workspace: " + str(server.app.workspace), flush=True)

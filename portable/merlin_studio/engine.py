@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import os
 from pathlib import Path
+import re
 import threading
 import time
 
@@ -38,6 +39,30 @@ DEFAULTS = {"model_url": "", "model_id": "local", "start_bundled_model": True, "
             "max_output_tokens": 2048, "model_timeout_seconds": 45,
             "tool_compatibility": "native"}
 BUNDLED_MODEL_URL = "http://127.0.0.1:8772/v1/chat/completions"
+
+JSON_ONLY = re.compile(
+    r"(?:^|(?<=[.!?\n]))[ \t]*(?:please[ \t]+)?(?:return|reply with|respond with|output)[ \t]+"
+    r"(?:exactly[ \t]+)?(?:(?:one|a|an)[ \t]+)?json(?:[ \t]+(object|array))?"
+    r"[ \t]+(?:only|and nothing else)\b|(?:^|(?<=[.!?\n]))[ \t]*"
+    r"(?:please[ \t]+)?(?:return|reply with|respond with|output)[ \t]+only[ \t]+"
+    r"(?:(?:one|a|an)[ \t]+)?json(?:[ \t]+(object|array))?\b",
+    re.IGNORECASE,
+)
+JSON_FENCE = re.compile(r"```(?:json)?[ \t]*\r?\n(.*?)\r?\n[ \t]*```", re.IGNORECASE | re.DOTALL)
+
+
+def normalize_json_response(content, expected):
+    cleaned = content.strip()
+    fenced = JSON_FENCE.fullmatch(cleaned)
+    candidate = fenced[1].strip() if fenced else cleaned
+    try:
+        value = json.loads(candidate, parse_constant=lambda value: (_ for _ in ()).throw(ValueError(value)))
+    except (ValueError, RecursionError):
+        return content
+    if (expected == "object" and not isinstance(value, dict)) or (expected == "array" and not isinstance(value, list)):
+        return content
+    return candidate
+
 
 
 class Application:
@@ -314,7 +339,11 @@ class Application:
                 return
             conversation = self.store.conversation(self.store.run(run_id)["conversation_id"])
             math_requested = bool(MATH_PROMPT.search(message))
-            messages = [{"role": "system", "content": SYSTEM + ("\n" + MODEL_INSTRUCTION if math_requested else "")}]
+            json_request = JSON_ONLY.search(message)
+            instructions = SYSTEM + ("\n" + MODEL_INSTRUCTION if math_requested else "")
+            if json_request:
+                instructions += "\nThe user requests raw JSON. Omit Markdown fences and explanatory prose."
+            messages = [{"role": "system", "content": instructions}]
             # Keep a bounded recent window while retaining the entire durable conversation.
             history = []
             remaining = 100000
@@ -350,6 +379,8 @@ class Application:
                     nonlocal delta_count
                     if self.cancelled(run_id):
                         raise InterruptedError("Request cancelled")
+                    if json_request:
+                        return
                     # Keep every received character without invoking the large
                     # event preview path, even for one unusually large delta.
                     for offset in range(0, len(content), 8192):
@@ -386,6 +417,9 @@ class Application:
                 messages.append(reply)
                 if not calls:
                     content = reply.get("content") or "The local model returned an empty response."
+                    if json_request:
+                        expected = (json_request[1] or json_request[2] or "").lower()
+                        content = normalize_json_response(content, expected)
                     claims = list(FENCE.finditer(content))
                     if len(claims) == 1:
                         claim = claims[0]

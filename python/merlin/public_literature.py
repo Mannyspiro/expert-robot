@@ -138,7 +138,7 @@ def _crossref(query: str, limit: int, opener: Callable[..., Any], timeout: float
             authors=authors, published=published, abstract=item.get("abstract"),
             url="https://doi.org/" + doi,
         ))
-    return records, sha256(raw).hexdigest()
+    return records, raw
 
 
 def _arxiv(query: str, limit: int, opener: Callable[..., Any], timeout: float):
@@ -172,7 +172,7 @@ def _arxiv(query: str, limit: int, opener: Callable[..., Any], timeout: float):
             abstract=entry.findtext("atom:summary", default=None, namespaces=_NS),
             url=ident,
         ))
-    return records, sha256(raw).hexdigest()
+    return records, raw
 
 
 class PublicLiteratureSearch:
@@ -206,7 +206,8 @@ class PublicLiteratureSearch:
         if wait:
             self.sleeper(wait)
 
-    def search(self, query: str, *, source: str = "all", limit: int = 10) -> dict[str, Any]:
+    def search(self, query: str, *, source: str = "all", limit: int = 10,
+               capture: Callable[[str, bytes], None] | None = None) -> dict[str, Any]:
         query = _bounded_query(query)
         if source not in {"all", "crossref", "arxiv"}:
             raise ValueError("source must be all, crossref, or arxiv")
@@ -215,7 +216,7 @@ class PublicLiteratureSearch:
         cache_key = (source, query.casefold(), limit)
         with _CACHE_LOCK:
             cached = _CACHE.get(cache_key)
-            if cached and self.clock() - cached[0] <= self.cache_ttl_seconds:
+            if capture is None and cached and self.clock() - cached[0] <= self.cache_ttl_seconds:
                 return {**cached[1], "cache": "HIT"}
         selected = ["crossref", "arxiv"] if source == "all" else [source]
         results, errors, hashes = [], [], {}
@@ -223,9 +224,11 @@ class PublicLiteratureSearch:
             try:
                 self._rate_limit(item)
                 fetch = _crossref if item == "crossref" else _arxiv
-                rows, digest = fetch(query, limit, self.opener, self.timeout_seconds)
+                rows, raw = fetch(query, limit, self.opener, self.timeout_seconds)
+                if capture is not None:
+                    capture(item, raw)
                 results.extend(rows)
-                hashes[item] = digest
+                hashes[item] = sha256(raw).hexdigest()
             except (HTTPError, URLError, TimeoutError, OSError, ValueError, RuntimeError, ET.ParseError) as exc:
                 errors.append({"source": item, "error_class": type(exc).__name__})
         # De-duplicate by persistent DOI/arXiv identifier; preserve source provenance.
