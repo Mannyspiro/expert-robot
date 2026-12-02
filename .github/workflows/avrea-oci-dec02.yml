@@ -1,0 +1,71 @@
+name: Merlin Avrea OCI bridge probe
+
+on:
+  push:
+    branches: [ops/avrea-oci-dec02]
+    paths: [.github/workflows/avrea-oci-dec02.yml]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merlin-avrea-dec02-probe
+  cancel-in-progress: false
+
+jobs:
+  submit-probe:
+    if: github.run_attempt == 1
+    runs-on: avrea-ubuntu-latest-2-vcpu
+    timeout-minutes: 10
+    steps:
+      - name: Submit one read-only request to Merlin's OCI gateway
+        shell: bash
+        env:
+          CACE_BRIDGE_SSH_PRIVATE_KEY: ${{ secrets.CACE_BRIDGE_SSH_PRIVATE_KEY }}
+          RAILWAY_SSH_PRIVATE_KEY: ${{ secrets.RAILWAY_SSH_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          scratch=$(mktemp -d)
+          trap 'rm -rf "$scratch"' EXIT
+          bridge_key="${CACE_BRIDGE_SSH_PRIVATE_KEY:-${RAILWAY_SSH_PRIVATE_KEY:-}}"
+          if [[ -z "$bridge_key" ]]; then
+            echo 'The repository has no configured CACE bridge credential.' >&2
+            exit 1
+          fi
+          printf '%s\n' "$bridge_key" > "$scratch/cace.key"
+          unset bridge_key CACE_BRIDGE_SSH_PRIVATE_KEY RAILWAY_SSH_PRIVATE_KEY
+          curl --fail --silent --show-error --max-time 15 https://api.github.com/meta |
+            python3 -c 'import json,sys; print("github.com " + next(key for key in json.load(sys.stdin)["ssh_keys"] if key.startswith("ssh-ed25519 ")))' > "$scratch/known_hosts"
+          work="$scratch/cace"
+          base_ref=refs/heads/merlin/oci-jobs/inventory-ad9e2a8c-a5f5-4949-9cd1-7475773d65d3
+          base_sha=486f88d7bbda39e63e1d5f85992676548d452c0c
+          git init --quiet "$work"
+          git -C "$work" fetch --quiet --depth=1 https://github.com/morganaspim/Cace-app.git "$base_ref"
+          test "$(git -C "$work" rev-parse FETCH_HEAD)" = "$base_sha"
+          request_id=$(python3 -c 'import uuid; print(uuid.uuid4())')
+          branch="merlin/oci-jobs/avrea-$request_id"
+          git -C "$work" switch --quiet -c "$branch" FETCH_HEAD
+          request="merlin/oci-requests/$request_id.json"
+          mkdir -p "$work/merlin/oci-requests"
+          python3 - "$work/$request" "$request_id" <<'PY'
+          import json
+          import sys
+          from datetime import datetime, timezone
+          from pathlib import Path
+
+          request = {
+              "schema": "merlin-oci-job-request-v1",
+              "request_id": sys.argv[2],
+              "operation": "mcp_readonly_probe",
+              "reason": "Avrea GitHub Actions routing check for Merlin Production",
+              "created_at": datetime.now(timezone.utc).isoformat(),
+          }
+          Path(sys.argv[1]).write_text(json.dumps(request, indent=2) + "\n", encoding="utf-8")
+          PY
+          git -C "$work" add -- "$request"
+          git -C "$work" -c user.name='Merlin Avrea bridge' -c user.email='merlin-bridge@users.noreply.github.com' commit --quiet -m 'Request read-only Merlin OCI probe'
+          export GIT_SSH_COMMAND="ssh -i $scratch/cace.key -o IdentitiesOnly=yes -o UserKnownHostsFile=$scratch/known_hosts -o StrictHostKeyChecking=yes -o BatchMode=yes -o ConnectTimeout=15"
+          git -C "$work" push git@github.com:morganaspim/Cace-app.git "HEAD:refs/heads/$branch"
+          echo "CACE branch $branch"
+          echo "Request UUID $request_id"
