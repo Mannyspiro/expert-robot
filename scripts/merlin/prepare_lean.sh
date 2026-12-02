@@ -7,7 +7,7 @@ runtime="${MERLIN_LEAN_RUNTIME:-${XDG_CACHE_HOME:-$HOME/.cache}/merlin/lean}"
 mkdir -p -- "$runtime"
 lean="${MERLIN_LEAN_ROOT:-$runtime/lean-$version-linux}"
 modules=(Mathlib/Tactic/NormNum.lean Mathlib/Tactic/Ring.lean)
-for command in curl tar zstd git unshare bwrap prlimit; do
+for command in curl tar zstd git unshare prlimit "${MERLIN_LEAN_BWRAP:-/usr/bin/bwrap}"; do
     command -v "$command" >/dev/null || { echo "Missing Lean setup dependency: $command" >&2; exit 1; }
 done
 if [[ ! -x "$lean/bin/lean" ]]; then

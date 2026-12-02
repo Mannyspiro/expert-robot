@@ -41,6 +41,7 @@ class LeanVerifier:
     def __init__(self):
         configured = os.environ.get("MERLIN_LEAN_ROOT", "")
         self.root = Path(configured).resolve() if configured else None
+        self.bwrap = Path(os.environ.get("MERLIN_LEAN_BWRAP", "/usr/bin/bwrap")).resolve()
         self.libraries = tuple(Path(p).resolve() for p in
                                os.environ.get("MERLIN_MATHLIB_PATH", "").split(os.pathsep) if p)
         self.mathlib = bool(self.libraries) and all(p.is_dir() for p in self.libraries) and any(
@@ -63,7 +64,7 @@ class LeanVerifier:
             path.write_text(source, encoding="utf-8")
             cmd = [
                 "/usr/bin/unshare", "--user", "--map-root-user", "--net",
-                "/usr/bin/bwrap", "--unshare-user", "--unshare-ipc", "--unshare-pid",
+                str(self.bwrap), "--unshare-user", "--unshare-ipc", "--unshare-pid",
                 "--unshare-uts", "--disable-userns", "--die-with-parent", "--new-session",
                 "--clearenv", "--setenv", "PATH", "/usr/bin", "--ro-bind", "/usr", "/usr",
                 "--symlink", "usr/lib", "/lib", "--symlink", "usr/lib64", "/lib64",
