@@ -7,6 +7,7 @@ from pathlib import Path
 import threading
 import time
 
+from lean_check import FENCE, MATH_PROMPT, MODEL_INSTRUCTION, LeanVerifier, arithmetic
 from model import BundledModel, LocalModel, endpoint_parts
 from storage import Store, bounded_preview, identity
 from tools import ToolSet
@@ -71,6 +72,7 @@ class Application:
         self.core = None
         self.core_state = {"available": False, "healthy": False, "scope": "protocol_only"}
         self._start_core()
+        self.lean = LeanVerifier()
 
     @staticmethod
     def validate_settings(value):
@@ -121,7 +123,8 @@ class Application:
                           "model_id": settings["model_id"], "endpoint": settings["model_url"]},
                 "capabilities": self.tools().capabilities(), "workspace": str(self.workspace),
                 "core_runtime": dict(self.core_state), "max_active_runs": 4,
-                "offline_commands": ["/help", "/resources", "/files", "/read path", "/write path\\ncontent", "/python path", "/fetch https://..."]}
+                "lean": {"available": self.lean.ready, "mathlib": self.lean.mathlib},
+                "offline_commands": ["/help", "/lean", "/resources", "/files", "/read path", "/write path\\ncontent", "/python path", "/fetch https://..."]}
 
     def resources(self):
         process = self.bundled_model.process
@@ -148,12 +151,12 @@ class Application:
                 self.core.close()
                 self.core = None
 
-    def start_run(self, conversation_id, message):
+    def start_run(self, conversation_id, message, *, text_only=False):
         if not self.slots.acquire(blocking=False):
             raise ValueError("Four requests are already active; cancel or wait for one")
         try:
             run_id = self.store.start_run(conversation_id, message)
-            thread = threading.Thread(target=self._work, args=(run_id, message), daemon=True, name="merlin-" + run_id[:8])
+            thread = threading.Thread(target=self._work, args=(run_id, message, text_only), daemon=True, name="merlin-" + run_id[:8])
             with self.threads_lock:
                 self.threads[run_id] = thread
             thread.start()
@@ -232,6 +235,7 @@ class Application:
             return json.dumps(result, ensure_ascii=False, indent=2)
         if command == "/help":
             return ("Merlin Studio is ready. These commands work without a language model:\n\n"
+                    "/lean proposition — check one Lean proposition\n"
                     "/resources — observe memory, storage and device availability\n"
                     "/files [folder] — list workspace files\n/read path — read a text file\n"
                     "/write path followed by a new line and content — save a file\n"
@@ -255,8 +259,46 @@ class Application:
             return result["content"] or "This file is empty."
         return json.dumps(result, ensure_ascii=False, indent=2)
 
-    def _work(self, run_id, message):
+    def _lean_finish(self, run_id, receipt, content=""):
+        status = receipt["status"]
+        statement = receipt.get("proposition", "")
+        if status == "proved" and "value" in receipt:
+            summary = f'{receipt["value"]} (checked by Lean).'
+        elif status == "proved":
+            summary = "Lean proved the formal statement."
+        elif status == "disproved":
+            summary = "Lean disproved the proposed equality by proving its negation."
+        elif status == "assumptions":
+            summary = "Lean found dependencies outside the standard axiom set. The claim is unverified."
+        elif status == "unavailable":
+            summary = "Lean verification is unavailable on this host. The claim is unverified."
+        elif status == "unformalized":
+            summary = "Lean received no single formal proposition. This answer is unverified."
+        elif status == "timed_out":
+            summary = "Lean reached its time limit. The claim is unverified."
+        else:
+            summary = "Lean did not establish the claim. Its truth remains open to this check."
+        statement = statement.replace("`", "")
+        suffix = f"\n\nFormal statement: `{statement}`" if statement else ""
+        if status == "proved" and content:
+            summary = "Lean verified the formal statement below."
+        if receipt.get("diagnostics"):
+            diagnostic = receipt["diagnostics"][0].replace("`", "")
+            suffix += f"\n\nLean reported: `{diagnostic}`"
+        answer = f"{content.rstrip()}\n\n**{summary}**{suffix}" if content else summary + suffix
+        self.store.finish(run_id, answer, verification=receipt)
+
+    def _work(self, run_id, message, text_only=False):
         try:
+            explicit = message.startswith(("/lean ", "Lean:", "lean:"))
+            if explicit:
+                claim = message[6:] if message.startswith("/lean ") else message[5:]
+                self._lean_finish(run_id, self.lean.claim(claim))
+                return
+            numeric = arithmetic(message)
+            if numeric:
+                self._lean_finish(run_id, self.lean.calculate(numeric))
+                return
             if message.startswith("/"):
                 content = self._command(run_id, message)
                 self.store.finish(run_id, content)
@@ -266,10 +308,13 @@ class Application:
             # change cannot widen the authority of an already-active request.
             browser_allowed_run = self.tools().capabilities().get("browser") is True
             if not settings["model_url"]:
+                if text_only:
+                    raise ValueError("Configure the local model in Studio Settings")
                 self.store.finish(run_id, "Merlin Studio is running locally. Connect a local language model in Settings for AI conversation and autonomous tool selection. You can already use /help, /files, /read and /write offline. No model response has been generated.")
                 return
             conversation = self.store.conversation(self.store.run(run_id)["conversation_id"])
-            messages = [{"role": "system", "content": SYSTEM}]
+            math_requested = bool(MATH_PROMPT.search(message))
+            messages = [{"role": "system", "content": SYSTEM + ("\n" + MODEL_INSTRUCTION if math_requested else "")}]
             # Keep a bounded recent window while retaining the entire durable conversation.
             history = []
             remaining = 100000
@@ -293,7 +338,7 @@ class Application:
                 if time.monotonic() > deadline:
                     raise TimeoutError("Agent request exceeded its three-minute work budget")
                 self.store.event(run_id, "model_request", content="Thinking", step=step + 1)
-                available_tools = [] if adapted_read_completed else self.tools().schemas()
+                available_tools = [] if text_only or adapted_read_completed else self.tools().schemas()
                 if not browser_allowed_run:
                     available_tools = [tool for tool in available_tools
                                        if tool["function"]["name"] not in ("browser_open", "browser_read", "browser_status")]
@@ -323,6 +368,8 @@ class Application:
                     raise InterruptedError("Request cancelled")
                 if time.monotonic() >= deadline:
                     raise TimeoutError("Agent work budget expired after the model response")
+                if text_only and (reply.get("tool_calls") or reply.get("_compatibility_adapter")):
+                    raise ValueError("The local model returned a tool request in text-only chat")
                 adapter = reply.pop("_compatibility_adapter", None)
                 if adapter is not None:
                     if adapter != "read_only_json" or settings["tool_compatibility"] != "read_only_json":
@@ -338,7 +385,16 @@ class Application:
                                  tool_call_count=len(calls), streamed=delta_count > 0)
                 messages.append(reply)
                 if not calls:
-                    self.store.finish(run_id, reply.get("content") or "The local model returned an empty response.")
+                    content = reply.get("content") or "The local model returned an empty response."
+                    claims = list(FENCE.finditer(content))
+                    if len(claims) == 1:
+                        claim = claims[0]
+                        self._lean_finish(run_id, self.lean.claim(claim[1], min(8, deadline - time.monotonic())),
+                                          content[:claim.start()] + content[claim.end():])
+                    elif math_requested or claims:
+                        self._lean_finish(run_id, {"status": "unformalized"}, content)
+                    else:
+                        self.store.finish(run_id, content)
                     return
                 if reply.get("content"):
                     self.store.event(run_id, "assistant_note", content=reply["content"])

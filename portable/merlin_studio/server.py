@@ -8,6 +8,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from socketserver import TCPServer
 import json
 import os
+import re
 from pathlib import Path
 import secrets
 import signal
@@ -216,7 +217,8 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/api/health":
                 return self.send_data({"ready": True, "service": "merlin-studio", "version": "0.2.0"})
             if path == "/api/status":
-                return self.send_data({**app.status(), "session_token": self.server.session_token})
+                return self.send_data({**app.status(), "session_token": self.server.session_token,
+                                       "plugin_text_chat": True})
             if path == "/api/resources":
                 self.require_token()
                 return self.send_data(app.resources())
@@ -264,6 +266,18 @@ class Handler(BaseHTTPRequestHandler):
                 return self.send_data(actions[action]())
             if path == "/api/conversations":
                 return self.send_data({"conversation": app.store.create_conversation(value.get("title", "New conversation"))}, 201)
+            if path == "/api/plugin/chat":
+                message = value.get("message")
+                if (set(value) - {"conversation_id", "message"} or not isinstance(message, str)
+                        or not 1 <= len(message.strip()) <= 8000 or message.lstrip().startswith("/")):
+                    raise ValueError("Expected a text-model prompt of 1–8000 characters")
+                conversation_id = value.get("conversation_id")
+                if conversation_id is None:
+                    conversation_id = app.store.create_conversation("New conversation")["id"]
+                elif not isinstance(conversation_id, str) or not re.fullmatch("[0-9a-f]{32}", conversation_id):
+                    raise ValueError("Invalid conversation ID")
+                run_id = app.start_run(conversation_id, message.strip(), text_only=True)
+                return self.send_data({"run_id": run_id, "conversation_id": conversation_id}, 202)
             if path == "/api/chat":
                 return self.send_data({"run_id": app.start_run(value["conversation_id"], value["message"])}, 202)
             if path == "/api/settings":

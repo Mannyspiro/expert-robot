@@ -1,0 +1,60 @@
+name: Merlin Lean verification on Avrea
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+    branches: [research/merlin-xenomath-parallax-loop-20261123]
+    paths:
+      - .github/workflows/merlin-lean-avrea.yml
+      - portable/merlin_studio/**
+      - scripts/merlin/prepare_lean.sh
+
+permissions:
+  contents: read
+
+concurrency:
+  group: merlin-avrea-lean-dec02
+  cancel-in-progress: false
+
+jobs:
+  check:
+    if: >-
+      github.run_attempt == 1 &&
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.head_ref == 'ops/avrea-merlin-lean-dec02' &&
+      (github.event.action == 'opened' ||
+       github.event.before == 'fd6084917c0ec8dbdae60b89058a470c5675fc65')
+    runs-on: avrea-ubuntu-22.04-2-vcpu
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+      - name: Build compatible Bubblewrap from a pinned source commit
+        env:
+          BUBBLEWRAP_REVISION: 9ca3b05ec787acfb4b17bed37db5719fa777834f
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends meson ninja-build libcap-dev zstd
+          source="$RUNNER_TEMP/bwrap-source"
+          git init --quiet "$source"
+          git -C "$source" fetch --quiet --depth=1 https://github.com/containers/bubblewrap.git "$BUBBLEWRAP_REVISION"
+          test "$(git -C "$source" rev-parse FETCH_HEAD)" = "$BUBBLEWRAP_REVISION"
+          git -C "$source" checkout --quiet --detach FETCH_HEAD
+          meson setup "$source/build" "$source" -Dman=disabled -Dtests=false \
+            -Dselinux=disabled -Dbash_completion=disabled -Dzsh_completion=disabled
+          meson compile -C "$source/build" bwrap
+          "$source/build/bwrap" --version
+          printf 'MERLIN_LEAN_BWRAP=%s\n' "$source/build/bwrap" >> "$GITHUB_ENV"
+      - name: Install Lean and the selected Mathlib modules
+        run: |
+          set -o pipefail
+          bash scripts/merlin/prepare_lean.sh --mathlib | tee "$RUNNER_TEMP/merlin-lean-install.log"
+          awk '/^MERLIN_LEAN_ROOT=|^MERLIN_MATHLIB_PATH=/' "$RUNNER_TEMP/merlin-lean-install.log" >> "$GITHUB_ENV"
+      - name: Verify proof receipts through Studio chat
+        env:
+          PYTHONPATH: portable/merlin_studio:python
+        run: python3 -B -m unittest discover -s portable/merlin_studio/tests -p test_lean_verification.py -v
