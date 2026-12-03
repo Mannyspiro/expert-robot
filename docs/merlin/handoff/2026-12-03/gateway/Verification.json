@@ -1,0 +1,24 @@
+{
+  "caddy": "v2.10.2 h1:g/gTYjGMD0dec+UgMw8SnfmJ3I9+M2TdvoRL/Ovu6U8=",
+  "scope": "Local Caddy, loopback TCP relay fixture, and Merlin Studio with a deterministic model fixture",
+  "tls": "TLS 1.3 with X25519MLKEM768",
+  "partial_chat_visible_before_completion": true,
+  "separate_proxy_and_studio_ports": true,
+  "ssh_config_syntax_verified": true,
+  "ssh_end_to_end_verified": false,
+  "production_bridge_text_chat": "Completed",
+  "oci_deployment_verified": false,
+  "http_status": {
+    "anonymous_studio": 401,
+    "anonymous_api": 401,
+    "incorrect_password": 401,
+    "authenticated_studio": 200,
+    "missing_mutation_token": 403,
+    "authenticated_link_navigation": 200,
+    "cross_site_api": 403,
+    "foreign_origin": 403,
+    "null_origin": 403,
+    "authorized_mutation": 201,
+    "authenticated_chat": 202
+  }
+}

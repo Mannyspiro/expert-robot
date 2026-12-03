@@ -1,0 +1,35 @@
+https://{$MERLIN_HOST} {
+	tls {
+		protocols tls1.3
+		curves x25519mlkem768 x25519 secp256r1
+	}
+	@wrong_origin {
+		header Origin *
+		not header Origin https://{$MERLIN_HOST}
+	}
+	@studio_navigation {
+		method GET
+		path / /studio /studio/
+		header Sec-Fetch-Site cross-site
+		header Sec-Fetch-Mode navigate
+		header Sec-Fetch-Dest document
+	}
+
+	route {
+		respond @wrong_origin 403
+		basic_auth {
+			{$MERLIN_USER:merlin} {$MERLIN_PASSWORD_HASH}
+		}
+		# Allow a signed-in user to follow a Studio link. Cross-site API requests stay blocked.
+		request_header @studio_navigation -Sec-Fetch-Site
+		header {
+			Strict-Transport-Security "max-age=31536000"
+			-Server
+		}
+		reverse_proxy 127.0.0.1:{$MERLIN_UPSTREAM_PORT:8771} {
+			header_up Host 127.0.0.1:{$MERLIN_STUDIO_PORT:8771}
+			header_up Origin http://127.0.0.1:{$MERLIN_STUDIO_PORT:8771}
+			header_up -Authorization
+		}
+	}
+}

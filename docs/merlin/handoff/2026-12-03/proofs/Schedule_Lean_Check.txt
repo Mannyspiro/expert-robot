@@ -1,0 +1,5 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'Merlin.Schedule.earliest_optimal' depends on axioms: [propext]
+'Merlin.Schedule.defaultBell' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Merlin.Schedule.defaultGhz' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]
+'Merlin.Schedule.defaultGrover' depends on axioms: [propext, Lean.ofReduceBool, Quot.sound]

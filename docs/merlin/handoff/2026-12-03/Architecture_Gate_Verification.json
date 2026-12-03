@@ -1,0 +1,20 @@
+{
+  "good_change": {
+    "suite": "numeric-verifier-v1",
+    "checks": 15,
+    "same_results": true,
+    "before_compilations": 15,
+    "after_compilations": 3,
+    "minimum_reduction_percent": 20,
+    "approved": true
+  },
+  "no_improvement": {
+    "suite": "numeric-verifier-v1",
+    "checks": 15,
+    "same_results": true,
+    "before_compilations": 3,
+    "after_compilations": 3,
+    "minimum_reduction_percent": 20,
+    "approved": false
+  }
+}

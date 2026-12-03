@@ -1,0 +1,14 @@
+Host merlin-oci
+    HostName gateway.example.invalid
+    User merlin-tunnel
+    IdentityFile /etc/merlin-oci-tunnel/id_ed25519
+    UserKnownHostsFile /etc/merlin-oci-tunnel/known_hosts
+    StrictHostKeyChecking yes
+    BatchMode yes
+    IdentitiesOnly yes
+    ExitOnForwardFailure yes
+    ConnectTimeout 10
+    ServerAliveInterval 20
+    ServerAliveCountMax 3
+    KexAlgorithms mlkem768x25519-sha256
+    RemoteForward 127.0.0.1:18771 127.0.0.1:8771

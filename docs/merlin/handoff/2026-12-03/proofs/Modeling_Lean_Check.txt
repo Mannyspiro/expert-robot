@@ -1,0 +1,10 @@
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+'QuantumPhase.complex_product_norm' depends on axioms: [propext, Quot.sound]
+'QuantumPhase.unit_phase_preserves_norm' depends on axioms: [propext, Quot.sound]
+'MachineWorld.either_touch_alone' does not depend on any axioms
+'MachineWorld.witness_length' does not depend on any axioms
+'MachineWorld.mixed_trail_separates' does not depend on any axioms
+'MachineWorld.every_shorter_trail_agrees' depends on axioms: [propext, Quot.sound]
+'MachineWorld.command_is_its_inverse' does not depend on any axioms
+'MachineWorld.rollback' depends on axioms: [propext]
+'MeshAlgebra.shear_preserves_determinant' depends on axioms: [propext, Quot.sound]
