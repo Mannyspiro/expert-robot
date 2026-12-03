@@ -1,0 +1,486 @@
+{
+  "studio_tests_passed": 60,
+  "gateway": {
+    "caddy": "v2.10.2 h1:g/gTYjGMD0dec+UgMw8SnfmJ3I9+M2TdvoRL/Ovu6U8=",
+    "scope": "Local TLS using Caddy internal CA",
+    "http_status": {
+      "anonymous_studio": 401,
+      "anonymous_api": 401,
+      "incorrect_password": 401,
+      "authenticated_studio": 200,
+      "missing_mutation_token": 403,
+      "authenticated_link_navigation": 200,
+      "cross_site_api": 403,
+      "foreign_origin": 403,
+      "null_origin": 403,
+      "authorized_mutation": 201,
+      "authenticated_chat": 202
+    }
+  },
+  "practice_exercise": "Return 0 below 0 and 100 above 100, and preserve the input in between.",
+  "earlier_curriculum_trials": [
+    {
+      "curriculum": "glyph-review-v1",
+      "models": {
+        "coder": "hermes-3b-coder",
+        "teacher": "hermes-3b-teacher"
+      },
+      "role_model_weights": "Both roles used separate sessions with the same Hermes 3B GGUF.",
+      "candidate_sha256": "e93d3e5dc2d3e9cc44fa244f29a8e1b6170dfe04d9cbef392b6fd008d91d6cd9",
+      "source": "def clip_rate(value):\n    if value < 0:\n        return 0\n    elif value > 100:\n        return 100\n    elif value == 100:\n        return 100\n    else:\n        return value",
+      "generated_test_suggestions": [
+        "✓ clip_rate_test\n    - Test clip_rate(99), clip_rate(100), clip_rate(101)\n    - Verify that the function returns 99 for 99, 100 for 100, and 101 for 101."
+      ],
+      "teacher_review": {
+        "acceptance_checks": [
+          "⊥ clip_rate(0), clip_rate(100), clip_rate(100.01)"
+        ],
+        "findings": [
+          "The clip_rate function does not handle the edge case of 100. It returns 100 when the value is 100, but it should return 100 when the value is exactly 100.",
+          "The function does not handle the edge case of 0. It returns 0 when the value is less than 0, but it should return 0 when the value is exactly 0.",
+          "The function does not have proper indentation. Indentation should be consistent with the Python style guide (PEP 8)."
+        ],
+        "lesson": "The clip_rate function should handle the edge cases of 0 and 100, and it should be properly indented according to PEP 8.",
+        "verdict": "revise"
+      },
+      "bounded_revision_count": 1,
+      "independent_check_method": "Studio's restricted interpreter ran fixed cases without importing the generated module.",
+      "independent_cases_passed": 15,
+      "independent_cases": [
+        {
+          "input": -1,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": -1.0,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 42,
+          "expected": 42,
+          "actual": {
+            "value": 42
+          },
+          "pass": true
+        },
+        {
+          "input": 42.0,
+          "expected": 42.0,
+          "actual": {
+            "value": 42.0
+          },
+          "pass": true
+        },
+        {
+          "input": 101,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": 101.0,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": 0,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 0.01,
+          "expected": 0.01,
+          "actual": {
+            "value": 0.01
+          },
+          "pass": true
+        },
+        {
+          "input": 50.0,
+          "expected": 50.0,
+          "actual": {
+            "value": 50.0
+          },
+          "pass": true
+        },
+        {
+          "input": 99.99,
+          "expected": 99.99,
+          "actual": {
+            "value": 99.99
+          },
+          "pass": true
+        },
+        {
+          "input": 100,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": -5e-324,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 5e-324,
+          "expected": 5e-324,
+          "actual": {
+            "value": 5e-324
+          },
+          "pass": true
+        },
+        {
+          "input": 99.99999999999999,
+          "expected": 99.99999999999999,
+          "actual": {
+            "value": 99.99999999999999
+          },
+          "pass": true
+        },
+        {
+          "input": 100.00000000000001,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        }
+      ],
+      "interpreter_limitation": null,
+      "draft_applied": false
+    },
+    {
+      "curriculum": "glyph-review-v2",
+      "models": {
+        "coder": "hermes-3b-coder",
+        "teacher": "hermes-3b-teacher"
+      },
+      "role_model_weights": "Both roles used separate sessions with the same Hermes 3B GGUF.",
+      "candidate_sha256": "98972d5b26584b1ef681464de262e19929f475bedb78d90395adab09763bd6db",
+      "source": "def clip_rate(value):\n    if value < 0:\n        return 0\n    elif value > 100:\n        return 100\n    else:\n        return value",
+      "generated_test_suggestions": [
+        "clip_rate(-5) should raise ValueError.",
+        "clip_rate(0) should return 0.",
+        "clip_rate(50) should return 50.",
+        "clip_rate(150) should return 100."
+      ],
+      "teacher_review": {
+        "acceptance_checks": [
+          "clip_rate(-5) should raise ValueError."
+        ],
+        "findings": [
+          "clip_rate(-5) should raise ValueError.",
+          "clip_rate(0) should return 0.",
+          "clip_rate(50) should return 50.",
+          "clip_rate(150) should return 100."
+        ],
+        "lesson": "The clip_rate function should raise a ValueError if the input value is less than 0, and return 100 if the value is greater than 100. The function should return the original value otherwise.",
+        "verdict": "revise"
+      },
+      "bounded_revision_count": 1,
+      "independent_check_method": "Studio's restricted interpreter ran fixed cases without importing the generated module.",
+      "independent_cases_passed": 15,
+      "independent_cases": [
+        {
+          "input": -1,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": -1.0,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 42,
+          "expected": 42,
+          "actual": {
+            "value": 42
+          },
+          "pass": true
+        },
+        {
+          "input": 42.0,
+          "expected": 42.0,
+          "actual": {
+            "value": 42.0
+          },
+          "pass": true
+        },
+        {
+          "input": 101,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": 101.0,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": 0,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 0.01,
+          "expected": 0.01,
+          "actual": {
+            "value": 0.01
+          },
+          "pass": true
+        },
+        {
+          "input": 50.0,
+          "expected": 50.0,
+          "actual": {
+            "value": 50.0
+          },
+          "pass": true
+        },
+        {
+          "input": 99.99,
+          "expected": 99.99,
+          "actual": {
+            "value": 99.99
+          },
+          "pass": true
+        },
+        {
+          "input": 100,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        },
+        {
+          "input": -5e-324,
+          "expected": 0,
+          "actual": {
+            "value": 0
+          },
+          "pass": true
+        },
+        {
+          "input": 5e-324,
+          "expected": 5e-324,
+          "actual": {
+            "value": 5e-324
+          },
+          "pass": true
+        },
+        {
+          "input": 99.99999999999999,
+          "expected": 99.99999999999999,
+          "actual": {
+            "value": 99.99999999999999
+          },
+          "pass": true
+        },
+        {
+          "input": 100.00000000000001,
+          "expected": 100,
+          "actual": {
+            "value": 100
+          },
+          "pass": true
+        }
+      ],
+      "interpreter_limitation": null,
+      "draft_applied": false
+    }
+  ],
+  "after_lesson_revision": {
+    "curriculum": "glyph-review-v3",
+    "models": {
+      "coder": "hermes-3b-coder",
+      "teacher": "hermes-3b-teacher"
+    },
+    "role_model_weights": "Both roles used separate sessions with the same Hermes 3B GGUF.",
+    "candidate_sha256": "5b7edbf8ba08c36393233e1021dedf2127869682c1a5ea06f491efd135df8559",
+    "source": "def clip_rate(value):\n    return min(max(value, 0), 100)",
+    "generated_test_suggestions": [
+      "glyph: ≡\n    concrete: 0\n    expected: 0\n    glyph: ≡\n    concrete: 100\n    expected: 100\n    glyph: ⊥\n    concrete: -1\n    expected: -1\n    glyph: ⊥\n    concrete: 101\n    expected: 101\n    glyph: ⊥\n    concrete: 200\n    expected: 100"
+    ],
+    "teacher_review": {
+      "acceptance_checks": [
+        "glyph: ≡\n    concrete: 0\n    expected: 0\n    glyph: ≡\n    concrete: 100\n    expected: 100\n    glyph: ⊥\n    concrete: 101\n    expected: 101\n    glyph: ⊥\n    concrete: 200\n    expected: 100"
+      ],
+      "findings": [
+        "The clip_rate(value) function is not implemented to return the original value when value is between 0 and 100.",
+        "The function does not handle values outside the 0-100 range correctly.",
+        "The function should return the original value when value is between 0 and 100.",
+        "The function should return 100 when value is greater than 100.",
+        "The function should return 0 when value is less than 0."
+      ],
+      "lesson": "The clip_rate(value) function should return the original value when value is between 0 and 100. It should return 100 when value is greater than 100. It should return 0 when value is less than 0.",
+      "verdict": "revise"
+    },
+    "bounded_revision_count": 1,
+    "independent_check_method": "The full AST matched the audited two-call clamp, which ran with only min and max available.",
+    "independent_cases_passed": 15,
+    "independent_cases": [
+      {
+        "input": -1,
+        "expected": 0,
+        "actual": {
+          "value": 0
+        },
+        "pass": true
+      },
+      {
+        "input": -1.0,
+        "expected": 0,
+        "actual": {
+          "value": 0
+        },
+        "pass": true
+      },
+      {
+        "input": 42,
+        "expected": 42,
+        "actual": {
+          "value": 42
+        },
+        "pass": true
+      },
+      {
+        "input": 42.0,
+        "expected": 42.0,
+        "actual": {
+          "value": 42.0
+        },
+        "pass": true
+      },
+      {
+        "input": 101,
+        "expected": 100,
+        "actual": {
+          "value": 100
+        },
+        "pass": true
+      },
+      {
+        "input": 101.0,
+        "expected": 100,
+        "actual": {
+          "value": 100
+        },
+        "pass": true
+      },
+      {
+        "input": 0,
+        "expected": 0,
+        "actual": {
+          "value": 0
+        },
+        "pass": true
+      },
+      {
+        "input": 0.01,
+        "expected": 0.01,
+        "actual": {
+          "value": 0.01
+        },
+        "pass": true
+      },
+      {
+        "input": 50.0,
+        "expected": 50.0,
+        "actual": {
+          "value": 50.0
+        },
+        "pass": true
+      },
+      {
+        "input": 99.99,
+        "expected": 99.99,
+        "actual": {
+          "value": 99.99
+        },
+        "pass": true
+      },
+      {
+        "input": 100,
+        "expected": 100,
+        "actual": {
+          "value": 100
+        },
+        "pass": true
+      },
+      {
+        "input": -5e-324,
+        "expected": 0,
+        "actual": {
+          "value": 0
+        },
+        "pass": true
+      },
+      {
+        "input": 5e-324,
+        "expected": 5e-324,
+        "actual": {
+          "value": 5e-324
+        },
+        "pass": true
+      },
+      {
+        "input": 99.99999999999999,
+        "expected": 99.99999999999999,
+        "actual": {
+          "value": 99.99999999999999
+        },
+        "pass": true
+      },
+      {
+        "input": 100.00000000000001,
+        "expected": 100,
+        "actual": {
+          "value": 100
+        },
+        "pass": true
+      }
+    ],
+    "interpreter_limitation": "Unsupported expression in local verifier",
+    "draft_applied": false
+  },
+  "deployment": "Gateway and Studio qualified locally. OCI was not changed."
+}

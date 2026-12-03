@@ -1,0 +1,17 @@
+{
+  "native_core": true,
+  "local_chat": true,
+  "tool_inventory": true,
+  "quantum_and_printer": true,
+  "local_hermes_draft_and_review": true,
+  "research_provider_status": "complete",
+  "research_source_hash_verified": true,
+  "chat_and_research_persisted_after_restart": true,
+  "browser_pages_checked": [
+    "Studio",
+    "Research",
+    "Improvement"
+  ],
+  "studio_test_count": 57,
+  "live_proactive_model_trial": "Regression detected and Hermes draft attempted. The tested model did not produce a qualifying fix for the live trials. The gate did not count either."
+}
