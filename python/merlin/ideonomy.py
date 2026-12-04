@@ -46,7 +46,14 @@ IDEONOMY_INSTRUCTIONS = (
     "Preserve alternative interpretations and contradictions. Every candidate "
     "must cite one or more supplied source-binding indexes. Do not assert that "
     "a candidate is true, proven, verified or qualified. Distinguish source "
-    "statements from your own hypotheses and identify unresolved questions."
+    "statements from your own hypotheses and identify unresolved questions. "
+    "For a synthesis, propose problem-specific ideas yourself, then examine "
+    "bounded combinations of two through five. Choose both the ideas and "
+    "their number for one shared proof obligation or experiment. Describe "
+    "each idea's necessary role and the baseline, metric, unit and falsifier. "
+    "For a new representation, specify an added operation or a measurable "
+    "cost difference with preparation and per-use work accounted for. "
+    "Report the scope examined and distinguish a proposed gain from a measured gain."
 )
 
 

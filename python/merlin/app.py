@@ -61,6 +61,15 @@ from .virtual_repository_seed import build_repository_seed
 MAX_BODY = 1_000_000
 MAX_ARTIFACT_READ_BYTES = 25 * 1024 * 1024
 MAX_PROXY_RESPONSE = 16_000_000
+MERLIN_RESEARCH_DEFAULT = (
+    "For substantive creative research, propose problem-specific ideas, examine "
+    "a bounded set of combinations of two through five ideas, and choose both "
+    "the ideas and their number for one proof or experiment. Give each idea a "
+    "necessary role. For a new representation, state the invariant, best simple "
+    "baseline, and extra operation or measurable cost difference. Account for "
+    "setup and per-use work, and distinguish a proposal from a checked result. "
+    "Use a short applicability check for straightforward requests."
+)
 
 def _artifact_version_provenance(
     *, artifact_id: str, artifact_kind: str, artifact_schema: str,
@@ -1947,6 +1956,16 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                     if not upstream_payload.get("model"):
                         self._send(503, {"error": "model_name_not_configured"})
                         return
+                    messages = upstream_payload.get("messages")
+                    if isinstance(messages, list):
+                        default = {"role": "system", "content": MERLIN_RESEARCH_DEFAULT}
+                        if (messages and isinstance(messages[0], dict)
+                                and messages[0].get("role") == "system"
+                                and isinstance(messages[0].get("content"), str)):
+                            first = {**messages[0], "content": default["content"] + "\n\n" + messages[0]["content"]}
+                            upstream_payload["messages"] = [first, *messages[1:]]
+                        else:
+                            upstream_payload["messages"] = [default, *messages]
                     upstream_raw = _json_bytes(upstream_payload)
                     headers = {"Content-Type": "application/json", "Accept": "text/event-stream, application/json"}
                     if api_key:

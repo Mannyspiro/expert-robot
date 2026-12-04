@@ -235,12 +235,13 @@ def enumerate_useful_combinations(
     trigger: str,
     problem: str,
     max_size: int = 3,
+    min_size: int = 2,
     max_cost: float = float("inf"),
     limit: int = 64,
 ) -> list[dict[str, Any]]:
     """Return the globally ranked results, retaining the original exhaustive API."""
     return enumerate_combination_report(primitives, compatible_pairs, trigger=trigger,
-        problem=problem, max_size=max_size, max_cost=max_cost, limit=limit)["candidates"]
+        problem=problem, min_size=min_size, max_size=max_size, max_cost=max_cost, limit=limit)["candidates"]
 
 
 def enumerate_combination_report(
@@ -250,6 +251,7 @@ def enumerate_combination_report(
     trigger: str,
     problem: str,
     max_size: int = 3,
+    min_size: int = 2,
     max_cost: float = float("inf"),
     limit: int = 64,
     work_budget: int | None = None,
@@ -259,16 +261,17 @@ def enumerate_combination_report(
 ) -> dict[str, Any]:
     """Rank a deterministic prefix, optionally searching gaps in a named ledger.
 
-    One work unit is a visited primitive pair or triple, including those that
-    fail a filter. Input validation and the at-most-three pair checks per group
-    are separate. Groups follow input order within each size, pairs first.
+    One work unit is a visited group, including those that fail a filter.
+    Input validation and pair checks within each group are separate.
+    Groups follow input order within each size, pairs first.
     With a partial prefix, cheaper eligible groups may remain outside the visit
     budget. The catalogue and compatibility evidence are supplied by the caller.
     """
     if not trigger.strip() or not problem.strip():
         raise ValueError("enumeration requires an explicit trigger and problem")
-    if not 2 <= max_size <= 3 or not 1 <= limit <= 512:
-        raise ValueError("max_size must be 2–3 and limit must be 1–512")
+    if (type(min_size) is not int or type(max_size) is not int
+            or not 2 <= min_size <= max_size <= 5 or not 1 <= limit <= 512):
+        raise ValueError("combination sizes must be 2–5 and limit must be 1–512")
     if isinstance(max_cost, bool) or not isinstance(max_cost, (int, float)) or max_cost < 0 or math.isnan(max_cost):
         raise ValueError("max_cost must be a nonnegative number")
     if work_budget is not None and (type(work_budget) is not int or work_budget < 0):
@@ -280,13 +283,13 @@ def enumerate_combination_report(
             raise ValueError("gap search requires an explicit observed group ledger")
     elif (not isinstance(ledger_ref, str) or not ledger_ref.strip()
             or not isinstance(observed_groups, (set, frozenset))
-            or any(not isinstance(g, frozenset) or not 2 <= len(g) <= 3
+            or any(not isinstance(g, frozenset) or not 2 <= len(g) <= 5
                    or any(not isinstance(name, str) or not name.strip() for name in g) for g in observed_groups)):
-        raise ValueError("gap search requires named source and two- or three-ID ledger entries")
+        raise ValueError("gap search requires a named source and ledger entries with two to five IDs")
     ids = [str(p.get("id", "")) for p in primitives]
     if any(not x for x in ids) or len(ids) != len(set(ids)):
         raise ValueError("primitive IDs must be present and unique")
-    sizes = range(2, max_size + 1)
+    sizes = range(min_size, max_size + 1)
     total = sum(math.comb(len(ids), size) for size in sizes)
     examined = total if work_budget is None else min(total, work_budget)
     counts = {"eligible": 0, "known_filtered": 0}
