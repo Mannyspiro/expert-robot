@@ -17,6 +17,7 @@ from typing import Any, Mapping
 from merlin.artifact_ref import ArtifactRef
 from merlin.project_registry import MerlinRegistry
 from merlin.scientific_loop import (
+    MAX_SYNTHESIS_IDEAS,
     Observation, Prediction, compare_observation, decompose_by_analogy,
     enumerate_useful_combinations, update_plan_from_observations,
 )
@@ -475,8 +476,8 @@ def bounded_ideonomy(plan: dict[str, Any], primitives: tuple[Primitive, ...],
                      result_limit: int = 16,
                      syntheses: tuple[Synthesis, ...] | None = None) -> dict[str, Any]:
     _validated_plan(plan); _text(trigger, "concrete blockage, lacuna or trade-off")
-    if type(max_size) is not int or not 2 <= max_size <= 5:
-        raise ValueError("combination size must be between 2 and 5")
+    if type(max_size) is not int or not 2 <= max_size <= MAX_SYNTHESIS_IDEAS:
+        raise ValueError("combination size must be between 2 and 17")
     if type(examine_limit) is not int or not 1 <= examine_limit <= 4096 or type(result_limit) is not int or not 1 <= result_limit <= 64:
         raise ValueError("bounded examination and output ceilings required")
     _number(max_cost, "estimated-cost ceiling")
@@ -539,14 +540,20 @@ def bounded_ideonomy(plan: dict[str, Any], primitives: tuple[Primitive, ...],
         raise ValueError("primitive catalogue exceeds bounded input ceiling")
     ordered = [primitive_by_id[key] for key in sorted(primitive_by_id)]
     total = sum(math.comb(len(ordered), size) for size in range(2, max_size + 1))
-    groups = (group for size in range(2, max_size + 1) for group in combinations(ordered, size))
-    output = []; examined = 0; missing_synthesis = 0
+    if syntheses is None:
+        groups = (group for size in range(2, max_size + 1) for group in combinations(ordered, size))
+        search_size = total
+    else:
+        # Sparse whole-group proposals are the candidate list. Keep other subsets
+        # in coverage, without letting them consume the synthesis search budget.
+        proposed_ids = sorted((tuple(sorted(ids)) for ids in groups_with_synthesis),
+                              key=lambda ids: (len(ids), ids))
+        groups = (tuple(primitive_by_id[identity] for identity in ids) for ids in proposed_ids)
+        search_size = len(proposed_ids)
+    output = []; examined = 0
     for group in islice(groups, examine_limit):
         examined += 1
         group_ids = frozenset(p.primitive_id for p in group)
-        if syntheses is not None and group_ids not in groups_with_synthesis:
-            missing_synthesis += 1
-            continue
         rows = [{"id": p.primitive_id, "domain": p.domain, "estimated_cost": p.estimated_cost, "status": p.status} for p in group]
         eligible = enumerate_useful_combinations(rows, pairs, trigger=trigger,
             problem=plan["frame"]["question"], min_size=len(group), max_size=len(group), max_cost=max_cost, limit=1)
@@ -576,13 +583,15 @@ def bounded_ideonomy(plan: dict[str, Any], primitives: tuple[Primitive, ...],
         "candidates": output[:result_limit], "coverage": {"total_catalog_combinations": total,
             "examined_combinations": examined, "filtered_examined_combinations": examined - len(output),
             "eligible_examined_combinations": len(output), "eligible_output_omitted": max(0, len(output) - result_limit),
-            "unexamined_combinations": total - examined, "enumeration_complete": total == examined,
+            "unexamined_combinations": search_size - examined, "enumeration_complete": search_size == examined,
             "catalog_scope": "supplied primitives only; not all possible ideas", "ranking_scope": "examined eligible combinations only"},
         "claim_boundary": "A local lacuna or alternative glyph/alien-science analogy is a research hypothesis, not novelty, physical feasibility or proof.",
         "compatibility_status": "caller_declared_not_independently_verified",
         "epistemic_status": "hypothesis_combinations", "qualification": False, "promotion_authority": False}
     if syntheses is not None:
-        result["coverage"]["examined_without_synthesis"] = missing_synthesis
+        result["coverage"]["without_synthesis_proposals"] = total - search_size
+        result["coverage"]["proposed_synthesis_groups"] = search_size
+        result["coverage"]["catalog_scope"] = "explicitly proposed groups only; unproposed subsets counted separately"
         result["provisional_selection"] = ({"combination_id": output[0]["combination_id"],
             "idea_count": len(output[0]["primitive_ids"]),
             "basis": "lowest_declared_cost_then_fewest_ideas_in_examined_groups",
@@ -733,7 +742,7 @@ def research_contract(arguments: dict[str, Any]) -> dict[str, Any]:
         "reasoning_modes": sorted(MODES), "representation_lenses": sorted(REPRESENTATION_LENSES),
         "representation_rule": "Assess applicability explicitly; do not force an irrelevant formalism.",
         "fuzzy_rule": "Fuzzy membership is not probability and cannot soften a hard verification or authorization gate.",
-        "ideonomy_rule": "Propose problem-specific ideas and examine bounded combinations of two through five. "
+        "ideonomy_rule": "Propose problem-specific ideas and examine bounded combinations of two through seventeen. "
             "Choose a group and its size for one shared outcome. Bind each idea to a necessary role and a "
             "shared measurement. Require a baseline, a proposed operation or measurable gain, and an acceptance "
             "test. Report unexamined scope and keep selection provisional until checked.",
@@ -844,7 +853,7 @@ def research_episode_demo(arguments: dict[str, Any]) -> dict[str, Any]:
         "Verify both output voltage and power with the independent closed-form fixture.")
     ideas = bounded_ideonomy(plan, primitives, pairs,
         trigger="Find a small testable bridge between parameter scaling, shared exports and reference checks",
-        max_size=5, syntheses=(synthesis,), result_limit=4, examine_limit=10)
+        max_size=MAX_SYNTHESIS_IDEAS, syntheses=(synthesis,), result_limit=4, examine_limit=10)
     defect = DefectClass("parameter-response-guard", "Change one resistor alone and require output to change",
         "Inputs must affect the computed model; constants/placeholders cannot masquerade as a solver", "hypothesis",
         "A placeholder or stale cache could ignore changed inputs; no such defect is claimed observed in this episode",
