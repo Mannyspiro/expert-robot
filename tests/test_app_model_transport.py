@@ -52,7 +52,7 @@ def capture_handler(store):
         elif isinstance(node, ast.Import) and all(alias.name in modules for alias in node.names):
             selected.append(node)
         elif isinstance(node, ast.Assign) and any(isinstance(t, ast.Name)
-                and t.id in ('MAX_BODY', 'MAX_PROXY_RESPONSE') for t in node.targets):
+                and t.id in ('MAX_BODY', 'MAX_PROXY_RESPONSE', 'MERLIN_RESEARCH_DEFAULT') for t in node.targets):
             selected.append(node)
         elif isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)) and node.name in helpers:
             selected.append(node)
@@ -358,6 +358,19 @@ class AppModelTransportTests(unittest.TestCase):
         opener.open.assert_not_called()
         self.assertEqual(proxy.requests, [])
         self.assertEqual(len(origin.requests), 2)
+
+    def test_chat_includes_the_default_research_workflow(self):
+        origin = self.server()
+        messages = [{'role': 'system', 'content': 'Answer in plain text.'},
+                    {'role': 'user', 'content': MARKER}]
+        reply = self.invoke(payload={'provider': 'local', 'messages': messages},
+                            environment={'MERLIN_MODEL_URL': self.endpoint(origin)})
+        self.assertEqual(reply['statuses'], [200])
+        sent = json.loads(origin.requests[0]['body'])['messages']
+        self.assertEqual(sent, [
+            {'role': 'system', 'content': self.ns['MERLIN_RESEARCH_DEFAULT'] + '\n\nAnswer in plain text.'},
+            messages[1],
+        ])
 
     def test_cloud_success_preserves_allowlist_auth_and_default_tls_constructor(self):
         opener = Mock()
