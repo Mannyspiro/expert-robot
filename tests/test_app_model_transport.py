@@ -44,7 +44,7 @@ def capture_handler(store):
                '_model_response', '_json_bytes', '_append_component_event'}
     modules = {'__future__', 'contextlib', 'hashlib', 'http.client', 'http.server',
                'json', 'os', 're', 'typing', 'urllib.parse', 'urllib.request',
-               'urllib.error', 'time', 'council_runtime'}
+               'urllib.error', 'time', 'council_runtime', 'autonomous_research'}
     selected = []
     for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.module in modules:
@@ -371,6 +371,27 @@ class AppModelTransportTests(unittest.TestCase):
             {'role': 'system', 'content': self.ns['MERLIN_RESEARCH_DEFAULT'] + '\n\nAnswer in plain text.'},
             messages[1],
         ])
+
+    def test_autonomous_chat_runs_the_model_plan_and_reports_a_computed_result(self):
+        plan = {"goal": "Compare periods", "ideas": ["Measure", "Explain"],
+                "steps": [{"mode": "inductive", "action": "measure",
+                           "task": "Check periods", "check": "Read the common multiple"},
+                          {"mode": "deductive", "action": "analyze",
+                           "task": "Explain", "check": "Check divisibility"}]}
+        replies = iter([json.dumps(plan), '{"operation":"lcm","cases":[[6,8]]}',
+                        "24 is divisible by 6 and 8.",
+                        '{"status":"complete","summary":"The measured common period is 24."}'])
+        def reply(_host, _row):
+            return GeneratedResponse(json.dumps({
+                "choices": [{"message": {"content": next(replies)}}]}).encode())
+        with self.fake_transport(reply):
+            result = self.invoke(payload={"provider": "local", "research": True,
+                                          "messages": [{"role": "user", "content": MARKER}]})
+        self.assertEqual(result["statuses"], [200])
+        research = json.loads(result["body"])["research"]
+        self.assertEqual(research["status"], "completed")
+        self.assertEqual(research["steps"][0]["result"]["values"], [24])
+        self.assertEqual(len(self.fake_requests), 4)
 
     def test_cloud_success_preserves_allowlist_auth_and_default_tls_constructor(self):
         opener = Mock()

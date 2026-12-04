@@ -27,6 +27,7 @@ from time import perf_counter
 
 from .council import PERSONAS, build_deliberation_packets
 from .council_runtime import run_local_council, _loopback_endpoint as _parse_loopback_endpoint
+from .autonomous_research import run_research
 from .simulation import MerlinSimulation
 from .telemetry import normalize_event, telemetry_view, record_runtime_event
 from .telemetry_graph import build_telemetry_graph
@@ -62,8 +63,14 @@ MAX_BODY = 1_000_000
 MAX_ARTIFACT_READ_BYTES = 25 * 1024 * 1024
 MAX_PROXY_RESPONSE = 16_000_000
 MERLIN_RESEARCH_DEFAULT = (
-    "For substantive creative research, propose problem-specific ideas, examine "
-    "a bounded set of combinations of two through five ideas, and choose both "
+    "For autonomous research, generate an actionable plan and follow it, taking "
+    "the next step with available tools. Generate hypotheses inductively from "
+    "observations and derive testable predictions deductively. Update the plan "
+    "as results arrive. If blocked, reframe with an analogy, test what it "
+    "preserves and translate back. Repeat while a useful bounded next step "
+    "exists. Use Lean to check formal claims when available and report actual "
+    "verification status. For creative research, propose problem-specific ideas, "
+    "consider bounded combinations of two through seventeen, and choose both "
     "the ideas and their number for one proof or experiment. Give each idea a "
     "necessary role. For a new representation, state the invariant, best simple "
     "baseline, and extra operation or measurable cost difference. Account for "
@@ -1951,6 +1958,9 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                         selected_model = os.environ.get("MERLIN_LOCAL_MODEL", os.environ.get("MERLIN_MODEL_NAME", "")).strip()
                     upstream_payload = dict(data)
                     upstream_payload.pop("provider", None)
+                    autonomous = upstream_payload.pop("research", False)
+                    if type(autonomous) is not bool:
+                        raise ValueError("research must be boolean")
                     if not upstream_payload.get("model"):
                         upstream_payload["model"] = selected_model
                     if not upstream_payload.get("model"):
@@ -1970,6 +1980,36 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                     headers = {"Content-Type": "application/json", "Accept": "text/event-stream, application/json"}
                     if api_key:
                         headers["Authorization"] = "Bearer " + api_key
+                    if autonomous:
+                        goal = next((row.get("content") for row in reversed(messages)
+                                     if isinstance(row, dict) and row.get("role") == "user"), None) if isinstance(messages, list) else None
+                        if not isinstance(goal, str) or not goal.strip() or len(goal) > 12_000:
+                            raise ValueError("autonomous research requires a bounded text goal")
+
+                        def complete(instructions, state, seconds):
+                            payload = {**upstream_payload, "stream": False,
+                                "messages": [*upstream_payload["messages"],
+                                    {"role": "user", "content": instructions + "\n"
+                                     + json.dumps(state, ensure_ascii=False)}]}
+                            with _model_response(endpoint, _json_bytes(payload), headers,
+                                                 timeout=seconds, remote=use_cloud) as result:
+                                body = result.read(MAX_PROXY_RESPONSE + 1)
+                            if len(body) > MAX_PROXY_RESPONSE:
+                                raise ValueError("research response exceeded the provider response limit")
+                            reply = json.loads(body)
+                            try:
+                                return reply["choices"][0]["message"]["content"]
+                            except (TypeError, KeyError, IndexError) as exc:
+                                raise ValueError("malformed research response from provider") from exc
+
+                        result = run_research(complete, goal)
+                        store.append(path, {"research": True}, {"status": result["status"],
+                            "plans": len(result["plans"]), "steps": len(result["steps"])})
+                        self._send(200, {"model": upstream_payload["model"],
+                            "choices": [{"index": 0, "message": {"role": "assistant",
+                                         "content": result["summary"]}}],
+                            "research": result})
+                        return
                     with _model_response(endpoint, upstream_raw, headers, timeout=180,
                                          remote=use_cloud) as response:
                         content_type = response.headers.get("Content-Type", "application/json")

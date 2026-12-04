@@ -228,6 +228,9 @@ def update_plan_from_observations(
     }
 
 
+MAX_SYNTHESIS_IDEAS = 17
+
+
 def enumerate_useful_combinations(
     primitives: Sequence[Mapping[str, Any]],
     compatible_pairs: set[frozenset[str]],
@@ -270,8 +273,8 @@ def enumerate_combination_report(
     if not trigger.strip() or not problem.strip():
         raise ValueError("enumeration requires an explicit trigger and problem")
     if (type(min_size) is not int or type(max_size) is not int
-            or not 2 <= min_size <= max_size <= 5 or not 1 <= limit <= 512):
-        raise ValueError("combination sizes must be 2–5 and limit must be 1–512")
+            or not 2 <= min_size <= max_size <= MAX_SYNTHESIS_IDEAS or not 1 <= limit <= 512):
+        raise ValueError("combination sizes must be 2–17 and limit must be 1–512")
     if isinstance(max_cost, bool) or not isinstance(max_cost, (int, float)) or max_cost < 0 or math.isnan(max_cost):
         raise ValueError("max_cost must be a nonnegative number")
     if work_budget is not None and (type(work_budget) is not int or work_budget < 0):
@@ -283,9 +286,9 @@ def enumerate_combination_report(
             raise ValueError("gap search requires an explicit observed group ledger")
     elif (not isinstance(ledger_ref, str) or not ledger_ref.strip()
             or not isinstance(observed_groups, (set, frozenset))
-            or any(not isinstance(g, frozenset) or not 2 <= len(g) <= 5
+            or any(not isinstance(g, frozenset) or not 2 <= len(g) <= MAX_SYNTHESIS_IDEAS
                    or any(not isinstance(name, str) or not name.strip() for name in g) for g in observed_groups)):
-        raise ValueError("gap search requires a named source and ledger entries with two to five IDs")
+        raise ValueError("gap search requires a named source and ledger entries with two to seventeen IDs")
     ids = [str(p.get("id", "")) for p in primitives]
     if any(not x for x in ids) or len(ids) != len(set(ids)):
         raise ValueError("primitive IDs must be present and unique")

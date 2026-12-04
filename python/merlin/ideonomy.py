@@ -48,7 +48,7 @@ IDEONOMY_INSTRUCTIONS = (
     "a candidate is true, proven, verified or qualified. Distinguish source "
     "statements from your own hypotheses and identify unresolved questions. "
     "For a synthesis, propose problem-specific ideas yourself, then examine "
-    "bounded combinations of two through five. Choose both the ideas and "
+    "bounded combinations of two through seventeen. Choose both the ideas and "
     "their number for one shared proof obligation or experiment. Describe "
     "each idea's necessary role and the baseline, metric, unit and falsifier. "
     "For a new representation, specify an added operation or a measurable "
