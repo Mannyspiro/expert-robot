@@ -61,3 +61,9 @@ All 256 elementary rules were compared at widths 3, 5, and 121 for 71 generation
 3. Supply valid project-scoped Agents API access for saved-definition creation/readback; automatic paid API sessions remain disabled.
 4. Review and deploy compatible source candidates through the existing release process with rollback and measured capability/performance checks.
 5. Verify the private demo's live evidence check as an invited visitor; record actual consent and tool result separately from publication.
+
+## Performance-awareness update — 2026-12-05
+
+The user requires all Merlin work to balance at least capability/quality gains, current storage, RAM/VRAM, active resources, and goal/research cost-benefit. [The standing policy](PERFORMANCE_AWARENESS_20261205.md) covers shared accounting, freshness, effective headroom, cheaper alternatives, marginal value, monitoring overhead, and deployment acceptance. Shared council instructions and all three prepared OpenAI definitions now include identical guidance. In-memory existing council parser/packet construction passed for all three roles; six default roles remain available. No model was called.
+
+This remains advisory policy until actual workers and dispatch paths enforce it. Native status exposes no disk/RAM utilization and reports core_protocol_healthy=false. Do not substitute Cloud measurements or model assertions for production telemetry. Unknown or stale essential measurements defer heavy work/expansion; minimal control/recovery and already bounded authorized public retrieval remain available. No new collector, scheduler, paid inference, cleanup, merge or deployment is implied. The existing daily automation is updated separately and retains its existing schedule and usage limits.
