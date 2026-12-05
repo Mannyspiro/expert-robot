@@ -98,7 +98,7 @@ def _model_call(endpoint: str, model: str, packet: dict[str, Any],
     text = message.get("content")
     if not isinstance(text, str) or not text.strip():
         raise ValueError("local model returned an empty council response")
-    return {
+    result = {
         "persona_id": persona["persona_id"],
         "persona_title": persona["title"],
         "content": text,
@@ -107,29 +107,35 @@ def _model_call(endpoint: str, model: str, packet: dict[str, Any],
         "model": result.get("model") or model,
         "usage": result.get("usage") if isinstance(result.get("usage"), dict) else None,
     }
+    if "research_profile_sha256" in packet:
+        result["research_profile_sha256"] = packet["research_profile_sha256"]
+    return result
 
 
 def run_local_council(question: str, context: str = "", verbosity: str = "lively",
-                      rounds: int = 1, *, visual_specialist_only: bool = False) -> dict[str, Any]:
+                      rounds: int = 1, *, visual_specialist_only: bool = False,
+                      role_ids: list[str] | tuple[str, ...] | None = None) -> dict[str, Any]:
     """Run the research council or a single visual design consultation."""
     if type(rounds) is not int or rounds not in (1, 2):
         raise ValueError("rounds must be 1 or 2")
     if visual_specialist_only and rounds != 1:
+        raise ValueError("a single specialist has no second-round debate partner")
+    packets = build_deliberation_packets(question, context, verbosity,
+        visual_specialist_only=visual_specialist_only, role_ids=role_ids)
+    if len(packets) == 1 and rounds != 1:
         raise ValueError("a single specialist has no second-round debate partner")
     if os.environ.get("MERLIN_MODEL_QUALIFIED") != "1":
         raise RuntimeError("local model is not qualified; council execution is disabled")
     endpoint = os.environ.get("MERLIN_MODEL_URL", "http://127.0.0.1:8080/v1/chat/completions")
     _loopback_endpoint(endpoint)
     model = os.environ.get("MERLIN_MODEL_NAME", "local-model").strip() or "local-model"
-    packets = (build_deliberation_packets(question, context, verbosity, visual_specialist_only=True)
-               if visual_specialist_only else build_deliberation_packets(question, context, verbosity))
     openings = [_model_call(endpoint, model, packet) for packet in packets]
     debates: list[dict[str, Any]] = []
     if rounds == 2:
         for packet in packets:
             others = [row for row in openings if row["persona_id"] != packet["persona"]["persona_id"]]
             debates.append(_model_call(endpoint, model, packet, others))
-    return {
+    transcript = {
         "schema": "merlin-council-transcript/1",
         "provider": "local_openai_compatible",
         "model": model,
@@ -140,3 +146,11 @@ def run_local_council(question: str, context: str = "", verbosity: str = "lively
         "promotion_authorized": False,
         "authority_expansion": False,
     }
+    if role_ids is not None:
+        transcript["selected_role_ids"] = [packet["persona"]["persona_id"] for packet in packets]
+    if "research_profile_sha256" in packets[0]:
+        transcript["research_profile_sha256"] = packets[0]["research_profile_sha256"]
+        transcript["policy_enforcement"] = "prompt_guidance_only"
+        transcript["automatic_dispatch_enabled"] = False
+        transcript["execution_scope"] = "advisory_text_only_no_tool_or_hermes_dispatch"
+    return transcript

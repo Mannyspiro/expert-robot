@@ -12,6 +12,7 @@ from unittest.mock import MagicMock, Mock, patch
 import urllib.request
 
 from merlin import council_runtime
+from merlin import council
 
 
 def model_response(payload):
@@ -144,6 +145,54 @@ class CouncilRuntimeTests(unittest.TestCase):
         self.assertTrue(all("OTHER COUNCIL OPENING POSITIONS" in call for call in calls[6:]))
         self.assertFalse(result["promotion_authorized"])
         self.assertFalse(result["authority_expansion"])
+
+    def test_research_selection_reaches_actual_system_prompt_without_extra_calls(self):
+        server = self.server()
+        raw = council.RESEARCH_PROFILE_PATH.read_bytes()
+        profile = json.loads(raw)
+        with self.configured(self.endpoint(server)):
+            result = council_runtime.run_local_council("Synthetic math question",
+                role_ids=["mathematician"])
+        self.assertEqual(len(server.requests), 1)
+        payload = json.loads(server.requests[0]["body"])
+        system = payload["messages"][0]["content"]
+        self.assertIn(profile["shared_instructions"], system)
+        self.assertIn(profile["agents"][0]["instructions"], system)
+        self.assertIn("monitored_target_not_guaranteed_hard_cap", system)
+        self.assertIn("qualified Titan route", system)
+        self.assertIn("cannot dispatch Hermes", system)
+        self.assertEqual(result["research_profile_sha256"], sha256(raw).hexdigest())
+        self.assertEqual(result["opening_positions"][0]["research_profile_sha256"], sha256(raw).hexdigest())
+        self.assertEqual(result["execution_scope"], "advisory_text_only_no_tool_or_hermes_dispatch")
+        self.assertFalse(result["automatic_dispatch_enabled"])
+        self.assertNotIn("tools", payload)
+
+    def test_selected_cross_examination_is_bounded_and_profile_loaded_once(self):
+        server = self.server()
+        with self.configured(self.endpoint(server)), patch.object(council, "_research_profiles",
+                wraps=council._research_profiles) as loader:
+            result = council_runtime.run_local_council("Synthetic question", rounds=2,
+                role_ids=["rsi_experimenter", "skeptic"])
+        loader.assert_called_once_with()
+        self.assertEqual(result["selected_role_ids"], ["rsi_experimenter", "skeptic"])
+        self.assertEqual(len(server.requests), 4)
+        calls = [json.loads(row["body"])["messages"][1]["content"] for row in server.requests]
+        self.assertTrue(all("OTHER COUNCIL OPENING POSITIONS" not in call for call in calls[:2]))
+        self.assertTrue(all("OTHER COUNCIL OPENING POSITIONS" in call for call in calls[2:]))
+        self.assertIn('"persona_id": "skeptic"', calls[2])
+        self.assertNotIn('"persona_id": "rsi_experimenter"', calls[2])
+
+    def test_invalid_selection_and_singleton_debate_fail_before_transport(self):
+        with self.configured("http://127.0.0.1:8080/v1/chat/completions"), \
+                patch.object(council_runtime, "HTTPConnection") as connection:
+            for roles in ([], "mathematician", ["unknown"], ["skeptic", "skeptic"], [None]):
+                with self.subTest(roles=roles), self.assertRaises(ValueError):
+                    council_runtime.run_local_council("Synthetic question", role_ids=roles)
+            with self.assertRaises(ValueError):
+                council_runtime.run_local_council("Synthetic question", role_ids=["mathematician"], rounds=2)
+            with self.assertRaises(ValueError):
+                council_runtime.run_local_council("Synthetic question", role_ids=["skeptic"], visual_specialist_only=True)
+        connection.assert_not_called()
 
     def test_remote_endpoint_is_rejected(self):
         with self.configured("https://provider.example/v1/chat/completions"):
