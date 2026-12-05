@@ -1,0 +1,15 @@
+{
+  "schema": "merlin-demo-library/1",
+  "updated": "2026-12-05",
+  "scope": "Curated public/synthetic work from this demo and its research; not a complete Merlin archive.",
+  "assets": [
+    {"url":"/media/stem-memory-1be3a5fd.mp4","mime":"video/mp4","bytes":408628,"sha256":"1be3a5fd82bd8ba081d191564fc5699bdc02710ca3dd6df066b22e7dbb3aee62"},
+    {"url":"/media/stem-verdict.png","mime":"image/png","bytes":198065,"sha256":"630b436fb9c8e78ab7da54b85bcd1d9e32252a6fdfc886f215866ff2d17303cf"}
+  ],
+  "items": [
+    {"id":"memory-film-r5","kind":"video","title":"Less history, same result","summary":"A recorded four-scene STEM study of cellular automata, memory and scientific limits.","date":"2026-12-05","status":"Draft recording","details":"32 seconds · 720p · 399 KiB · silent","url":"/media/stem-memory-1be3a5fd.mp4","poster":"/media/stem-verdict.png","classification":"public_synthetic","provenance":"Canvas-only recording, revision 5. Prepared scenes with browser-computed results; no desktop or microphone capture.","review":"Full decoding and sampled-frame review passed. Independent review remains draft: motion and reading pace were not fully assessed. No live agent orchestration is claimed."},
+    {"id":"memory-director","kind":"animation","title":"The research director","summary":"Replay the prepared scene sequence or move through it at your own pace.","date":"2026-12-05","status":"Interactive animation","details":"4 scenes · browser rendering · no model calls","url":"#director-title","classification":"public_synthetic","provenance":"Versioned demo scene source; public citation evidence and bounded integer experiments.","review":"Prepared orchestration, not a live conversation among agents."},
+    {"id":"math-worlds","kind":"interactive","title":"Math Worlds: four local rules","summary":"Change the rule and observe how a single seed produces a different world.","date":"2026-12-05","status":"Interactive experiment","details":"121 cells · up to 71 generations","url":"#math-worlds","classification":"public_synthetic","provenance":"Existing elementary cellular-automaton experiment with periodic boundaries.","review":"Finite computations and logical storage counts; no physical device or general theorem is claimed."},
+    {"id":"diffusion-shortcut","kind":"research","title":"Skip steps by changing representation","summary":"A Fourier shortcut preserved the final diffusion state while trading time against memory.","date":"2026-12-05","status":"Reproducible research","details":"163× in one Python workload · slower for one step","url":"https://github.com/Mannyspiro/expert-robot/tree/codex/simulation-efficiency-research-20261205/docs/research/simulation-efficiency-20261205","classification":"public_synthetic","provenance":"Original bounded CPU experiment, source code, measured results and public-source ledger.","review":"4,096 steps, 256 cells: 0.475 ms versus 77.607 ms. About 2.5× traced Python memory. Restricted assumptions and deliberate failing control retained; not a tuned production solver comparison."}
+  ]
+}
