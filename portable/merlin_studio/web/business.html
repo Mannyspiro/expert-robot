@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Business dashboard · Merlin Studio</title>
+<style>
+:root{color-scheme:dark;background:#0d1421;color:#eff5ff;font:16px system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:auto;padding:24px 16px 48px;max-width:1080px}
+a{color:#a4d8ff}h1{margin:.6em 0 .2em;font-size:clamp(1.65rem,5vw,2.7rem)}
+h2{margin:.1em 0 .65em;font-size:1.2rem}p{line-height:1.5}small,.sub{color:#becee2}
+.sample{background:#292326;color:#ffe19c;padding:10px 14px;border-left:4px solid #eec966;border-radius:5px}
+select,input,button{font:inherit;background:#151f32;color:inherit;border:1px solid #7890ab;border-radius:7px;padding:8px;max-width:100%;min-height:42px}
+button{cursor:pointer}button.primary{background:#93d6ff;color:#102132;font-weight:700;border:none}
+button:disabled{opacity:.6;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #bfe4ff;outline-offset:2px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(136px,1fr));gap:10px;margin:20px 0}
+.card,.section{border:1px solid #3b506b;background:#17243a;border-radius:12px;padding:13px}
+.card strong{display:block;font-size:1.8rem}.section{margin:14px 0}
+form{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));align-items:end}
+label{display:grid;gap:5px}label.scope{display:inline-grid;margin:0 15px 6px 0}
+.tasks{padding:0;list-style:none}
+.tasks li{padding:12px 0;border-top:1px solid #3b506b;display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between}
+.tasktext{min-width:min(230px,100%);overflow-wrap:anywhere}.tasktext small{display:block}
+.table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+.table th,.table td{text-align:left;border-bottom:1px solid #3b506b;padding:5px 8px}
+.controls{display:flex;flex-wrap:wrap;gap:8px}.alert{color:#ffde9d}.good{color:#b5ffd5}
+</style>
+</head>
+<body>
+<a href="/studio/">← Back to Merlin Studio</a>
+<h1>Business dashboard</h1>
+<p class="sample"><strong>Sample only.</strong> Use fictional task titles. No real client, participant, or financial records.</p>
+<label class="scope">Workspace<select id="workspace"><option value="business-demo">Business sample</option><option value="nonprofit-demo">Nonprofit sample</option></select></label>
+<button id="refresh" type="button">Refresh</button>
+<p id="source" class="sub">Local sample tasks. No external notifications.</p>
+<section class="metrics" aria-label="Task metrics" id="metrics"></section>
+<section class="section">
+<h2>Add a sample task</h2>
+<form id="create">
+<label>Task name<input id="title" required maxlength="160" placeholder="Example: Review sample invoice"></label>
+<label>Deadline (optional)<input type="datetime-local" id="due"></label>
+<label>Remind me in Studio (optional)<input type="datetime-local" id="remind"></label>
+<button class="primary" type="submit" id="save">Add task</button>
+</form>
+<p class="sub">Times use your browser's local time. Reminders appear here when the dashboard opens or refreshes. They are not sent by text, email, or push.</p>
+</section>
+<section class="section">
+<h2>Tasks and reminders</h2>
+<p id="message" role="status"></p>
+<ul class="tasks" id="tasks"></ul>
+</section>
+<section class="section">
+<h2>Task activity over the last 7 days</h2>
+<table class="table"><thead><tr><th scope="col">Date (UTC)</th><th scope="col">Added</th><th scope="col">Completed</th></tr></thead>
+<tbody id="activity"></tbody></table>
+</section>
+<section class="section">
+<h2>Get the dashboard totals in Merlin chat</h2>
+<p>In a Studio conversation, enter <code id="command">/business business-demo</code>. This command reads only the counts. It does not send task titles to a language model or make changes.</p>
+</section>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const fields={open:"Open",overdue:"Overdue",due_next_7_days:"Due within 7 days",completed:"Completed",reminders_due:"Reminders due"};
+let revision=0, busy=false, retry=null;
+const current=()=>$("workspace").value;
+const stamp=value=>value?new Date(value).toLocaleString():null;
+function toUTC(value){
+  if(!value)return null;
+  const date=new Date(value);
+  if(!Number.isFinite(date.getTime()))throw Error("Choose a valid date and time.");
+  return date.toISOString().replace(".000Z","Z");
+}
+function notice(text,error=false){$("message").className=error?"alert":"good";$("message").textContent=text}
+async function api(url,options){
+  const r=await fetch(url,{cache:"no-store",...options});
+  const data=await r.json();
+  if(!r.ok)throw Error(data.error || "Request failed");
+  return data;
+}
+function node(tag,text){const el=document.createElement(tag);if(text!==undefined)el.textContent=text;return el}
+function show(data){
+  $("source").textContent="Source: local sample tasks. Updated "+stamp(data.as_of)+". No external notifications.";
+  $("command").textContent="/business "+data.workspace;
+  $("metrics").replaceChildren(...Object.entries(fields).map(([key,label])=>{
+    const el=node("div");el.className="card";el.append(node("strong",String(data.metrics[key])),node("span",label));return el;
+  }));
+  $("activity").replaceChildren(...data.activity_7_days.map(day=>{
+    const row=node("tr"); for(const value of [day.date,day.added,day.completed])row.append(node("td",String(value)));return row;
+  }));
+  const contents=data.tasks.map(task=>{
+    const li=node("li"), text=node("div"), buttons=node("div");
+    text.className="tasktext";buttons.className="controls";
+    text.append(node("strong",task.title));
+    const parts=[task.completed?"Completed":task.overdue?"Overdue":"Open"];
+    if(task.due_at)parts.push("Deadline: "+stamp(task.due_at));
+    if(task.remind_at)parts.push("Reminder: "+stamp(task.remind_at));
+    if(task.reminder_acknowledged)parts.push("Reminder acknowledged");
+    text.append(node("small",parts.join(" · ")));
+    if(task.reminder_due){const note=node("small","Reminder due");note.className="alert";text.append(note)}
+    function action(label,name){const b=node("button",label);b.type="button";b.disabled=busy;b.addEventListener("click",()=>mutate({action:name,workspace:data.workspace,id:task.id}));buttons.append(b)}
+    if(task.reminder_due)action("Acknowledge reminder","acknowledge");
+    if(!task.completed)action("Mark complete","complete");
+    li.append(text,buttons);return li;
+  });
+  $("tasks").replaceChildren(...(contents.length?contents:[node("li","No tasks yet. Add a fictional task above.")]));
+}
+async function refresh(){
+  const scope=current(), ticket=++revision;
+  try{const data=await api("/api/business?workspace="+encodeURIComponent(scope));
+    if(ticket===revision&&scope===current())show(data);
+  }catch(e){if(ticket===revision){$("source").textContent="Dashboard unavailable. Refresh to try again.";notice(e.message,true)}}
+}
+async function mutate(payload){
+  if(busy)return;
+  busy=true;$("workspace").disabled=true;$("save").disabled=true;
+  try{
+    const {session_token}=await api("/api/status");
+    await api("/api/business/tasks",{method:"POST",headers:{"Content-Type":"application/json","X-Merlin-Token":session_token},body:JSON.stringify(payload)});
+    if(payload.action==="create"){$("create").reset();retry=null}
+    notice(payload.action==="create"?"Sample task saved.":payload.action==="complete"?"Task marked complete.":"Reminder acknowledged.");
+  }catch(e){notice(e.message,true)}
+  finally{busy=false;$("workspace").disabled=false;$("save").disabled=false;await refresh()}
+}
+$("create").addEventListener("submit",event=>{
+  event.preventDefault();
+  try{
+    const payload={action:"create",workspace:current(),title:$("title").value,due_at:toUTC($("due").value),remind_at:toUTC($("remind").value)};
+    const key=JSON.stringify(payload);
+    if(!retry||retry.key!==key)retry={key,id:crypto.randomUUID().replaceAll("-","")};
+    mutate({...payload,id:retry.id});
+  }catch(e){notice(e.message,true)}
+});
+$("workspace").addEventListener("change",()=>{
+  notice("");$("metrics").replaceChildren();$("tasks").replaceChildren();$("activity").replaceChildren();
+  $("source").textContent="Loading the selected sample workspace…";
+  $("command").textContent="/business "+current();refresh();
+});
+$("refresh").addEventListener("click",refresh);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)refresh()});
+refresh();setInterval(()=>{if(!document.hidden&&!busy)refresh()},15000);
+</script>
+</body>
+</html>

@@ -7,6 +7,7 @@ from pathlib import Path
 import threading
 import time
 
+from business import BusinessDemo
 from model import BundledModel, LocalModel, endpoint_parts
 from storage import Store, bounded_preview, identity
 from tools import ToolSet
@@ -33,10 +34,11 @@ DEFAULTS = {"model_url": "", "model_id": "local", "network_enabled": True,
 
 
 class Application:
-    def __init__(self, root, data_dir, *, model_factory=None, start_bundled=True):
+    def __init__(self, root, data_dir, *, model_factory=None, start_bundled=True, business_demo=False):
         self.root = Path(root).resolve()
         self.store = Store(data_dir)
         self.store.recover_interrupted()
+        self.business = BusinessDemo(self.store.root) if business_demo else None
         self.workspace = self.store.root / "workspace"
         self.settings_lock = threading.RLock()
         self.settings = {**DEFAULTS, **self.store.settings()}
@@ -105,8 +107,8 @@ class Application:
                 "model": {"configured": bool(settings["model_url"]), "reachable": self.probe_result.get("reachable", False),
                           "model_id": settings["model_id"], "endpoint": settings["model_url"]},
                 "capabilities": self.tools().capabilities(), "workspace": str(self.workspace),
-                "core_runtime": dict(self.core_state), "max_active_runs": 4,
-                "offline_commands": ["/help", "/files", "/read path", "/write path\\ncontent", "/python path", "/fetch https://..."]}
+                "core_runtime": dict(self.core_state), "business_demo": self.business is not None, "max_active_runs": 4,
+                "offline_commands": ["/help", "/files", "/read path", "/write path\\ncontent", "/python path", "/fetch https://..."] + (["/business business-demo", "/business nonprofit-demo"] if self.business else [])}
 
     def _start_core(self):
         binary = self.root / "bin" / ("expert_robot_runtime.exe" if os.name == "nt" else "expert_robot_runtime")
@@ -196,6 +198,15 @@ class Application:
 
     def _command(self, run_id, message):
         command, _, argument = message.partition(" ")
+        if command == "/business":
+            if not self.business:
+                raise ValueError("Business demo is disabled")
+            report = self.business.snapshot(argument.strip() or "business-demo", aggregate=True)
+            m = report["metrics"]
+            return (f"Sample data only ({report['workspace']}, as of {report['as_of']}). "
+                    f"{m['open']} open, {m['overdue']} overdue, {m['due_next_7_days']} due within 7 days, "
+                    f"{m['completed']} complete, {m['reminders_due']} reminders due. "
+                    "Source: local sample tasks. No external notifications are sent.")
         if command == "/help":
             return ("Merlin Studio is ready. These commands work without a language model:\n\n"
                     "/files [folder] — list workspace files\n/read path — read a text file\n"
