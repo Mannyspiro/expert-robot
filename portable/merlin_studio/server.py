@@ -113,6 +113,13 @@ class Handler(BaseHTTPRequestHandler):
             if path == "/studio/security":
                 return self.send_data(render_snapshot(self.server.security_snapshot).encode("utf-8"),
                                       content_type="text/html; charset=utf-8")
+            if path == "/studio/business" and app.business:
+                return self.send_data((ROOT / "web" / "business.html").read_bytes(), content_type="text/html; charset=utf-8")
+            if path == "/api/business" and app.business:
+                query = urllib.parse.parse_qs(url.query, keep_blank_values=True)
+                if set(query) != {"workspace"} or len(query["workspace"]) != 1:
+                    raise ValueError("Choose one workspace")
+                return self.send_data(app.business.snapshot(query["workspace"][0]))
             if path == "/api/health":
                 return self.send_data({"ready": True, "service": "merlin-studio", "version": "0.2.0"})
             if path == "/api/status":
@@ -139,6 +146,9 @@ class Handler(BaseHTTPRequestHandler):
             value = self.read_json()
             path = urllib.parse.urlsplit(self.path).path
             app = self.server.app
+            if path == "/api/business/tasks" and app.business:
+                app.business.change(value)
+                return self.send_data({"saved": True, "data_mode": "sample_only"})
             if path == "/api/conversations":
                 return self.send_data({"conversation": app.store.create_conversation(value.get("title", "New conversation"))}, 201)
             if path == "/api/chat":
@@ -173,11 +183,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_data({"error": str(exc)[:1200], "error_type": type(exc).__name__}, status)
 
 
-def create_server(host="127.0.0.1", port=0, data_dir=None, *, model_factory=None, start_bundled=True, security_report=None):
+def create_server(host="127.0.0.1", port=0, data_dir=None, *, model_factory=None, start_bundled=True, security_report=None, business_demo=False):
     if host != "127.0.0.1":
         raise ValueError("Studio binds only to 127.0.0.1")
     snapshot = load_snapshot(security_report) if security_report is not None else None
-    app = Application(ROOT, data_dir or ROOT / "data", model_factory=model_factory, start_bundled=start_bundled)
+    app = Application(ROOT, data_dir or ROOT / "data", model_factory=model_factory, start_bundled=start_bundled, business_demo=business_demo)
     try:
         return StudioServer((host, port), app, snapshot)
     except BaseException:
@@ -191,8 +201,9 @@ def main():
     parser.add_argument("--data-dir", type=Path, default=Path(os.environ.get("MERLIN_DATA_DIR", str(ROOT / "data"))))
     parser.add_argument("--open", action="store_true", help="Open Studio in the default web browser")
     parser.add_argument("--security-report", type=Path, help="Optional trusted host synthetic security summary (read once at startup)")
+    parser.add_argument("--business-demo", action="store_true", help="Enable the local sample-only business workspace")
     args = parser.parse_args()
-    server = create_server(port=args.port, data_dir=args.data_dir, security_report=args.security_report)
+    server = create_server(port=args.port, data_dir=args.data_dir, security_report=args.security_report, business_demo=args.business_demo)
     url = "http://127.0.0.1:" + str(server.server_port) + "/studio/"
     print("Merlin Studio: " + url, flush=True)
     print("Workspace: " + str(server.app.workspace), flush=True)

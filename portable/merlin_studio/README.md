@@ -96,3 +96,23 @@ The included integration tests use temporary local state and synthetic model res
 ### Optional synthetic security review
 
 Studio includes a read-only Security review page. By default it shows that no report is configured. A trusted local operator may start the server with `--security-report PATH` pointing at a host-exported `merlin-studio-security-summary/1` JSON file. The file is read once during startup and contains only synthetic counts, recent incident categories, and the source-reported anchor status. Keep it outside the model workspace and do not include keys, raw logs, client records, or signing identities. Restart Studio with a newly exported summary to refresh. Studio validates the shape and bounds of the snapshot; it does not independently verify the host's cryptographic evidence, run ARTEX, or authorize actions. No network provider, model, or signing key is needed.
+
+### Optional business dashboard (sample only)
+
+Launch Studio with `python3 server.py --business-demo` from the Studio directory
+(or pass `--business-demo` through the local launcher when supported). Open
+`http://127.0.0.1:8771/studio/business`. The dashboard is disabled by default.
+Choose the business or nonprofit sample workspace, add a fictional task, set
+an optional deadline and reminder, acknowledge reminders, and mark work complete.
+The five counters and seven-day activity table are calculated from local tasks in that workspace, not
+accounting or client records. The browser shows overdue tasks and due reminders
+on open and refresh, including after restart. Nothing is sent when Studio is closed;
+there is no email, SMS, push, or external scheduler.
+
+The Studio chat command `/business business-demo` (or `/business nonprofit-demo`)
+returns aggregate counts without calling a model. The sample database is separate
+from the chat database and the workspace file browser. There is no ingestion,
+financial KPI support, public hosting, or live-data switch. Do not enter real
+participant, customer, or financial data. Loopback access moves no authority to
+a hosted system. A real deployment requires authenticated roles, organization
+scoping, audited data access and a verified backup/restore and notification design.
