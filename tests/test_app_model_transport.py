@@ -26,6 +26,7 @@ import urllib.request
 from merlin.event_outbox import LeaseConflict
 from merlin.learning_research_api import LearningResearchAPI
 from merlin.telemetry import normalize_event
+from merlin import council, council_runtime
 
 
 APP_SOURCE = Path(os.environ.get('MERLIN_APP_TRANSPORT_TEST_SOURCE',
@@ -44,7 +45,7 @@ def capture_handler(store):
                '_model_response', '_json_bytes', '_append_component_event'}
     modules = {'__future__', 'contextlib', 'hashlib', 'http.client', 'http.server',
                'json', 'os', 're', 'typing', 'urllib.parse', 'urllib.request',
-               'urllib.error', 'time', 'council_runtime'}
+               'urllib.error', 'time', 'council_runtime', 'council'}
     selected = []
     for node in tree.body:
         if isinstance(node, ast.ImportFrom) and node.module in modules:
@@ -179,6 +180,73 @@ class AppModelTransportTests(unittest.TestCase):
             'actual_local_requests': self.local_requests, 'synthetic_https_or_mock_requests': self.fake_requests,
             'api_replies': self.api_replies, 'real_tls_performed': False,
             'external_endpoint_contacted': False, 'real_model_called': False})
+
+    def test_council_prepare_selection_and_actual_role_count(self):
+        reply = self.invoke('/api/council/prepare', {'question': MARKER,
+            'role_ids': ['rsi_idea_generator', 'mathematician']})
+        self.assertEqual(reply['statuses'], [200])
+        packets = json.loads(reply['body'])['packets']
+        self.assertEqual([p['persona']['persona_id'] for p in packets],
+                         ['rsi_idea_generator', 'mathematician'])
+        self.assertEqual(self.store.events[-1][2]['persona_count'], 2)
+        self.assertEqual(self.store.events[-1][2]['role_ids'], ['rsi_idea_generator', 'mathematician'])
+        self.assertEqual(self.connections, [])
+
+    def test_council_run_selection_and_no_hermes_side_effect(self):
+        def generate(endpoint, model, packet, prior_positions=None):
+            return {'persona_id': packet['persona']['persona_id'],
+                    'persona_title': packet['persona']['title'], 'content': MARKER,
+                    'response_sha256': sha256(MARKER.encode()).hexdigest(),
+                    'provider': 'synthetic', 'model': model, 'usage': None}
+        with patch.object(council_runtime, '_model_call', side_effect=generate) as model, \
+                patch('merlin.prompt_contract.PromptOutboxPublisher.publish',
+                      side_effect=AssertionError('council must not publish Hermes tasks')) as publish:
+            reply = self.invoke('/api/council/run', {'question': MARKER,
+                'role_ids': ['mathematician']})
+        self.assertEqual(reply['statuses'], [200])
+        result = json.loads(reply['body'])
+        self.assertEqual(result['selected_role_ids'], ['mathematician'])
+        self.assertEqual(result['policy_enforcement'], 'prompt_guidance_only')
+        self.assertEqual(result['research_profile_sha256'],
+                         sha256(council.RESEARCH_PROFILE_PATH.read_bytes()).hexdigest())
+        self.assertEqual(model.call_count, 1)
+        publish.assert_not_called()
+        record = next(row for row in self.store.events if row[0] == '/api/council/run')
+        self.assertEqual(record[2]['role_ids'], ['mathematician'])
+        self.assertEqual(self.connections, [])
+
+    def test_council_invalid_role_selection_is_http400_without_inference(self):
+        with patch.object(council_runtime, '_model_call') as model:
+            for route in ('/api/council/prepare', '/api/council/run'):
+                for roles in ([], 'mathematician', ['unknown'], [False], ['skeptic', 'skeptic']):
+                    with self.subTest(route=route, roles=roles):
+                        reply = self.invoke(route, {'question': MARKER, 'role_ids': roles})
+                        self.assertEqual(reply['statuses'], [400])
+        model.assert_not_called()
+        self.assertEqual(self.connections, [])
+
+    def test_council_default_prepare_stays_six_roles(self):
+        reply = self.invoke('/api/council/prepare', {'question': MARKER})
+        self.assertEqual(reply['statuses'], [200])
+        self.assertEqual(len(json.loads(reply['body'])['packets']), 6)
+
+    def test_council_catalog_separates_defaults_and_optional_availability(self):
+        def read():
+            handler = object.__new__(self.ns['Handler'])
+            handler.path = '/api/council/roles'
+            replies = []
+            handler._send = lambda status, payload: replies.append((status, payload))
+            handler.do_GET()
+            return replies[0]
+        status, payload = read()
+        self.assertEqual(status, 200)
+        self.assertEqual(len(payload['roles']), 6)
+        self.assertEqual(len(payload['optional_research']['roles']), 3)
+        with patch.object(council, '_research_profiles', side_effect=ValueError('synthetic invalid profile')):
+            status, payload = read()
+        self.assertEqual(status, 200)
+        self.assertEqual(len(payload['roles']), 6)
+        self.assertFalse(payload['optional_research']['available'])
 
     def server(self, *, status=200, content_type='application/json', location=None):
         outer = self

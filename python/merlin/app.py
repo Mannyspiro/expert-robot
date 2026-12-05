@@ -25,7 +25,7 @@ from urllib.parse import urlparse, urlsplit, parse_qs, unquote
 from urllib.error import URLError, HTTPError
 from time import perf_counter
 
-from .council import PERSONAS, build_deliberation_packets
+from .council import PERSONAS, build_deliberation_packets, optional_research_roles
 from .council_runtime import run_local_council, _loopback_endpoint as _parse_loopback_endpoint
 from .simulation import MerlinSimulation
 from .telemetry import normalize_event, telemetry_view, record_runtime_event
@@ -1121,7 +1121,8 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                                  "roles": [{"id": p.persona_id, "title": p.title,
                                             "temperament": p.temperament,
                                             "priorities": list(p.primary_values)}
-                                           for p in PERSONAS]})
+                                           for p in PERSONAS],
+                                 "optional_research": optional_research_roles()})
             else:
                 self._send(404, {"error": "not_found"})
 
@@ -1860,13 +1861,16 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                     verbosity = data.get("verbosity", "lively")
                     if not isinstance(question, str) or not isinstance(context, str):
                         raise ValueError("question and context must be strings")
+                    packets = build_deliberation_packets(
+                        question, context, verbosity, role_ids=data.get("role_ids"))
                     result = {
                         "schema": "merlin-council-packets/1",
-                        "packets": build_deliberation_packets(question, context, verbosity),
+                        "packets": packets,
                         "promotion_authorized": False,
                     }
                     store.append(path, {"question": question, "verbosity": verbosity},
-                                 {"persona_count": len(PERSONAS), "verbosity": verbosity})
+                                 {"persona_count": len(packets), "verbosity": verbosity,
+                                  "role_ids": [p["persona"]["persona_id"] for p in packets]})
                     self._send(200, result)
                     return
                 if path == "/api/council/run":
@@ -1877,13 +1881,15 @@ def make_handler(store: EventStore, hud_runtime: Any | None = None,
                     if not isinstance(question, str) or not isinstance(context, str):
                         raise ValueError("question and context must be strings")
                     council_started = perf_counter()
-                    result = run_local_council(question, context, verbosity, rounds)
+                    result = run_local_council(question, context, verbosity, rounds,
+                                               role_ids=data.get("role_ids"))
                     council_duration_ms = (perf_counter() - council_started) * 1000.0
                     transcript_digest = sha256(_json_bytes(result)).hexdigest()
                     result["transcript_sha256"] = transcript_digest
                     store.append(path, {"question": question, "verbosity": verbosity, "rounds": rounds},
                                  {"model": result["model"], "opening_count": len(result["opening_positions"]),
                                   "cross_examination_count": len(result["cross_examination"]),
+                                  "role_ids": [row["persona_id"] for row in result["opening_positions"]],
                                   "transcript_sha256": transcript_digest})
                     council_event = normalize_event({
                         "source": "model_output", "kind": "model.inference",
