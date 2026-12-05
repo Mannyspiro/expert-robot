@@ -1,0 +1,203 @@
+{
+  "avrea": {
+    "opening_allowance_date_phoenix": "2026-12-05",
+    "opening_allowance_runner_minutes": 100,
+    "opening_allowance_source": "Explicit user statement",
+    "outstanding_task_reservations": 0,
+    "scope": "This task against the user-stated opening allowance; not account-wide usage or billing verification.",
+    "task_runner_minutes_used": 0,
+    "tracked_remaining_runner_minutes": 100,
+    "website_usage_read": false
+  },
+  "boundaries": {
+    "avrea_jobs_started": 0,
+    "deployment_performed": false,
+    "merged": false,
+    "paid_ci_started": false,
+    "raw_traffic_published_here": false,
+    "real_business_data_used": false,
+    "synthetic_test_data_only": true,
+    "titan_implementation_published_here": false
+  },
+  "dashboard": {
+    "additional_http_regressions": {
+      "counted_separately": true,
+      "passed": 6,
+      "total": 6
+    },
+    "application_fix_applied": false,
+    "automated_accessibility": {
+      "additional_best_practice_findings": [
+        "Missing main landmark",
+        "Content outside landmarks"
+      ],
+      "full_conformance_established": false,
+      "incomplete_checks": 0,
+      "selected_wcag_scans": 3,
+      "violations": 0
+    },
+    "browser_tests": {
+      "failed": 1,
+      "passed": 32,
+      "retries": 0,
+      "skipped": 0,
+      "total": 33
+    },
+    "coverage": {
+      "accessibility": "fail: automatic-refresh focus retention; other executed keyboard and automated scan checks passed",
+      "completion": "pass",
+      "persistence": "pass: reload, fresh browser context and clean process restart",
+      "phoenix_time_conversion": "pass: five independent fixed expectations",
+      "reminders": "pass",
+      "responsive_layout": "pass",
+      "task_creation": "pass",
+      "workspace_isolation": "pass"
+    },
+    "failure": "Automatic refresh loses keyboard focus while the same task action remains available.",
+    "limitations": [
+      "Other browser engines and physical devices were not tested.",
+      "Persistence checks used graceful restart, not crash recovery or backup restoration.",
+      "Automated accessibility scans do not establish complete conformance or screen-reader usability."
+    ],
+    "runtime": {
+      "browser": "Chromium 140.0.7339.0",
+      "locale": "en-US",
+      "timezone": "America/Phoenix"
+    },
+    "source_receipts": {
+      "all_match_baseline": true,
+      "files_per_test": 14,
+      "tests": 33
+    },
+    "standalone_package_rerun": {
+      "failed": 1,
+      "passed": 32,
+      "per_test_source_receipts_verified": 33,
+      "source_files_verified": 14
+    },
+    "status": "fail"
+  },
+  "date_phoenix": "2026-12-05",
+  "evidence_hash_limit": "Digests identify separately retained evidence. They do not reveal its contents, independently verify its claims, or make the omitted lab implementation reproducible from this public summary.",
+  "merlin_research": {
+    "claim_verification": "NOT_VERIFIED",
+    "literature_retrieval": "complete",
+    "local_review_claimed_as_native_merlin_review": false,
+    "native_model_critique": "failed",
+    "records_returned": 4,
+    "research_scope": "Public literature only; no business records submitted.",
+    "saved_provider_response_hash_checks": {
+      "total": 2,
+      "verified": 2
+    }
+  },
+  "next_acceptance_checks": [
+    "Restore dashboard keyboard focus across refresh and rerun the affected acceptance cases on the changed revision.",
+    "Verify the intended Titan-protected business entry point against the exact deployed implementation before handling real business content."
+  ],
+  "overall_status": "NOT_QUALIFIED",
+  "publication_scope": "High-level outcomes and limitations; Titan implementation details and raw evidence excluded by user instruction.",
+  "requested_titan_policy": {
+    "authorized_continuation": "Synthetic qualification, public research and reporting within the user-authorized scope.",
+    "enforcement_scope": "Instruction for workflows that load the policy; no hosted runtime enforcement changed or verified.",
+    "policy_document": "../../merlin/TITAN_ACTIVITY_POLICY.md",
+    "qualified_route_verified_for_this_task": false,
+    "real_content_handling": "Workflows loading this policy must stop protected real-content handling until a verified qualified route is available.",
+    "required_scope": [
+      "Business information",
+      "All Merlin activity"
+    ],
+    "runtime_enforcement_verified": false
+  },
+  "retained_evidence_sha256": {
+    "dashboard_report": "761c3b78ee49be5345050efa9de38ee7e62fc1c1033ad651964d55b194da954b",
+    "dashboard_result": "b076e299175cf4b732388d2d282b58a79932758801f728e642ee0b159dc1cfb5",
+    "peer_identity_result": "5fa74c2bcd99f2c4e958292cacae16d88a316fd76850928cfdaf765069b4ff22",
+    "stream_capture": "d0d474da66aebe889c1df484c39a1088a8a1c8c5f610a5325ed02ac3028023a2",
+    "stream_result": "f3c268ece6556448999d5e1d2c1d1b5694f21a30e2d9a4bfeaaf074c6a1521d5"
+  },
+  "schema": "merlin-public-acceptance-evidence/1",
+  "source": {
+    "commit": "62adcae183a2974d116e2327152eb1f027ab2a5d",
+    "pull_request": "https://github.com/Mannyspiro/expert-robot/pull/239",
+    "repository": "Mannyspiro/expert-robot",
+    "scope": "Inspected source snapshot; not a deployed-runtime identity.",
+    "tree": "6bdfef54ca15028d05609ef3ffb163da096e8e42"
+  },
+  "titan": {
+    "browser_observer": {
+      "dashboard_browser_execution_is_separate": true,
+      "reason": "The cloud browser could not reach the local observer, and further inspection was blocked by browser policy.",
+      "status": "not_run"
+    },
+    "experimental_stream_lab": {
+      "authorized_delivery": {
+        "exact_synthetic_records": 6,
+        "expected": 6
+      },
+      "bounded_live_wrong_key_attempts": 252,
+      "captured_sender_records": 154,
+      "cases": {
+        "passed": 22,
+        "total": 22
+      },
+      "classification": "separate experimental adapter; results are not attributed to deployed Titan",
+      "deliberately_unprotected_control": {
+        "exact_synthetic_records_recovered": 6,
+        "expected": 6
+      },
+      "elapsed_seconds": 0.811898,
+      "generated_at_utc": "2026-12-05T19:07:03.540Z",
+      "harness_unit_tests": {
+        "passed": 4,
+        "total": 4
+      },
+      "published_known_answer_checks": {
+        "passed": 3,
+        "total": 3
+      },
+      "rejected_cases_committed_zero_records": true,
+      "successful_observer_decryptions": 0,
+      "tested_categories": [
+        "Authorized delivery",
+        "Observable unprotected interception control",
+        "Data alteration",
+        "Replay and ordering",
+        "Interrupted completion",
+        "Cross-context rejection",
+        "Malformed-input rejection"
+      ]
+    },
+    "independent_review": {
+      "browser_presentation_change_not_browser_verified": true,
+      "certification": false,
+      "external_security_audit": false,
+      "reviewed_by_separate_agent": true,
+      "same_workspace": true,
+      "stream_and_peer_assertions_tightened_and_rerun": true
+    },
+    "inspected_source_classification": "structural research model; executable production encryption not demonstrated",
+    "limitations": [
+      "The existing source model, separate experimental adapter and separate peer-identity baseline are distinct assessment targets.",
+      "Unsuccessful bounded attacks and absent recovered content are not a cryptographic security proof.",
+      "The laboratory does not establish operating-system isolation between its roles.",
+      "Actual deployed protection, operational custody, persistent replay state, recovery and side-channel behavior remain unqualified.",
+      "Some rejected cases fail a policy or input check before cryptographic verification."
+    ],
+    "production_qualified": false,
+    "separate_peer_identity_baseline": {
+      "deliberately_unverified_control_exposed_complete_synthetic_fixture": true,
+      "integrated_titan_deployment_test": false,
+      "intended_rejection_reasons_verified": true,
+      "passed": 4,
+      "total": 4,
+      "untrusted_peer_rejected_before_application_data": true,
+      "wrong_service_identity_rejected_before_application_data": true
+    },
+    "source_model_checks": {
+      "passed": 20,
+      "scope": "Structural behavior and evidence handling only.",
+      "total": 20
+    }
+  }
+}
