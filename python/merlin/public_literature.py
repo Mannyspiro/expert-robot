@@ -250,8 +250,11 @@ class PublicLiteratureSearch:
             "credentials_required": False,
             "claim_verification": "NOT_VERIFIED",
         }
-        with _CACHE_LOCK:
-            _CACHE[cache_key] = (self.clock(), response)
+        # Evidence-capturing jobs bypass this summary-only cache.
+        # Avoid retaining entries the durable worker cannot reuse.
+        if capture is None:
+            with _CACHE_LOCK:
+                _CACHE[cache_key] = (self.clock(), response)
         return response
 
 
