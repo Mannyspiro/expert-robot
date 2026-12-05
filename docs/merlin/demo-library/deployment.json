@@ -1,0 +1,40 @@
+{
+  "schema": "merlin-demo-library-release/1",
+  "date": "2026-12-05",
+  "site_url": "https://merlin-private-demo-room.wilborn-asso-2808.chatgpt.site/#library",
+  "site_version": 5,
+  "source_commit": "7360507ac21e496cb138689de1a4c257119c7a98",
+  "deployment_id": "appgdep_6b148d19376c8191ab90a8921511370b",
+  "deployment_status": "succeeded",
+  "access": {
+    "mode": "custom",
+    "owner_plus_named_external_viewers": 1,
+    "groups": 0,
+    "editors": 0,
+    "anonymous_page_catalog_video_poster_http": 401
+  },
+  "catalog_items": 4,
+  "video_scope": "one existing public/synthetic draft recording, not the complete Merlin archive",
+  "storage": {
+    "media_bytes": 606693,
+    "worker_source_bytes": 851170,
+    "bundle_limit_bytes": 2097152,
+    "new_object_storage": false,
+    "originals_preserved": true,
+    "deletions": 0
+  },
+  "checks": {
+    "server_math_media_test_groups_passed": 9,
+    "remote_catalog_exact_match": true,
+    "authorized_video_sha256_matches": true,
+    "authorized_range_status": 206,
+    "authorized_range_exact_bytes": 100
+  },
+  "limits": {
+    "browser_qa": "managed preview relay readiness timed out after correcting dev port; no alternative browser infrastructure used",
+    "invited_visitor_playback": "not_verified",
+    "hosted_connector_consent": "not_verified",
+    "production_merlin_orchestration": "not_established_by_library"
+  },
+  "source_workflow": "Documented helper was unavailable in installed filesystem/cloud resources. Existing source was fetched with provided repository credential; HEAD matched prior deployed source. Exact new source was pushed and verified at remote HEAD; matching Worker archive was saved/deployed through native Sites tools. Credentials remained in memory."
+}
