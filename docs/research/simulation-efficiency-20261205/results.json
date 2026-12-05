@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "seed": 20261205,
+  "model": "dimensionless constant-coefficient periodic discrete diffusion",
+  "observable": "final full state only",
+  "acceptance_max_abs_error": 1e-10,
+  "equivalence_cases": 60,
+  "worst_equivalence_error": 4.052314039881821e-15,
+  "independent_controls": [
+    "constant state",
+    "single Fourier mode"
+  ],
+  "mass_and_range_checks": "PASS",
+  "negative_control": {
+    "model": "spatially varying conservative diffusion",
+    "incorrect_uniform_shortcut_max_abs_error": 0.041835307612669514,
+    "expected_rejection": "PASS"
+  },
+  "measurements": [
+    {
+      "cells": 256,
+      "steps": 1,
+      "direct_median_ms": 0.018628,
+      "shortcut_median_ms": 0.478443,
+      "speed_ratio_direct_over_shortcut": 0.03893462753138827,
+      "max_abs_error": 1.609823385706477e-15,
+      "timed_samples": 7
+    },
+    {
+      "cells": 256,
+      "steps": 64,
+      "direct_median_ms": 1.159563,
+      "shortcut_median_ms": 0.473946,
+      "speed_ratio_direct_over_shortcut": 2.4466141712346974,
+      "max_abs_error": 4.440892098500626e-16,
+      "timed_samples": 7
+    },
+    {
+      "cells": 256,
+      "steps": 4096,
+      "direct_median_ms": 77.60748,
+      "shortcut_median_ms": 0.475308,
+      "speed_ratio_direct_over_shortcut": 163.27829533691838,
+      "max_abs_error": 6.5503158452884236e-15,
+      "timed_samples": 7
+    }
+  ],
+  "python_traced_peak_bytes": {
+    "direct": 16848,
+    "shortcut": 41952
+  },
+  "memory_scope": "Python allocations traced during one call; not process RSS or production memory",
+  "python": "3.12.14",
+  "platform": "Linux x86_64",
+  "scope_limits": [
+    "Known Fourier diagonalization, no novelty claim",
+    "Matches discrete model, not proof of real-world physical validity",
+    "Only linear, time-invariant, uniform periodic operator",
+    "Final state only; all intermediate outputs change economics",
+    "Pure-Python reference implementations, not tuned production-solver comparisons",
+    "No training, GPU, Avrea, paid API, or production service change"
+  ]
+}
