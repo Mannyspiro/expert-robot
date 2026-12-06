@@ -1,0 +1,562 @@
+{
+  "type": "object",
+  "required": [
+    "schema",
+    "hardware_status",
+    "actual_measurements",
+    "notes",
+    "modules",
+    "supplies",
+    "link_profiles",
+    "connections",
+    "planning",
+    "scenarios"
+  ],
+  "properties": {
+    "schema": {
+      "const": "merlin-modular-storage-lab/1"
+    },
+    "hardware_status": {
+      "const": "concept_unselected"
+    },
+    "actual_measurements": {
+      "type": "null"
+    },
+    "notes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "modules": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/module"
+      }
+    },
+    "supplies": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 64,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/supply"
+      }
+    },
+    "link_profiles": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 32,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/profile"
+      }
+    },
+    "connections": {
+      "type": "object",
+      "minProperties": 1,
+      "maxProperties": 256,
+      "propertyNames": {
+        "type": "string",
+        "pattern": "^[a-z][a-z0-9_]{0,47}$"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/connection"
+      }
+    },
+    "planning": {
+      "$ref": "#/$defs/planning"
+    },
+    "scenarios": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "$ref": "#/$defs/scenario"
+      }
+    }
+  },
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merlin modular storage concept contract v1",
+  "description": "Structural schema. simulate.py also validates references, USB roles, unique ports, directed read trees, exact integer bytes, power relationships and replica coverage. No external schema validator is required.",
+  "$defs": {
+    "capacity": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1e+18
+        },
+        "unit": {
+          "enum": [
+            "B",
+            "KB",
+            "MB",
+            "GB",
+            "TB",
+            "KiB",
+            "MiB",
+            "GiB",
+            "TiB"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "rate": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 1e+18
+        },
+        "unit": {
+          "enum": [
+            "bps",
+            "Mbps",
+            "Gbps",
+            "MB/s",
+            "GB/s",
+            "MiB/s"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "nonnegative_power": {
+      "type": "object",
+      "required": [
+        "value",
+        "unit"
+      ],
+      "properties": {
+        "value": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1e+18
+        },
+        "unit": {
+          "enum": [
+            "W",
+            "mW"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "efficiency": {
+      "type": "number",
+      "minimum": 1e-06,
+      "maximum": 1
+    },
+    "port": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "role"
+      ],
+      "properties": {
+        "protocol": {
+          "enum": [
+            "USB",
+            "Ethernet"
+          ]
+        },
+        "role": {
+          "enum": [
+            "host",
+            "device",
+            "peer"
+          ]
+        },
+        "power_limit": {
+          "$ref": "#/$defs/nonnegative_power"
+        }
+      },
+      "additionalProperties": false
+    },
+    "power": {
+      "type": "object",
+      "required": [
+        "supply",
+        "input",
+        "peak",
+        "average"
+      ],
+      "properties": {
+        "supply": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "input": {
+          "enum": [
+            "usb_bus",
+            "external_dc"
+          ]
+        },
+        "peak": {
+          "$ref": "#/$defs/nonnegative_power"
+        },
+        "average": {
+          "$ref": "#/$defs/nonnegative_power"
+        }
+      },
+      "additionalProperties": false
+    },
+    "module": {
+      "type": "object",
+      "required": [
+        "kind",
+        "hardware_model",
+        "actual_measurements",
+        "site",
+        "ports",
+        "power",
+        "read_payload_limit"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "drive",
+            "data_hub",
+            "compute",
+            "network",
+            "client"
+          ]
+        },
+        "hardware_model": {
+          "type": "null"
+        },
+        "actual_measurements": {
+          "type": "null"
+        },
+        "site": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "ports": {
+          "type": "object",
+          "minProperties": 1,
+          "maxProperties": 32,
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/port"
+          }
+        },
+        "power": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/power"
+            }
+          ]
+        },
+        "read_payload_limit": {
+          "anyOf": [
+            {
+              "type": "null"
+            },
+            {
+              "$ref": "#/$defs/rate"
+            }
+          ]
+        },
+        "capacity": {
+          "$ref": "#/$defs/capacity"
+        }
+      },
+      "additionalProperties": false,
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "kind": {
+                "const": "drive"
+              }
+            }
+          },
+          "else": {
+            "properties": {
+              "power": {
+                "if": {
+                  "type": "object"
+                },
+                "then": {
+                  "properties": {
+                    "input": {
+                      "const": "external_dc"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "supply": {
+      "type": "object",
+      "required": [
+        "dc_output_capacity",
+        "assumed_efficiency"
+      ],
+      "properties": {
+        "dc_output_capacity": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1e+18
+            },
+            "unit": {
+              "enum": [
+                "W",
+                "mW"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "assumed_efficiency": {
+          "$ref": "#/$defs/efficiency"
+        }
+      },
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "required": [
+        "protocol",
+        "raw_rate",
+        "assumed_payload_efficiency"
+      ],
+      "properties": {
+        "protocol": {
+          "enum": [
+            "USB",
+            "Ethernet"
+          ]
+        },
+        "raw_rate": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "exclusiveMinimum": 0,
+              "maximum": 1e+18
+            },
+            "unit": {
+              "enum": [
+                "Mbps",
+                "Gbps"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "assumed_payload_efficiency": {
+          "$ref": "#/$defs/efficiency"
+        }
+      },
+      "additionalProperties": false
+    },
+    "endpoint": {
+      "type": "object",
+      "required": [
+        "module",
+        "port"
+      ],
+      "properties": {
+        "module": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "port": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "connection": {
+      "type": "object",
+      "required": [
+        "from",
+        "to",
+        "profile"
+      ],
+      "properties": {
+        "from": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "to": {
+          "$ref": "#/$defs/endpoint"
+        },
+        "profile": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        }
+      },
+      "additionalProperties": false
+    },
+    "planning": {
+      "type": "object",
+      "required": [
+        "copies",
+        "reserve_fraction",
+        "copy_size",
+        "replica_groups",
+        "required_independent_domains",
+        "electricity_tariff"
+      ],
+      "properties": {
+        "copies": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 16
+        },
+        "reserve_fraction": {
+          "type": "number",
+          "minimum": 0,
+          "exclusiveMaximum": 1
+        },
+        "copy_size": {
+          "$ref": "#/$defs/capacity"
+        },
+        "replica_groups": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 64,
+          "items": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 16,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]{0,47}$"
+            }
+          }
+        },
+        "required_independent_domains": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "device",
+              "supply",
+              "hub",
+              "host",
+              "site"
+            ]
+          }
+        },
+        "electricity_tariff": {
+          "type": "object",
+          "required": [
+            "value",
+            "unit"
+          ],
+          "properties": {
+            "value": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1e+18
+            },
+            "unit": {
+              "enum": [
+                "USD/kWh"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "scenario": {
+      "type": "object",
+      "required": [
+        "id",
+        "title",
+        "connections",
+        "profile_overrides",
+        "sink"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "connections": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 256,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          }
+        },
+        "profile_overrides": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          },
+          "additionalProperties": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]{0,47}$"
+          }
+        },
+        "sink": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]{0,47}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

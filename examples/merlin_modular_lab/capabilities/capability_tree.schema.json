@@ -1,0 +1,97 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merlin eventual capability catalog",
+  "description": "Structural contract for the complete inert catalog. Cross-field counts, semantic-key uniqueness, source references, DAG validity and starter closure are checked by rank_catalog.py.",
+  "type": "object",
+  "required": ["schema", "count", "count_target", "starter_limit", "domains", "source_families", "capabilities"],
+  "properties": {
+    "schema": {"const": "merlin-capability-tree-proposal/1"},
+    "count": {"const": 1000},
+    "count_target": {"const": 1000},
+    "starter_limit": {"const": 12},
+    "domains": {
+      "type": "array", "minItems": 20, "maxItems": 20,
+      "items": {
+        "type": "object", "required": ["id", "title", "owns", "excludes", "target_capabilities", "clusters"],
+        "properties": {
+          "id": {"type": "string", "pattern": "^[a-z_]+$"},
+          "title": {"type": "string", "minLength": 5},
+          "owns": {"type": "string", "minLength": 10},
+          "excludes": {"type": "string", "minLength": 10},
+          "target_capabilities": {"const": 50},
+          "clusters": {"type": "array", "minItems": 10, "maxItems": 10,
+            "items": {"type": "object", "required": ["id", "target_capabilities"],
+              "properties": {"id": {"type": "string"}, "target_capabilities": {"const": 5}}}}
+        }
+      }
+    },
+    "source_families": {
+      "type": "object", "minProperties": 1,
+      "additionalProperties": {
+        "type": "object", "required": ["urls", "review", "license_status"],
+        "properties": {"urls": {"type": "array", "minItems": 1, "items": {"type": "string", "pattern": "^https://"}},
+          "review": {"type": "string"}, "license_status": {"type": "string"}}
+      }
+    },
+    "capabilities": {"type": "array", "minItems": 1000, "maxItems": 1000, "items": {"$ref": "#/$defs/capability"}}
+  },
+  "$defs": {
+    "capability": {
+      "type": "object",
+      "required": ["id", "title", "semantic_key", "outcome", "depends_on", "activation", "maturity", "resource_estimate", "adoption_trigger", "acceptance", "source_family_ids", "license", "priority_inputs"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z_]+\\.[a-z_]+\\.[a-z_]+$"},
+        "title": {"type": "string", "minLength": 12},
+        "semantic_key": {"type": "string", "minLength": 12},
+        "outcome": {"type": "string", "minLength": 12},
+        "search_terms": {"type": "array", "maxItems": 20, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "depends_on": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "activation": {
+          "type": "object", "required": ["starter_candidate", "enabled_by_catalog", "production_enabled"],
+          "properties": {"starter_candidate": {"type": "boolean"}, "enabled_by_catalog": {"const": false}, "production_enabled": {"const": false}}
+        },
+        "maturity": {
+          "type": "object", "required": ["stage", "recipe_validation", "model_validation", "production_qualification", "evidence", "availability_scope"],
+          "properties": {
+            "stage": {"enum": ["available_now", "trial_candidate", "planned"]},
+            "recipe_validation": {"enum": ["scoped_local_evidence", "not_tested"]},
+            "model_validation": {"const": "not_established"},
+            "production_qualification": {"const": false},
+            "evidence": {"type": ["string", "null"]},
+            "availability_scope": {"type": "string", "pattern": "no user host ownership or installation implied"}
+          },
+          "allOf": [{"if": {"properties": {"stage": {"const": "available_now"}}}, "then": {"properties": {"evidence": {"type": "string", "minLength": 1}}}}]
+        },
+        "resource_estimate": {
+          "type": "object",
+          "required": ["measured", "basis", "footprint_band", "hardware_assumption", "download_bytes", "peak_ram_bytes", "cpu_seconds", "gpu_seconds", "incremental_storage_bytes", "cost_usd"],
+          "properties": {
+            "measured": {"const": false}, "basis": {"type": "string"},
+            "footprint_band": {"type": "integer", "minimum": 0, "maximum": 5},
+            "hardware_assumption": {"const": "no_user_hardware_owned"},
+            "download_bytes": {"type": "null"}, "peak_ram_bytes": {"type": "null"},
+            "cpu_seconds": {"type": "null"}, "gpu_seconds": {"type": "null"},
+            "incremental_storage_bytes": {"type": "null"}, "cost_usd": {"type": "null"}
+          }
+        },
+        "adoption_trigger": {
+          "type": "object", "required": ["condition", "decision_rule"],
+          "properties": {"condition": {"type": "string", "minLength": 12}, "decision_rule": {"type": "string"},
+            "metric": {"type": "string"}, "operator": {"const": ">="}, "threshold": {"type": "integer", "minimum": 1},
+            "observed_value": {"type": "null"}, "required_requested_use_case": {"const": true}}
+        },
+        "acceptance": {
+          "type": "object", "required": ["target", "status", "fixture_class"],
+          "properties": {"target": {"type": "string", "minLength": 20}, "status": {"const": "proposed_target"},
+            "fixture_class": {"const": "public_or_synthetic"}, "measurement_record": {"type": "null"}}
+        },
+        "source_family_ids": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string"}},
+        "license": {"type": "object", "required": ["status", "spdx", "note"],
+          "properties": {"status": {"const": "review_required_for_selected_implementation"}, "spdx": {"type": "null"}, "note": {"type": "string"}}},
+        "priority_inputs": {"type": "object",
+          "required": ["goal_fit", "reuse", "current_demand", "testability", "reversibility", "footprint", "implementation_effort", "maintenance", "uncertainty"],
+          "additionalProperties": {"type": "integer", "minimum": 0, "maximum": 5}}
+      }
+    }
+  }
+}

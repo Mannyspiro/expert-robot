@@ -1,0 +1,143 @@
+{
+  "schema": "merlin-world-generation-evidence/1",
+  "recipe": {
+    "schema": "merlin-world-recipe/1",
+    "recipe_id": "sonoran-observatory-garden",
+    "revision": "1.0.1",
+    "seed": 104729,
+    "units": {
+      "length": "metres",
+      "angles": "radians"
+    },
+    "terrain": {
+      "width_m": 48.0,
+      "grid_samples": 97,
+      "base_z_m": -2.4
+    },
+    "clear_radius_m": 8.0,
+    "path_half_width_m": 1.8,
+    "plant_instances": 160,
+    "rock_instances": 90,
+    "camera": {
+      "ortho_scale_m": 75.0
+    },
+    "render": {
+      "width": 640,
+      "height": 512,
+      "samples": 64,
+      "denoising": false,
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4
+    },
+    "styles": [
+      "desert_day",
+      "mint_twilight"
+    ],
+    "scope": "Original procedural geometry and lighting concept study; no physical simulation, ecological prediction, engineering qualification, external assets or model inference."
+  },
+  "blender_version": "4.3.2",
+  "scope": "Original procedural geometry and lighting concept study; no physical simulation, ecological prediction, engineering qualification, external assets or model inference.",
+  "generation_seconds": 0.4485894859999462,
+  "mesh_objects": 321,
+  "unique_mesh_datablocks": 79,
+  "shared_mesh_instances": 250,
+  "foliage_instances": 160,
+  "rock_instances": 90,
+  "unique_vertices": 13881,
+  "instanced_scene_triangles": 44026,
+  "bounds_metres": {
+    "min": [
+      -24.0,
+      -24.0,
+      -2.4000000953674316
+    ],
+    "max": [
+      24.0,
+      24.0,
+      5.390002727508545
+    ]
+  },
+  "protected_route_plant_origins": 0,
+  "clearing_plant_origins": 0,
+  "physics_solver_run": false,
+  "external_assets": [],
+  "style_results": [
+    {
+      "style": "desert_day",
+      "geometry_sha256": "67ade54f777d7fdf4a0c4e3ab634bc497697aade87baf3c7068a4296f9332738",
+      "bounds_metres": {
+        "min": [
+          -24.0,
+          -24.0,
+          -2.4000000953674316
+        ],
+        "max": [
+          24.0,
+          24.0,
+          5.390002727508545
+        ]
+      },
+      "save_seconds": 0.007953551999889896,
+      "export_seconds": 0.3696641689994067,
+      "render_seconds": 4.340401005999411,
+      "preview": "Preview_desert_day.png"
+    },
+    {
+      "style": "mint_twilight",
+      "geometry_sha256": "67ade54f777d7fdf4a0c4e3ab634bc497697aade87baf3c7068a4296f9332738",
+      "bounds_metres": {
+        "min": [
+          -24.0,
+          -24.0,
+          -2.4000000953674316
+        ],
+        "max": [
+          24.0,
+          24.0,
+          5.390002727508545
+        ]
+      },
+      "save_seconds": 0.006174257000566286,
+      "export_seconds": null,
+      "render_seconds": 4.266777710000497,
+      "preview": "Preview_mint_twilight.png"
+    }
+  ],
+  "files": {
+    "Merlin_World_Forge.blend": {
+      "bytes": 2515068,
+      "sha256": "054a9ff5b026fcfc5e2168df65c8656dbf75b6ef2b691dbdef962782a61fc3e0"
+    },
+    "Merlin_World_Forge.glb": {
+      "bytes": 909212,
+      "sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1"
+    },
+    "Merlin_World_Forge_Twilight.blend": {
+      "bytes": 2515072,
+      "sha256": "1ba75fbb3c3c904cd8e59e026acd7213209780607891b1432fabadfce6430f44"
+    },
+    "Preview_desert_day.png": {
+      "bytes": 433668,
+      "sha256": "5ad1590abc29552b6ba99351c767c58c409a2b690834ab5a9cfdd681083bacb1"
+    },
+    "Preview_mint_twilight.png": {
+      "bytes": 411086,
+      "sha256": "3001bfc58f60eccc261364aff25cb948db666191cf2c4c5aa6c59c55012280d2"
+    },
+    "build_world.py": {
+      "bytes": 20244,
+      "sha256": "3571a6c9cf7e6d312134771a254fe86fe6f3351efd06e61e792cd0ffe65d3616"
+    },
+    "recipe.json": {
+      "bytes": 745,
+      "sha256": "723aa0110db3cccddb5a17e6cfcd374ae244bd10c4d688abe6e3e53b704d7532"
+    },
+    "scene_brief.json": {
+      "bytes": 2416,
+      "sha256": "6f67e9871f8f10f01ae31f9fe7729166791bdac5244f2940e882e61760dc6635"
+    }
+  },
+  "same_geometry_across_styles": true,
+  "total_wall_seconds": 9.556476597000255
+}

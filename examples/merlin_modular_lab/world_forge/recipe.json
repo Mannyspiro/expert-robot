@@ -1,0 +1,16 @@
+{
+  "schema": "merlin-world-recipe/1",
+  "recipe_id": "sonoran-observatory-garden",
+  "revision": "1.0.1",
+  "seed": 104729,
+  "units": {"length": "metres", "angles": "radians"},
+  "terrain": {"width_m": 48.0, "grid_samples": 97, "base_z_m": -2.4},
+  "clear_radius_m": 8.0,
+  "path_half_width_m": 1.8,
+  "plant_instances": 160,
+  "rock_instances": 90,
+  "camera": {"ortho_scale_m": 75.0},
+  "render": {"width": 640, "height": 512, "samples": 64, "denoising": false, "engine": "CYCLES", "device": "CPU", "threads": 4},
+  "styles": ["desert_day", "mint_twilight"],
+  "scope": "Original procedural geometry and lighting concept study; no physical simulation, ecological prediction, engineering qualification, external assets or model inference."
+}

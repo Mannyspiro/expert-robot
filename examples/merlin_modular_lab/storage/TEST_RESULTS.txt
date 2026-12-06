@@ -1,0 +1,24 @@
+test_bus_powered_hub_rejected_instead_of_skipping_upstream_budget (test_simulate.StorageModelTests.test_bus_powered_hub_rejected_instead_of_skipping_upstream_budget) ... ok
+test_client_payload_limit_can_be_the_bottleneck (test_simulate.StorageModelTests.test_client_payload_limit_can_be_the_bottleneck) ... ok
+test_copy_larger_than_budget_is_flagged (test_simulate.StorageModelTests.test_copy_larger_than_budget_is_flagged) ... ok
+test_cycle_rejected (test_simulate.StorageModelTests.test_cycle_rejected) ... ok
+test_efficiency_is_a_link_rate_not_compounded_per_hop (test_simulate.StorageModelTests.test_efficiency_is_a_link_rate_not_compounded_per_hop) ... ok
+test_fake_bus_power_independence_and_duplicate_copy_rejected (test_simulate.StorageModelTests.test_fake_bus_power_independence_and_duplicate_copy_rejected) ... ok
+test_host_to_host_usb_rejected (test_simulate.StorageModelTests.test_host_to_host_usb_rejected) ... ok
+test_json_loader_rejects_nonfinite_literals_and_oversized_input (test_simulate.StorageModelTests.test_json_loader_rejects_nonfinite_literals_and_oversized_input) ... ok
+test_known_capacity_and_unknown_measurements (test_simulate.StorageModelTests.test_known_capacity_and_unknown_measurements) ... ok
+test_known_power_and_energy_accounting (test_simulate.StorageModelTests.test_known_power_and_energy_accounting) ... ok
+test_known_shared_link_bounds_and_minimum_times (test_simulate.StorageModelTests.test_known_shared_link_bounds_and_minimum_times) ... ok
+test_one_copy_cannot_claim_independent_redundancy (test_simulate.StorageModelTests.test_one_copy_cannot_claim_independent_redundancy) ... ok
+test_reused_port_and_disconnected_path_rejected (test_simulate.StorageModelTests.test_reused_port_and_disconnected_path_rejected) ... ok
+test_shared_failure_domains_are_derived_from_topology (test_simulate.StorageModelTests.test_shared_failure_domains_are_derived_from_topology) ... ok
+test_shared_host_supply_is_a_failure_domain_too (test_simulate.StorageModelTests.test_shared_host_supply_is_a_failure_domain_too) ... ok
+test_two_separate_nodes_pass_declared_domains_but_not_site (test_simulate.StorageModelTests.test_two_separate_nodes_pass_declared_domains_but_not_site) ... ok
+test_undersized_power_is_reported_without_claiming_valid_hardware (test_simulate.StorageModelTests.test_undersized_power_is_reported_without_claiming_valid_hardware) ... ok
+test_unequal_replica_groups_do_not_overstate_capacity (test_simulate.StorageModelTests.test_unequal_replica_groups_do_not_overstate_capacity) ... ok
+test_units_nonfinite_efficiency_and_boolean_counts_rejected (test_simulate.StorageModelTests.test_units_nonfinite_efficiency_and_boolean_counts_rejected) ... ok
+
+----------------------------------------------------------------------
+Ran 19 tests in 0.032s
+
+OK

@@ -1,0 +1,1125 @@
+{
+  "schema": "merlin-modular-storage-lab/1",
+  "hardware_status": "concept_unselected",
+  "actual_measurements": null,
+  "assumption_notes": [
+    "All hardware models, performance, power and electricity tariff are unselected assumptions; no devices were accessed.",
+    "Six hypothetical USB-attached SSDs (or SSD plus bridge) each have 2 decimal TB and 500 MB/s assumed read limit.",
+    "USB5 payload efficiency 0.70; Ethernet payload efficiency 0.90. These are editable assumptions, not published payload guarantees.",
+    "The existing client PC power is excluded. Network power is an assumed allocated share. Supply power is DC output, distinct from wall consumption.",
+    "The 20% reserve is a planning assumption, not a filesystem requirement. Compression and filesystem/index overhead are unknown.",
+    "Replication uses whole-device pairs. It is not RAID, an actual storage allocation, or a substitute for versioned backup.",
+    "Read bounds assume independent parallel requests and enough scheduling to use the topology. Writes, ingestion replication and rebuild traffic are excluded."
+  ],
+  "scenarios": [
+    {
+      "id": "direct_usb5",
+      "title": "Direct enclosure / USB5",
+      "active_modules": [
+        "client_pc",
+        "drive1",
+        "drive2",
+        "drive3",
+        "drive4",
+        "drive5",
+        "drive6",
+        "hub"
+      ],
+      "capacity": {
+        "model": "Whole-device replica groups; each group is limited by its smallest drive.",
+        "raw_bytes": 12000000000000,
+        "copies": 2,
+        "after_copies_bytes": 6000000000000,
+        "reserve_fraction": 0.2,
+        "after_reserve_bytes": 4800000000000,
+        "stranded_bytes_before_reserve": 0,
+        "filesystem_and_index_overhead_bytes": null,
+        "compression_savings_bytes": null
+      },
+      "read": {
+        "direction": "Aggregate archive read to client; one delivered copy.",
+        "raw_link_only_ceiling_Bps": 625000000.0,
+        "raw_min_cut": [
+          "link:hub_to_client"
+        ],
+        "assumption_based_payload_bound_Bps": 437500000.0,
+        "payload_min_cut": [
+          "link:hub_to_client"
+        ],
+        "copy_bytes": 4000000000000,
+        "copy_fits_capacity_budget": true,
+        "raw_optimistic_minimum_copy_seconds": 6400.0,
+        "assumption_based_optimistic_minimum_copy_seconds": 9142.857142857143,
+        "actual_read_Bps": null,
+        "actual_copy_seconds": null,
+        "limits": "Upper bound assumes parallel reads/load balancing and modeled limits only; time is an optimistic minimum. Writes, replication ingestion, rebuild, cache effects and thermal throttling are not simulated."
+      },
+      "replica_placement": {
+        "basis": "Assumed topology and supply IDs, not verified physical independence.",
+        "required_domains": [
+          "device",
+          "supply",
+          "hub",
+          "host"
+        ],
+        "has_multiple_copies": true,
+        "requirements_satisfied": false,
+        "groups": [
+          {
+            "group": 1,
+            "copies": [
+              "drive1",
+              "drive2"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "client_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "copies": [
+              "drive3",
+              "drive4"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "client_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "copies": [
+              "drive5",
+              "drive6"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "client_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "usb_power"
+              ]
+            }
+          }
+        ],
+        "scope": "Shared data paths can still interrupt access. Copy placement is not versioned backup."
+      },
+      "power": {
+        "basis": "Editable peak/average DC power and supply-efficiency assumptions.",
+        "client_power_excluded": true,
+        "excluded_power_modules": [
+          "client_pc"
+        ],
+        "supplies": {
+          "usb_power": {
+            "modules": [
+              "drive1",
+              "drive2",
+              "drive3",
+              "drive4",
+              "drive5",
+              "drive6",
+              "hub"
+            ],
+            "peak_dc_W": 30.0,
+            "average_dc_W": 14.0,
+            "supply_capacity_dc_W": 36.0,
+            "headroom_at_peak_dc_W": 6.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.85,
+            "peak_wall_W": 35.294117647058826,
+            "average_wall_W": 16.47058823529412
+          }
+        },
+        "peak_required_dc_W": 30.0,
+        "peak_required_wall_W": 35.294117647058826,
+        "average_wall_W": 16.47058823529412,
+        "annual_energy_kWh": 144.28235294117647,
+        "assumed_tariff_USD_per_kWh": 0.15,
+        "annual_energy_cost_USD": 21.64235294117647,
+        "supply_budgets_satisfied": true,
+        "port_budgets_satisfied": true,
+        "port_budget_failures": [],
+        "thermal_model": null,
+        "actual_measurements": null
+      },
+      "link_budgets": [
+        {
+          "id": "drive1_usb",
+          "from": "drive1",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive2_usb",
+          "from": "drive2",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive3_usb",
+          "from": "drive3",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive4_usb",
+          "from": "drive4",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive5_usb",
+          "from": "drive5",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive6_usb",
+          "from": "drive6",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "hub_to_client",
+          "from": "hub",
+          "to": "client_pc",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        }
+      ]
+    },
+    {
+      "id": "node_1g",
+      "title": "Mini node / 1GbE",
+      "active_modules": [
+        "client_pc",
+        "drive1",
+        "drive2",
+        "drive3",
+        "drive4",
+        "drive5",
+        "drive6",
+        "hub",
+        "mini_pc",
+        "network"
+      ],
+      "capacity": {
+        "model": "Whole-device replica groups; each group is limited by its smallest drive.",
+        "raw_bytes": 12000000000000,
+        "copies": 2,
+        "after_copies_bytes": 6000000000000,
+        "reserve_fraction": 0.2,
+        "after_reserve_bytes": 4800000000000,
+        "stranded_bytes_before_reserve": 0,
+        "filesystem_and_index_overhead_bytes": null,
+        "compression_savings_bytes": null
+      },
+      "read": {
+        "direction": "Aggregate archive read to client; one delivered copy.",
+        "raw_link_only_ceiling_Bps": 125000000.0,
+        "raw_min_cut": [
+          "link:node_to_network"
+        ],
+        "assumption_based_payload_bound_Bps": 112500000.0,
+        "payload_min_cut": [
+          "link:node_to_network"
+        ],
+        "copy_bytes": 4000000000000,
+        "copy_fits_capacity_budget": true,
+        "raw_optimistic_minimum_copy_seconds": 32000.0,
+        "assumption_based_optimistic_minimum_copy_seconds": 35555.555555555555,
+        "actual_read_Bps": null,
+        "actual_copy_seconds": null,
+        "limits": "Upper bound assumes parallel reads/load balancing and modeled limits only; time is an optimistic minimum. Writes, replication ingestion, rebuild, cache effects and thermal throttling are not simulated."
+      },
+      "replica_placement": {
+        "basis": "Assumed topology and supply IDs, not verified physical independence.",
+        "required_domains": [
+          "device",
+          "supply",
+          "hub",
+          "host"
+        ],
+        "has_multiple_copies": true,
+        "requirements_satisfied": false,
+        "groups": [
+          {
+            "group": 1,
+            "copies": [
+              "drive1",
+              "drive2"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "copies": [
+              "drive3",
+              "drive4"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "copies": [
+              "drive5",
+              "drive6"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          }
+        ],
+        "scope": "Shared data paths can still interrupt access. Copy placement is not versioned backup."
+      },
+      "power": {
+        "basis": "Editable peak/average DC power and supply-efficiency assumptions.",
+        "client_power_excluded": true,
+        "excluded_power_modules": [
+          "client_pc"
+        ],
+        "supplies": {
+          "usb_power": {
+            "modules": [
+              "drive1",
+              "drive2",
+              "drive3",
+              "drive4",
+              "drive5",
+              "drive6",
+              "hub"
+            ],
+            "peak_dc_W": 30.0,
+            "average_dc_W": 14.0,
+            "supply_capacity_dc_W": 36.0,
+            "headroom_at_peak_dc_W": 6.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.85,
+            "peak_wall_W": 35.294117647058826,
+            "average_wall_W": 16.47058823529412
+          },
+          "pc_power": {
+            "modules": [
+              "mini_pc"
+            ],
+            "peak_dc_W": 15.0,
+            "average_dc_W": 10.0,
+            "supply_capacity_dc_W": 30.0,
+            "headroom_at_peak_dc_W": 15.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 16.666666666666668,
+            "average_wall_W": 11.11111111111111
+          },
+          "network_power": {
+            "modules": [
+              "network"
+            ],
+            "peak_dc_W": 3.0,
+            "average_dc_W": 2.0,
+            "supply_capacity_dc_W": 5.0,
+            "headroom_at_peak_dc_W": 2.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 3.333333333333333,
+            "average_wall_W": 2.2222222222222223
+          }
+        },
+        "peak_required_dc_W": 48.0,
+        "peak_required_wall_W": 55.294117647058826,
+        "average_wall_W": 29.80392156862745,
+        "annual_energy_kWh": 261.08235294117645,
+        "assumed_tariff_USD_per_kWh": 0.15,
+        "annual_energy_cost_USD": 39.162352941176465,
+        "supply_budgets_satisfied": true,
+        "port_budgets_satisfied": true,
+        "port_budget_failures": [],
+        "thermal_model": null,
+        "actual_measurements": null
+      },
+      "link_budgets": [
+        {
+          "id": "drive1_usb",
+          "from": "drive1",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive2_usb",
+          "from": "drive2",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive3_usb",
+          "from": "drive3",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive4_usb",
+          "from": "drive4",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive5_usb",
+          "from": "drive5",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive6_usb",
+          "from": "drive6",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "hub_to_node",
+          "from": "hub",
+          "to": "mini_pc",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "node_to_network",
+          "from": "mini_pc",
+          "to": "network",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 125000000.0,
+          "assumed_payload_efficiency": 0.9
+        },
+        {
+          "id": "network_to_client",
+          "from": "network",
+          "to": "client_pc",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 125000000.0,
+          "assumed_payload_efficiency": 0.9
+        }
+      ]
+    },
+    {
+      "id": "node_2p5g",
+      "title": "Mini node / 2.5GbE",
+      "active_modules": [
+        "client_pc",
+        "drive1",
+        "drive2",
+        "drive3",
+        "drive4",
+        "drive5",
+        "drive6",
+        "hub",
+        "mini_pc",
+        "network"
+      ],
+      "capacity": {
+        "model": "Whole-device replica groups; each group is limited by its smallest drive.",
+        "raw_bytes": 12000000000000,
+        "copies": 2,
+        "after_copies_bytes": 6000000000000,
+        "reserve_fraction": 0.2,
+        "after_reserve_bytes": 4800000000000,
+        "stranded_bytes_before_reserve": 0,
+        "filesystem_and_index_overhead_bytes": null,
+        "compression_savings_bytes": null
+      },
+      "read": {
+        "direction": "Aggregate archive read to client; one delivered copy.",
+        "raw_link_only_ceiling_Bps": 312500000.0,
+        "raw_min_cut": [
+          "link:node_to_network"
+        ],
+        "assumption_based_payload_bound_Bps": 281250000.0,
+        "payload_min_cut": [
+          "link:node_to_network"
+        ],
+        "copy_bytes": 4000000000000,
+        "copy_fits_capacity_budget": true,
+        "raw_optimistic_minimum_copy_seconds": 12800.0,
+        "assumption_based_optimistic_minimum_copy_seconds": 14222.222222222223,
+        "actual_read_Bps": null,
+        "actual_copy_seconds": null,
+        "limits": "Upper bound assumes parallel reads/load balancing and modeled limits only; time is an optimistic minimum. Writes, replication ingestion, rebuild, cache effects and thermal throttling are not simulated."
+      },
+      "replica_placement": {
+        "basis": "Assumed topology and supply IDs, not verified physical independence.",
+        "required_domains": [
+          "device",
+          "supply",
+          "hub",
+          "host"
+        ],
+        "has_multiple_copies": true,
+        "requirements_satisfied": false,
+        "groups": [
+          {
+            "group": 1,
+            "copies": [
+              "drive1",
+              "drive2"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "copies": [
+              "drive3",
+              "drive4"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "copies": [
+              "drive5",
+              "drive6"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          }
+        ],
+        "scope": "Shared data paths can still interrupt access. Copy placement is not versioned backup."
+      },
+      "power": {
+        "basis": "Editable peak/average DC power and supply-efficiency assumptions.",
+        "client_power_excluded": true,
+        "excluded_power_modules": [
+          "client_pc"
+        ],
+        "supplies": {
+          "usb_power": {
+            "modules": [
+              "drive1",
+              "drive2",
+              "drive3",
+              "drive4",
+              "drive5",
+              "drive6",
+              "hub"
+            ],
+            "peak_dc_W": 30.0,
+            "average_dc_W": 14.0,
+            "supply_capacity_dc_W": 36.0,
+            "headroom_at_peak_dc_W": 6.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.85,
+            "peak_wall_W": 35.294117647058826,
+            "average_wall_W": 16.47058823529412
+          },
+          "pc_power": {
+            "modules": [
+              "mini_pc"
+            ],
+            "peak_dc_W": 15.0,
+            "average_dc_W": 10.0,
+            "supply_capacity_dc_W": 30.0,
+            "headroom_at_peak_dc_W": 15.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 16.666666666666668,
+            "average_wall_W": 11.11111111111111
+          },
+          "network_power": {
+            "modules": [
+              "network"
+            ],
+            "peak_dc_W": 3.0,
+            "average_dc_W": 2.0,
+            "supply_capacity_dc_W": 5.0,
+            "headroom_at_peak_dc_W": 2.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 3.333333333333333,
+            "average_wall_W": 2.2222222222222223
+          }
+        },
+        "peak_required_dc_W": 48.0,
+        "peak_required_wall_W": 55.294117647058826,
+        "average_wall_W": 29.80392156862745,
+        "annual_energy_kWh": 261.08235294117645,
+        "assumed_tariff_USD_per_kWh": 0.15,
+        "annual_energy_cost_USD": 39.162352941176465,
+        "supply_budgets_satisfied": true,
+        "port_budgets_satisfied": true,
+        "port_budget_failures": [],
+        "thermal_model": null,
+        "actual_measurements": null
+      },
+      "link_budgets": [
+        {
+          "id": "drive1_usb",
+          "from": "drive1",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive2_usb",
+          "from": "drive2",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive3_usb",
+          "from": "drive3",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive4_usb",
+          "from": "drive4",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive5_usb",
+          "from": "drive5",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive6_usb",
+          "from": "drive6",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "hub_to_node",
+          "from": "hub",
+          "to": "mini_pc",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "node_to_network",
+          "from": "mini_pc",
+          "to": "network",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 312500000.0,
+          "assumed_payload_efficiency": 0.9
+        },
+        {
+          "id": "network_to_client",
+          "from": "network",
+          "to": "client_pc",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 312500000.0,
+          "assumed_payload_efficiency": 0.9
+        }
+      ]
+    },
+    {
+      "id": "node_10g",
+      "title": "Mini node / 10GbE",
+      "active_modules": [
+        "client_pc",
+        "drive1",
+        "drive2",
+        "drive3",
+        "drive4",
+        "drive5",
+        "drive6",
+        "hub",
+        "mini_pc",
+        "network"
+      ],
+      "capacity": {
+        "model": "Whole-device replica groups; each group is limited by its smallest drive.",
+        "raw_bytes": 12000000000000,
+        "copies": 2,
+        "after_copies_bytes": 6000000000000,
+        "reserve_fraction": 0.2,
+        "after_reserve_bytes": 4800000000000,
+        "stranded_bytes_before_reserve": 0,
+        "filesystem_and_index_overhead_bytes": null,
+        "compression_savings_bytes": null
+      },
+      "read": {
+        "direction": "Aggregate archive read to client; one delivered copy.",
+        "raw_link_only_ceiling_Bps": 625000000.0,
+        "raw_min_cut": [
+          "link:hub_to_node"
+        ],
+        "assumption_based_payload_bound_Bps": 437500000.0,
+        "payload_min_cut": [
+          "link:hub_to_node"
+        ],
+        "copy_bytes": 4000000000000,
+        "copy_fits_capacity_budget": true,
+        "raw_optimistic_minimum_copy_seconds": 6400.0,
+        "assumption_based_optimistic_minimum_copy_seconds": 9142.857142857143,
+        "actual_read_Bps": null,
+        "actual_copy_seconds": null,
+        "limits": "Upper bound assumes parallel reads/load balancing and modeled limits only; time is an optimistic minimum. Writes, replication ingestion, rebuild, cache effects and thermal throttling are not simulated."
+      },
+      "replica_placement": {
+        "basis": "Assumed topology and supply IDs, not verified physical independence.",
+        "required_domains": [
+          "device",
+          "supply",
+          "hub",
+          "host"
+        ],
+        "has_multiple_copies": true,
+        "requirements_satisfied": false,
+        "groups": [
+          {
+            "group": 1,
+            "copies": [
+              "drive1",
+              "drive2"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 2,
+            "copies": [
+              "drive3",
+              "drive4"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          },
+          {
+            "group": 3,
+            "copies": [
+              "drive5",
+              "drive6"
+            ],
+            "independent": {
+              "device": true,
+              "host": false,
+              "hub": false,
+              "site": false,
+              "supply": false
+            },
+            "shared_domains": {
+              "device": [],
+              "host": [
+                "mini_pc"
+              ],
+              "hub": [
+                "hub"
+              ],
+              "site": [
+                "concept_site_a"
+              ],
+              "supply": [
+                "pc_power",
+                "usb_power"
+              ]
+            }
+          }
+        ],
+        "scope": "Shared data paths can still interrupt access. Copy placement is not versioned backup."
+      },
+      "power": {
+        "basis": "Editable peak/average DC power and supply-efficiency assumptions.",
+        "client_power_excluded": true,
+        "excluded_power_modules": [
+          "client_pc"
+        ],
+        "supplies": {
+          "usb_power": {
+            "modules": [
+              "drive1",
+              "drive2",
+              "drive3",
+              "drive4",
+              "drive5",
+              "drive6",
+              "hub"
+            ],
+            "peak_dc_W": 30.0,
+            "average_dc_W": 14.0,
+            "supply_capacity_dc_W": 36.0,
+            "headroom_at_peak_dc_W": 6.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.85,
+            "peak_wall_W": 35.294117647058826,
+            "average_wall_W": 16.47058823529412
+          },
+          "pc_power": {
+            "modules": [
+              "mini_pc"
+            ],
+            "peak_dc_W": 15.0,
+            "average_dc_W": 10.0,
+            "supply_capacity_dc_W": 30.0,
+            "headroom_at_peak_dc_W": 15.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 16.666666666666668,
+            "average_wall_W": 11.11111111111111
+          },
+          "network_power": {
+            "modules": [
+              "network"
+            ],
+            "peak_dc_W": 3.0,
+            "average_dc_W": 2.0,
+            "supply_capacity_dc_W": 5.0,
+            "headroom_at_peak_dc_W": 2.0,
+            "budget_satisfied": true,
+            "assumed_efficiency": 0.9,
+            "peak_wall_W": 3.333333333333333,
+            "average_wall_W": 2.2222222222222223
+          }
+        },
+        "peak_required_dc_W": 48.0,
+        "peak_required_wall_W": 55.294117647058826,
+        "average_wall_W": 29.80392156862745,
+        "annual_energy_kWh": 261.08235294117645,
+        "assumed_tariff_USD_per_kWh": 0.15,
+        "annual_energy_cost_USD": 39.162352941176465,
+        "supply_budgets_satisfied": true,
+        "port_budgets_satisfied": true,
+        "port_budget_failures": [],
+        "thermal_model": null,
+        "actual_measurements": null
+      },
+      "link_budgets": [
+        {
+          "id": "drive1_usb",
+          "from": "drive1",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive2_usb",
+          "from": "drive2",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive3_usb",
+          "from": "drive3",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive4_usb",
+          "from": "drive4",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive5_usb",
+          "from": "drive5",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "drive6_usb",
+          "from": "drive6",
+          "to": "hub",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "hub_to_node",
+          "from": "hub",
+          "to": "mini_pc",
+          "profile_protocol": "USB",
+          "raw_rate_Bps": 625000000.0,
+          "assumed_payload_efficiency": 0.7
+        },
+        {
+          "id": "node_to_network",
+          "from": "mini_pc",
+          "to": "network",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 1250000000.0,
+          "assumed_payload_efficiency": 0.9
+        },
+        {
+          "id": "network_to_client",
+          "from": "network",
+          "to": "client_pc",
+          "profile_protocol": "Ethernet",
+          "raw_rate_Bps": 1250000000.0,
+          "assumed_payload_efficiency": 0.9
+        }
+      ]
+    }
+  ],
+  "execution": {
+    "model_elapsed_seconds": 0.0018175019995396724,
+    "timing_scope": "Local Python validation plus all scenario arithmetic; not I/O performance."
+  }
+}

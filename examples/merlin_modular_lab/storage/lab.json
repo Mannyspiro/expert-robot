@@ -1,0 +1,641 @@
+{
+  "schema": "merlin-modular-storage-lab/1",
+  "hardware_status": "concept_unselected",
+  "actual_measurements": null,
+  "notes": [
+    "All hardware models, performance, power and electricity tariff are unselected assumptions; no devices were accessed.",
+    "Six hypothetical USB-attached SSDs (or SSD plus bridge) each have 2 decimal TB and 500 MB/s assumed read limit.",
+    "USB5 payload efficiency 0.70; Ethernet payload efficiency 0.90. These are editable assumptions, not published payload guarantees.",
+    "The existing client PC power is excluded. Network power is an assumed allocated share. Supply power is DC output, distinct from wall consumption.",
+    "The 20% reserve is a planning assumption, not a filesystem requirement. Compression and filesystem/index overhead are unknown.",
+    "Replication uses whole-device pairs. It is not RAID, an actual storage allocation, or a substitute for versioned backup.",
+    "Read bounds assume independent parallel requests and enough scheduling to use the topology. Writes, ingestion replication and rebuild traffic are excluded."
+  ],
+  "modules": {
+    "drive1": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "drive2": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "drive3": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "drive4": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "drive5": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "drive6": {
+      "kind": "drive",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "usb_bus",
+        "peak": {
+          "value": 4.5,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 500,
+        "unit": "MB/s"
+      },
+      "capacity": {
+        "value": 2,
+        "unit": "TB"
+      }
+    },
+    "hub": {
+      "kind": "data_hub",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "down1": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "down2": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "down3": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "down4": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "down5": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "down6": {
+          "protocol": "USB",
+          "role": "host",
+          "power_limit": {
+            "value": 4.5,
+            "unit": "W"
+          }
+        },
+        "up": {
+          "protocol": "USB",
+          "role": "device"
+        }
+      },
+      "power": {
+        "supply": "usb_power",
+        "input": "external_dc",
+        "peak": {
+          "value": 3,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": null
+    },
+    "mini_pc": {
+      "kind": "compute",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "host"
+        },
+        "net": {
+          "protocol": "Ethernet",
+          "role": "peer"
+        }
+      },
+      "power": {
+        "supply": "pc_power",
+        "input": "external_dc",
+        "peak": {
+          "value": 15,
+          "unit": "W"
+        },
+        "average": {
+          "value": 10,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": {
+        "value": 1000,
+        "unit": "MB/s"
+      }
+    },
+    "network": {
+      "kind": "network",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "node": {
+          "protocol": "Ethernet",
+          "role": "peer"
+        },
+        "client": {
+          "protocol": "Ethernet",
+          "role": "peer"
+        }
+      },
+      "power": {
+        "supply": "network_power",
+        "input": "external_dc",
+        "peak": {
+          "value": 3,
+          "unit": "W"
+        },
+        "average": {
+          "value": 2,
+          "unit": "W"
+        }
+      },
+      "read_payload_limit": null
+    },
+    "client_pc": {
+      "kind": "client",
+      "hardware_model": null,
+      "actual_measurements": null,
+      "site": "concept_site_a",
+      "ports": {
+        "usb": {
+          "protocol": "USB",
+          "role": "host"
+        },
+        "net": {
+          "protocol": "Ethernet",
+          "role": "peer"
+        }
+      },
+      "power": null,
+      "read_payload_limit": {
+        "value": 1000,
+        "unit": "MB/s"
+      }
+    }
+  },
+  "supplies": {
+    "usb_power": {
+      "dc_output_capacity": {
+        "value": 36,
+        "unit": "W"
+      },
+      "assumed_efficiency": 0.85
+    },
+    "pc_power": {
+      "dc_output_capacity": {
+        "value": 30,
+        "unit": "W"
+      },
+      "assumed_efficiency": 0.9
+    },
+    "network_power": {
+      "dc_output_capacity": {
+        "value": 5,
+        "unit": "W"
+      },
+      "assumed_efficiency": 0.9
+    }
+  },
+  "link_profiles": {
+    "usb5": {
+      "protocol": "USB",
+      "raw_rate": {
+        "value": 5,
+        "unit": "Gbps"
+      },
+      "assumed_payload_efficiency": 0.7
+    },
+    "eth1": {
+      "protocol": "Ethernet",
+      "raw_rate": {
+        "value": 1,
+        "unit": "Gbps"
+      },
+      "assumed_payload_efficiency": 0.9
+    },
+    "eth2p5": {
+      "protocol": "Ethernet",
+      "raw_rate": {
+        "value": 2.5,
+        "unit": "Gbps"
+      },
+      "assumed_payload_efficiency": 0.9
+    },
+    "eth10": {
+      "protocol": "Ethernet",
+      "raw_rate": {
+        "value": 10,
+        "unit": "Gbps"
+      },
+      "assumed_payload_efficiency": 0.9
+    }
+  },
+  "connections": {
+    "drive1_usb": {
+      "from": {
+        "module": "drive1",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down1"
+      },
+      "profile": "usb5"
+    },
+    "drive2_usb": {
+      "from": {
+        "module": "drive2",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down2"
+      },
+      "profile": "usb5"
+    },
+    "drive3_usb": {
+      "from": {
+        "module": "drive3",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down3"
+      },
+      "profile": "usb5"
+    },
+    "drive4_usb": {
+      "from": {
+        "module": "drive4",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down4"
+      },
+      "profile": "usb5"
+    },
+    "drive5_usb": {
+      "from": {
+        "module": "drive5",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down5"
+      },
+      "profile": "usb5"
+    },
+    "drive6_usb": {
+      "from": {
+        "module": "drive6",
+        "port": "usb"
+      },
+      "to": {
+        "module": "hub",
+        "port": "down6"
+      },
+      "profile": "usb5"
+    },
+    "hub_to_client": {
+      "from": {
+        "module": "hub",
+        "port": "up"
+      },
+      "to": {
+        "module": "client_pc",
+        "port": "usb"
+      },
+      "profile": "usb5"
+    },
+    "hub_to_node": {
+      "from": {
+        "module": "hub",
+        "port": "up"
+      },
+      "to": {
+        "module": "mini_pc",
+        "port": "usb"
+      },
+      "profile": "usb5"
+    },
+    "node_to_network": {
+      "from": {
+        "module": "mini_pc",
+        "port": "net"
+      },
+      "to": {
+        "module": "network",
+        "port": "node"
+      },
+      "profile": "eth1"
+    },
+    "network_to_client": {
+      "from": {
+        "module": "network",
+        "port": "client"
+      },
+      "to": {
+        "module": "client_pc",
+        "port": "net"
+      },
+      "profile": "eth1"
+    }
+  },
+  "planning": {
+    "copies": 2,
+    "reserve_fraction": 0.2,
+    "copy_size": {
+      "value": 4,
+      "unit": "TB"
+    },
+    "replica_groups": [
+      [
+        "drive1",
+        "drive2"
+      ],
+      [
+        "drive3",
+        "drive4"
+      ],
+      [
+        "drive5",
+        "drive6"
+      ]
+    ],
+    "required_independent_domains": [
+      "device",
+      "supply",
+      "hub",
+      "host"
+    ],
+    "electricity_tariff": {
+      "value": 0.15,
+      "unit": "USD/kWh"
+    }
+  },
+  "scenarios": [
+    {
+      "id": "direct_usb5",
+      "title": "Direct enclosure / USB5",
+      "connections": [
+        "drive1_usb",
+        "drive2_usb",
+        "drive3_usb",
+        "drive4_usb",
+        "drive5_usb",
+        "drive6_usb",
+        "hub_to_client"
+      ],
+      "profile_overrides": {},
+      "sink": "client_pc"
+    },
+    {
+      "id": "node_1g",
+      "title": "Mini node / 1GbE",
+      "connections": [
+        "drive1_usb",
+        "drive2_usb",
+        "drive3_usb",
+        "drive4_usb",
+        "drive5_usb",
+        "drive6_usb",
+        "hub_to_node",
+        "node_to_network",
+        "network_to_client"
+      ],
+      "profile_overrides": {
+        "node_to_network": "eth1",
+        "network_to_client": "eth1"
+      },
+      "sink": "client_pc"
+    },
+    {
+      "id": "node_2p5g",
+      "title": "Mini node / 2.5GbE",
+      "connections": [
+        "drive1_usb",
+        "drive2_usb",
+        "drive3_usb",
+        "drive4_usb",
+        "drive5_usb",
+        "drive6_usb",
+        "hub_to_node",
+        "node_to_network",
+        "network_to_client"
+      ],
+      "profile_overrides": {
+        "node_to_network": "eth2p5",
+        "network_to_client": "eth2p5"
+      },
+      "sink": "client_pc"
+    },
+    {
+      "id": "node_10g",
+      "title": "Mini node / 10GbE",
+      "connections": [
+        "drive1_usb",
+        "drive2_usb",
+        "drive3_usb",
+        "drive4_usb",
+        "drive5_usb",
+        "drive6_usb",
+        "hub_to_node",
+        "node_to_network",
+        "network_to_client"
+      ],
+      "profile_overrides": {
+        "node_to_network": "eth10",
+        "network_to_client": "eth10"
+      },
+      "sink": "client_pc"
+    }
+  ]
+}

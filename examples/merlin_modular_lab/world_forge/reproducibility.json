@@ -1,0 +1,14 @@
+{
+  "schema": "merlin-world-reproducibility/1",
+  "method": "Fresh second Blender process, same installed 4.3.2, generator and recipe; geometry regenerated with rendering disabled.",
+  "same_geometry_signatures": true,
+  "geometry_sha256": "67ade54f777d7fdf4a0c4e3ab634bc497697aade87baf3c7068a4296f9332738",
+  "same_geometry_counts_and_bounds": true,
+  "same_generator_and_recipe": true,
+  "generator_sha256": "3571a6c9cf7e6d312134771a254fe86fe6f3351efd06e61e792cd0ffe65d3616",
+  "recipe_sha256": "723aa0110db3cccddb5a17e6cfcd374ae244bd10c4d688abe6e3e53b704d7532",
+  "glb_byte_identical": true,
+  "glb_sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1",
+  "reproduction_wall_seconds": 0.8963317440002356,
+  "scope": "Pinned local implementation only; no cross-version/device or bit-identical pixel claim."
+}

@@ -1,0 +1,61 @@
+{
+  "schema": "merlin-world-delivery/1",
+  "files": {
+    "README.md": {
+      "bytes": 7117,
+      "sha256": "b4fccb5a3f0ba2f69cf0926f5edd89aed0890ab3fac68382ed9c38cc51f4fa14"
+    },
+    "build_world.py": {
+      "bytes": 20244,
+      "sha256": "3571a6c9cf7e6d312134771a254fe86fe6f3351efd06e61e792cd0ffe65d3616"
+    },
+    "recipe.json": {
+      "bytes": 745,
+      "sha256": "723aa0110db3cccddb5a17e6cfcd374ae244bd10c4d688abe6e3e53b704d7532"
+    },
+    "scene_brief.json": {
+      "bytes": 2416,
+      "sha256": "6f67e9871f8f10f01ae31f9fe7729166791bdac5244f2940e882e61760dc6635"
+    },
+    "verify_glb.py": {
+      "bytes": 5949,
+      "sha256": "b1910a6a5c61fec98fe771c6083eececbfb3fa0adb5af9ab810b86dc63bf03a6"
+    },
+    "Merlin_World_Forge.blend": {
+      "bytes": 2515068,
+      "sha256": "054a9ff5b026fcfc5e2168df65c8656dbf75b6ef2b691dbdef962782a61fc3e0"
+    },
+    "Merlin_World_Forge_Twilight.blend": {
+      "bytes": 2515072,
+      "sha256": "1ba75fbb3c3c904cd8e59e026acd7213209780607891b1432fabadfce6430f44"
+    },
+    "Merlin_World_Forge.glb": {
+      "bytes": 909212,
+      "sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1"
+    },
+    "Preview_desert_day.png": {
+      "bytes": 433668,
+      "sha256": "5ad1590abc29552b6ba99351c767c58c409a2b690834ab5a9cfdd681083bacb1"
+    },
+    "Preview_mint_twilight.png": {
+      "bytes": 411086,
+      "sha256": "3001bfc58f60eccc261364aff25cb948db666191cf2c4c5aa6c59c55012280d2"
+    },
+    "metrics.json": {
+      "bytes": 4016,
+      "sha256": "7c5b1eec4d84a5efea0faf54d5c07163422386d7aca29944e4fd31587c3b25cb"
+    },
+    "glb_validation.json": {
+      "bytes": 684,
+      "sha256": "ea2bc38942b1c42ecef1e67a36a4b7159d39bca6fb17ac70d964c740dfe5b3df"
+    },
+    "reproducibility.json": {
+      "bytes": 833,
+      "sha256": "19967ebd52e5b05bb03297766a58bcf2217088f2ada415a75f69e6f8e23990f3"
+    },
+    "visual_review.json": {
+      "bytes": 1105,
+      "sha256": "896a27a830ec7249ec99640573cbbf886c7058c76bf9aad2af15096688daf66f"
+    }
+  }
+}
