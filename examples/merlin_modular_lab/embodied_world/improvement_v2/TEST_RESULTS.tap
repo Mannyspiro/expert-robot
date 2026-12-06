@@ -1,0 +1,13 @@
+✔ relative/absolute gate is feasible; zero, insufficient or invalid headroom is not assessable (3.001359ms)
+✔ complete final pairs and every per-case safety/task/score/checkpoint constraint gate retention (4.898822ms)
+✔ seeded construction and development selection remain independent of final outcomes (1.233271ms)
+✔ budget counts replay and never reclaims crash reservations; checkpoint corruption is rejected (0.597582ms)
+✔ actual core fixture respects interruption boundaries, conservation, exact resume and meter (39.841169ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 198.485116

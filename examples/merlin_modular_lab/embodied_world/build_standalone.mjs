@@ -15,7 +15,7 @@ const jsonData=value=>'data:application/json;base64,'+Buffer.from(typeof value==
 const policyLinks={policy:jsonData(policy),manifests:{}};
 for(const model of policy.models)policyLinks.manifests[model.id]=jsonData(await readFile(resolve(root,'model_policy',model.archive_manifest),'utf8'));
 const inline=value=>JSON.stringify(value).replaceAll('<','\\u003c');
-for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin_Originals.html'],['models','Merlin_Models_and_Cost.html']]){
+for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin_Originals.html'],['models','Merlin_Models_and_Cost.html'],['experiments','Merlin_Research_Log.html']]){
   let source=await readFile(resolve(root,folder,'app.mjs'),'utf8');
   if(folder==='replays'){
     const marker=/const assetURLs=Object\.freeze\(\{world:new URL\([^\n]+\}\);/;
@@ -36,11 +36,12 @@ for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin
   html=html.replaceAll('href="/workspace"','href="https://merlin-production.wilborn-asso-2808.chatgpt.site/workspace"')
     .replaceAll('href="/world-forge/replays"','href="Merlin_Originals.html"')
     .replaceAll('href="/world-forge/models"','href="Merlin_Models_and_Cost.html"')
+    .replaceAll('href="/world-forge/experiments"','href="Merlin_Research_Log.html"')
     .replaceAll('href="/world-forge"','href="Merlin_World_Forge.html"');
   if(folder==='models')html=html.replace('<script type="application/json" id="model-policy-data"></script>','<script type="application/json" id="model-policy-data">'+inline(policy)+'</script>')
     .replace('<script type="application/json" id="model-policy-links"></script>','<script type="application/json" id="model-policy-links">'+inline(policyLinks)+'</script>');
   await mkdir(output,{recursive:true});await writeFile(resolve(output,name),html);
-  records.push({file:name,size_bytes:Buffer.byteLength(html),embedded_original_assets:folder==='models'?0:2,external_scripts:0});
+  records.push({file:name,size_bytes:Buffer.byteLength(html),embedded_original_assets:['models','experiments'].includes(folder)?0:2,external_scripts:0});
 }
 await writeFile(resolve(output,'standalone_build.json'),JSON.stringify({schema:'merlin-standalone-build/1',records},null,2)+'\n');
 console.log(JSON.stringify(records));

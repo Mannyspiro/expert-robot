@@ -59,7 +59,7 @@
       "physical electronics and sensor/actuator validation"
     ],
     "catalog": "Exactly 1,000 proposed capability outcomes; inert roadmap, not an installed set.",
-    "improvement_verdict": "Original bounded controller candidate rejected; baseline retained. No source self-rewrite, LLM training or recursive improvement trend demonstrated.",
+    "improvement_verdict": "Two completed bounded controller trials retained baseline; v2 development saturated and froze baseline. No further parameter search is started.",
     "not_claimed": [
       "autonomous civilization",
       "biological brain or consciousness",
@@ -70,7 +70,8 @@
       "exact pinned DeepSeek 55-file manifest",
       "self-contained policy-gated streaming notebook",
       "pre-authentication and pre-request admission tests"
-    ]
+    ],
+    "continuation_state_source": "../plan.json"
   },
   "future_actual_resource_measurements": {
     "wall_seconds": null,
@@ -378,7 +379,7 @@
       "rank": 4,
       "id": "pilot_host",
       "title": "Qualify one existing host for the exact small pilot",
-      "status": "blocked_until_host_evidence",
+      "status": "active_bounded_public_synthetic_qualification",
       "ordinal_judgments": {
         "value": 5,
         "prerequisite_impact": 5,
@@ -404,13 +405,14 @@
         "pilot_weights",
         "pilot_documents",
         "execution_policy"
-      ]
+      ],
+      "current_outcome": "Exact runtime source preparation underway on available build computer; no model invocation or qualified Production runtime claimed."
     },
     {
       "rank": 5,
       "id": "feasible_benchmark",
       "title": "Preregister a separate feasible controller benchmark",
-      "status": "ready_to_preregister",
+      "status": "completed_v2_no_development_signal_baseline_retained",
       "ordinal_judgments": {
         "value": 4,
         "prerequisite_impact": 4,
@@ -432,7 +434,8 @@
       "evidence_ids": [
         "improvement",
         "world"
-      ]
+      ],
+      "current_outcome": "See ../improvement_v2/VERIFICATION.json and ../plan.json; no new parameter search is currently selected."
     },
     {
       "rank": 6,

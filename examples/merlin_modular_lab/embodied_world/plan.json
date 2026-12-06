@@ -1,6 +1,6 @@
 {
   "schema": "merlin-embodied-forge-plan/1",
-  "revision": 4,
+  "revision": 8,
   "parent": "merlin-modular-world-lab-20261205",
   "routing": {
     "orchestrator": "initialized",
@@ -25,7 +25,7 @@
     "exact three-model MIT/Apache-2.0 archive allowlist with immutable license and manifest pins",
     "all new inference refused in browser and Site callTool before queue insertion",
     "zero new external spend; unknown costs refused",
-    "three standalone HTML products including Models & Cost",
+    "four standalone HTML products including Models & Cost and Research Log",
     "completed bounded two-generation parameter experiment with honest baseline retention"
   ],
   "bounds": {
@@ -146,8 +146,8 @@
     "public_source": "https://github.com/Mannyspiro/expert-robot/pull/247 ; draft, not merged",
     "site": {
       "status": "published",
-      "version": 22,
-      "source_commit": "c2b10e6fcefb71c2fad0b734dbc18e7514b51aad",
+      "version": 23,
+      "source_commit": "342a4ccc31bbed0a16475e68d26de05869653a9a",
       "visibility": "existing owner-only Site",
       "mcp_present": true
     },
@@ -155,7 +155,8 @@
     "standalone_html": [
       "Merlin_World_Forge.html",
       "Merlin_Originals.html",
-      "Merlin_Models_and_Cost.html"
+      "Merlin_Models_and_Cost.html",
+      "Merlin_Research_Log.html"
     ]
   },
   "frontier_archive": {
@@ -172,11 +173,7 @@
     "legacy_filesystem_live_route": "retired; earlier execution instructions and immutable archive are historical snapshots",
     "retirement_receipt": "model_research/FILESYSTEM_ROUTE_RETIREMENT.json"
   },
-  "previous_revision": {
-    "path": "evidence/plan_revision_3.json",
-    "sha256": "b64ca28b3294f248a64ec561278d6f858c2bb651cfad72c051076f94c4709a99",
-    "preserved_exact_bytes": true
-  },
+  "previous_revision": 7,
   "model_cost_policy": {
     "registry": "model_policy/policy.json",
     "guard": "model_policy/policy.py",
@@ -225,7 +222,10 @@
     "earlier_text_run": "failed after about 120 seconds",
     "earlier_failure_root_cause": "unknown",
     "site_publication_proves_native_host_health": false,
-    "status_read_cancel_routes_available": true
+    "status_read_cancel_routes_available": true,
+    "core_protocol_reported_explicitly": true,
+    "core_protocol_healthy": false,
+    "reporting_missing_fields_as_null": true
   },
   "current_evidence": {
     "core_tests": 21,
@@ -261,5 +261,200 @@
     "gate_weakened_after_observation": false,
     "accepted_policy": "baseline",
     "production_promoted": false
+  },
+  "continuation": {
+    "instruction": "Continue unfinished goals from their last saved result, one at a time. Prefer the smallest useful ready milestone, and decompose larger goals/problems into specific, measurable, achievable, relevant and time-bounded steps.",
+    "ranking_source": "roadmap/ranked_priorities.json",
+    "selection_rule": "First resume the active bounded step. Then choose the smallest ready step with clear usefulness; prerequisites and evidence value outrank mere ease. Record pass, failure or concrete blocker and update this plan before choosing again. Reuse completed evidence; no automatic reruns or scope growth.",
+    "active_goal": "pilot_host",
+    "completed_this_revision": [
+      {
+        "goal": "commercial_policy_release",
+        "scope": "Owner-only Site v22, source PR247 head82c8e391707803f084167fc34bc5fa69fa8e4455, exact-model/cost policy and planner, supported guarded stream route, legacy live retirement.",
+        "evidence": [
+          "evidence/site_v22_publication.json",
+          "evidence/source_publication.json",
+          "deliverables/Drive_Delivery_Restore_Receipt.json"
+        ],
+        "drive_package_bytes": 9032992,
+        "drive_package_members": 290,
+        "all_member_readback_passed": true
+      },
+      {
+        "goal": "feasible_benchmark",
+        "scope": "Preregistered v2 completed, independently reviewed, baseline retained; development saturated, no alternative evaluated on final cases.",
+        "evidence": [
+          "improvement_v2/VERIFICATION.json",
+          "improvement_v2/INDEPENDENT_REVIEW.json"
+        ],
+        "combined_ticks": 109378,
+        "run_bytes": 75945,
+        "acceptance_improvement_demonstrated": false,
+        "further_search": "deferred after saturated development and no selected candidate"
+      },
+      {
+        "goal": "runtime_diagnosis_reporting",
+        "scope": "Live relay now preserves true/false/null, exposes whitelist of explicitly reported fields; fresh host explicitly reports core false, root cause remains unknown.",
+        "evidence": [
+          "evidence/site_v23_publication.json",
+          "evidence/research_log_browser_review.json"
+        ]
+      }
+    ],
+    "blocked_goals": [
+      {
+        "goal": "authorized_deepseek_archive",
+        "reason": "First exact archive is already authorized and prepared. Requires official Google authentication for the zero-incremental-cost worker and actual quota check. No inference-host prerequisite."
+      },
+      {
+        "goal": "runtime_diagnosis",
+        "reason": "Fresh v23 heartbeat explicitly reports core_protocol_healthy:false. Other readiness flags true. Exposed native tools have no host diagnostic logs; the earlier 120 s chat failure cause remains unknown."
+      },
+      {
+        "goal": "pilot_host",
+        "reason": "Production runtime remains unqualified. Build computer has sufficient observed memory and a verified 0.6B GGUF; assess a separately bounded public/synthetic local qualification next."
+      },
+      {
+        "goal": "physical_storage_and_sensors",
+        "reason": "User has no hardware; present work is software/simulation only."
+      },
+      {
+        "goal": "private_business_content",
+        "reason": "Titan content path remains unverified; narrow prior private-file exceptions do not authorize broader routing."
+      }
+    ],
+    "next_ready_goals": [
+      "storage_topology",
+      "memory_benchmark",
+      "module_interfaces",
+      "design_recipe"
+    ],
+    "current_experiment": {
+      "directory": "improvement_v2",
+      "status": "complete_baseline_retained_development_saturated",
+      "core_unchanged": true,
+      "maximum_core_and_replay_ticks": 130000,
+      "maximum_output_bytes": 5000000,
+      "new_model_calls": 0,
+      "new_paid_external_spend_usd": 0,
+      "retune_after_final_data": false,
+      "actual_experiment_ticks": 109152,
+      "actual_including_tests_and_review_ticks": 109378,
+      "actual_output_bytes": 75945,
+      "next_parameter_search_authorized": false
+    },
+    "original_experiment_preserved": "improvement/run/results.json",
+    "small_goal_policy": {
+      "specific": "One output and one active engineering change at a time.",
+      "measurable": "Declare baseline, pass/fail check, source/evidence artifact and cost/resource bounds before execution.",
+      "achievable": "Use existing tools and public/synthetic data first; use only specifically authorized bounded additions.",
+      "relevant": "Tie each step to an observed user goal, missing capability or failed check; avoid cosmetic activity that merely increases file count.",
+      "time_bound": "Each step gets a run cap or a bounded work session, and stops at its recorded result. An unfinished goal resumes from its checkpoint.",
+      "new_private_content": "Inspect approved created resources here only; new private-content routes still require Titan qualification or an explicit scoped exception."
+    },
+    "active_steps": [
+      {
+        "id": "pilot_sources",
+        "output": "Exact runtime/model/license/source pins and resource observation",
+        "check": "Pinned bytes and allowed licenses verified; no model invocation",
+        "budget": "Two bounded public dependencies; source download<=64MiB, expanded<=400MiB"
+      },
+      {
+        "id": "pilot_build",
+        "output": "Minimal CPU-only local wrapper and build receipt",
+        "check": "No tools/server/UI/network execution path; record build result even on budget refusal",
+        "budget": "2 build jobs, 300s wall, <=1GiB work build"
+      },
+      {
+        "id": "pilot_review",
+        "output": "Independent admission/resource review",
+        "check": "Exact hashes, fixed public task, no-network refusal and enforceable limits checked before inference",
+        "budget": "One scoped review; fix concrete blockers only"
+      },
+      {
+        "id": "pilot_trial",
+        "output": "Fixed synthetic task outputs versus deterministic baseline",
+        "check": "Exact preregistered actions and JSON validity; no post-result tuning; baseline retained if model adds no benefit",
+        "budget": "Per child: 3GiB address space, 30s CPU, 45s wall, 2 threads, <=512 context, <=32 output tokens; no paid external API"
+      },
+      {
+        "id": "pilot_result",
+        "output": "Measured qualification/result receipt and next-step decision",
+        "check": "Actual time/RSS/bytes/quality reported separately from unknown energy/total cost; Production remains closed",
+        "budget": "One report and plan checkpoint; no automatic model expansion"
+      }
+    ],
+    "small_ready_queue": [
+      {
+        "id": "storage_topology",
+        "specific": "Change one replica topology to remove modeled shared host/hub/supply domains.",
+        "measure": "Preserve failing baseline; compare capacity/reserve and throughput bounds; independent-domain checker must pass.",
+        "output": "storage_continuation/RESULTS.json and configuration",
+        "budget": "One config, existing standard-library simulator, <=1MiB retained outputs, no hardware or purchases",
+        "relevance": "Fixes the existing six-drive design failure before physical prototyping."
+      },
+      {
+        "id": "memory_benchmark",
+        "specific": "Pack a fixed small public/synthetic set of actual world/role artifacts and restore it exactly.",
+        "measure": "Count all retained bytes, report recall/restore time and memory; compare flat compressed files and monolithic baseline.",
+        "output": "memory_continuation/RESULTS.json and exact corpus manifest",
+        "budget": "<=20MiB input, <=30MiB outputs, one benchmark per representation, no weight compression",
+        "relevance": "Tests whether film-roll storage helps Merlin actual artifacts."
+      },
+      {
+        "id": "module_interfaces",
+        "specific": "Use two small independent software implementations of one existing typed module contract.",
+        "measure": "Compatible exchange passes; type/version/unit mismatches refuse without partial state writes.",
+        "output": "interface_continuation/VERIFICATION.json and small adapters",
+        "budget": "One contract, existing Python/JS tools, <=1MiB outputs, no hardware interface changes",
+        "relevance": "Produces interoperability evidence for the modular draft."
+      },
+      {
+        "id": "forge_review",
+        "specific": "Complete one bounded synthetic job using the existing Forge queue and review records.",
+        "measure": "Interrupted work resumes once; stale or duplicate publication refuses; main unchanged.",
+        "output": "forge_job/VERIFICATION.json and exact artifact reference",
+        "budget": "One lab job; no paid CI, external messages, Production executor or merge",
+        "relevance": "Connects world work to reusable repository evidence."
+      },
+      {
+        "id": "roles_and_jobs",
+        "specific": "Run one selected artifact job through existing researcher/builder/verifier profiles.",
+        "measure": "Compare direct execution with role handoffs; count duplicate work, corrections and retained bytes.",
+        "output": "role_workflow/RESULTS.json",
+        "budget": "One task, existing synthetic roles, no extra model copies or model calls",
+        "relevance": "Tests whether role separation is useful before expanding agents."
+      },
+      {
+        "id": "capability_slice",
+        "specific": "Map the selected task to only necessary leaves of the existing capability tree.",
+        "measure": "Prerequisites close and each chosen leaf has actual tool/evidence or an explicit blocker.",
+        "output": "capabilities/active_task_slice.json",
+        "budget": "One task and <=12 existing candidate leaves; no automatic installation",
+        "relevance": "Prevents the 1000-item roadmap becoming installed bloat."
+      },
+      {
+        "id": "design_recipe",
+        "specific": "Execute one original recipe with a concrete traversability or modular-layout purpose.",
+        "measure": "Seed/config reproduces geometry and one declared layout check passes; retain exact editable source and GLB.",
+        "output": "design_recipe/manifest.json and original asset",
+        "budget": "One existing-tool recipe; choose explicit render/byte bounds before execution",
+        "relevance": "Turns the design book into an inspectable useful object."
+      },
+      {
+        "id": "narrated_video_preproduction",
+        "specific": "Derive one short timed shot list and narration script from an existing verified replay.",
+        "measure": "Every depicted claim maps to existing evidence; duration and output/audio needs are explicit.",
+        "output": "video_brief/README.md",
+        "budget": "One <=45-second proposed episode; no unqualified audio service or paid rendering",
+        "relevance": "Advances the separate finished-video goal without mislabeling HTML replays."
+      }
+    ],
+    "drive_review": {
+      "status": "bounded_discovery_in_progress",
+      "scope": "Existing project outputs and five already approved created resources; other titles metadata only.",
+      "content_to_production_or_external_models": false,
+      "photo_or_unrelated_personal_content": false
+    }
   }
 }

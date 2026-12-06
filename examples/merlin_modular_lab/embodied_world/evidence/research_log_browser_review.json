@@ -1,0 +1,17 @@
+{
+  "schema": "merlin-research-log-browser-review/1",
+  "scope": "managed preview, actual browser UI and exported file",
+  "cases": [
+    "v2 actual final mean",
+    "v2 final_1 baseline vs frozen baseline 588.2 s",
+    "v1 preserved 5 s rejected gate",
+    "return to v2",
+    "actual JSON export and parsed evidence verification"
+  ],
+  "screenshot_inspected": true,
+  "new_experiment_started": false,
+  "model_calls": 0,
+  "download_bytes": 17527,
+  "download_sha256": "b7560574cdbad772f627de3d9b07bd483e098de67330ab3cbefb4d71dd7d70ff",
+  "source_data_sha256": "909aa805442fa41c65eb1154c86a5cbd9855db0aadcf74317a8f4e0503af1e49"
+}

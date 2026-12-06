@@ -39,8 +39,8 @@ provider billing receipts or independent enforcement of an account's bill. A
 live adapter must enforce its provider budget separately. No paid model API or
 paid compute is authorized by this policy.
 
-The owner-only Site is published at **v22**, commit
-`c2b10e6fcefb71c2fad0b734dbc18e7514b51aad`, with MCP present. Publication and the
+The owner-only Site is published at **v23**, commit
+`342a4ccc31bbed0a16475e68d26de05869653a9a`, with MCP present. Publication and the
 policy block are separate from native host health. An earlier text request
 failed after about 120 seconds; its root cause remains unknown.
 
@@ -71,9 +71,9 @@ does not enable transfer; see `FILESYSTEM_ROUTE_RETIREMENT.json`.
 ## Product and experiment status
 
 The original Models & Cost UI reads this registry and exports a storage plan. It
-does not install, infer or spend. Standalone delivery has three HTML files:
+does not install, infer or spend. Standalone delivery has four HTML files:
 `Merlin_World_Forge.html`, `Merlin_Originals.html` and
-`Merlin_Models_and_Cost.html`. Current core/boundary/replay coverage is 21+8+14 =
+`Merlin_Models_and_Cost.html` and `Merlin_Research_Log.html`. Current core/boundary/replay coverage is 21+8+14 =
 43 tests; the Site has 32 scoped tests. Browser review exercised planning,
 available-space validation, actual JSON export and the disabled model control.
 
@@ -83,3 +83,5 @@ minimum. The baseline's 4.5667 seconds of remaining headroom made that gate
 infeasible on the chosen held-out set; it was not weakened afterward. Generation
 2 added no gain. This is bounded synthetic parameter search, not demonstrated
 recursive frontier-model self-improvement. No production policy was promoted.
+
+A separately preregistered v2 is now complete. All 12 development evaluations saturated at 600/600 ready seconds, so the baseline was frozen before final evaluation. The final mean was 592.9333 seconds on both sides: zero gain against a feasible one-second gate, with no alternative evaluated on final cases. The baseline remains retained. Exact results and independent review are in `../improvement_v2/`; the read-only Research Log preserves both negative outcomes. See the latest `../plan.json` for the single active continuation milestone.

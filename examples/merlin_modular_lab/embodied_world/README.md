@@ -6,7 +6,7 @@ The world is deliberately small. The local controller and experiment run without
 
 ## Current status and policy
 
-The existing owner-only Production Site is **published at v22**, from commit `c2b10e6fcefb71c2fad0b734dbc18e7514b51aad`, with its MCP capability present. Publication is separate from native model health or inference qualification. The earlier native text run failed after about 120 seconds; its root cause remains unknown. Current inference refusal is an intentional policy decision, not a diagnosis of that earlier failure.
+The existing owner-only Production Site is **published at v23**, from commit `342a4ccc31bbed0a16475e68d26de05869653a9a`, with its MCP capability present. Publication is separate from native model health or inference qualification. The earlier native text run failed after about 120 seconds; its root cause remains unknown. Current inference refusal is an intentional policy decision, not a diagnosis of that earlier failure.
 
 Only the exact pinned MIT/Apache-2.0 archives in `model_policy/policy.json` are eligible: DeepSeek-V4.1-Flash-1017, Qwen4-35B-A3B-FP8 and the Qwen3-0.6B Q8 pilot. Custom-license models and unreviewed releases are excluded, even if a historical benchmark comparison ranks them highly. All inference is disabled until a separately trusted host, model identity, resource budget and cost qualification exist. A caller-supplied Boolean cannot provide that qualification.
 
@@ -131,7 +131,7 @@ Open `replays/index.html` from the same HTTP server. Three episodes reconstruct 
 
 The raw recipes contain 1,171, 1,198 and 1,529 bytes. They reuse 1,444,948 bytes of original GLB assets. Fourteen deterministic replay tests passed. Root browser checks exercised all three outcomes using the software renderer; GPU and mobile performance remain unmeasured. `evidence/replay_browser_review.json` records a corrected stale playback badge and the actual recheck. Agent review/resource receipts remain bound to their original measured snapshots; the delivery archive manifest binds final bytes.
 
-`build_standalone.mjs` bundles **three standalone HTML files** using esbuild: `Merlin_World_Forge.html`, `Merlin_Originals.html` and `Merlin_Models_and_Cost.html`. Pass `--esbuild=/absolute/path/to/esbuild/lib/main.js` when esbuild is not installed beside the source and `--out=/absolute/destination` to choose output. The world and gallery embed the original GLBs; episodes reuse those assets without storing MP4/video frames. Models & Cost embeds the approved registry and archive evidence links. Standalone simulation and planning remain local; model inference stays disabled under the current policy.
+`build_standalone.mjs` bundles **four standalone HTML files** using esbuild: `Merlin_World_Forge.html`, `Merlin_Originals.html`, `Merlin_Models_and_Cost.html` and `Merlin_Research_Log.html`. Pass `--esbuild=/absolute/path/to/esbuild/lib/main.js` when esbuild is not installed beside the source and `--out=/absolute/destination` to choose output. The world and gallery embed the original GLBs; episodes reuse those assets without storing MP4/video frames. Models & Cost embeds the approved registry and archive evidence links. Standalone simulation and planning remain local; model inference stays disabled under the current policy.
 
 ## Merlin Modular Interface Draft 0.1
 
@@ -162,3 +162,9 @@ The client streams payload chunks bounded at 8 MiB without a giant local weight 
 Drive supplies persistent storage, not inference RAM, GPU memory or model compute. A future inference milestone requires separately trusted host/model/resource/cost qualification before a bounded task comparison can be enabled. Historical research and custom-license comparisons remain available for context but do not broaden the active three-model allowlist.
 
 Herdr.org is the intended inspiration. Its public landing page describes task routing, workflow memory, human gates and observability, but the inspected page exposes no source repository or license. No Herdr code was copied or installed. The local project uses original implementation and the existing canonical Merlin Forge.
+
+## Recorded research and serial continuation
+
+The read-only [Research Log](experiments/README.md) preserves both completed controller trials. V1 rejected a +2.2333-second gain against its unchanged five-second gate, which exceeded remaining headroom. V2's development cases saturated at 600/600 seconds, so it froze the baseline; final cases compared that baseline with itself and achieved zero gain. Neither result advances a controller or establishes model training. Exact preregistration, results, independent reviews and measurements remain in `improvement/` and `improvement_v2/`.
+
+The current `plan.json` follows the user's one-goal-at-a-time instruction. Each completed milestone records its outcome; a concrete blocker allows the next independent ready milestone. The ranked roadmap supplies proposals, while the plan supplies current state. Research outcomes do not silently change model admission or production source.
