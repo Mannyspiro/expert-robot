@@ -1,0 +1,12 @@
+{
+  "catalog_count": 1000,
+  "starter_count": 12,
+  "domains_checked": 20,
+  "terrain_matches": 6,
+  "filter_checks_passed": true,
+  "all_scripts_parse": true,
+  "external_script_dependencies": 0,
+  "network_request_code_found": false,
+  "visual_browser_test": false,
+  "browser_limit": "Installed chromium wrapper lacks its binary; no new browser download."
+}

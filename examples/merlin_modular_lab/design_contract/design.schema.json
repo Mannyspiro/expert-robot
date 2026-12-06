@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Merlin modular design manifest v1",
+  "description": "Metadata for replaceable design boundaries and exact evidence. This schema does not implement a scheduler, simulator, hardware qualification or interface negotiation.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "manifest_version", "design_id", "design_version", "purpose", "scope", "evidence_level", "units", "configuration_refs", "interface_types", "modules", "connections", "assumptions", "resource_budgets", "evidence", "acceptance", "metadata_license"],
+  "properties": {
+    "$schema": {"const": "./design.schema.json"},
+    "manifest_version": {"const": "merlin-modular-design/1"},
+    "design_id": {"$ref": "#/$defs/id"},
+    "design_version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "purpose": {"$ref": "#/$defs/text"},
+    "scope": {"$ref": "#/$defs/text"},
+    "evidence_level": {
+      "type": "object", "additionalProperties": false,
+      "required": ["kind", "demonstrated", "not_demonstrated", "physical_validation"],
+      "properties": {
+        "kind": {"enum": ["concept_only", "arithmetic_model", "geometry_and_render"]},
+        "demonstrated": {"$ref": "#/$defs/texts"},
+        "not_demonstrated": {"$ref": "#/$defs/texts"},
+        "physical_validation": {"const": "not_performed"}
+      }
+    },
+    "units": {"type": "object", "minProperties": 1, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "string", "minLength": 1, "maxLength": 24}},
+    "configuration_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+    "interface_types": {
+      "type": "object", "minProperties": 1, "maxProperties": 32,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["kind", "representation", "unit"],
+        "properties": {
+          "kind": {"enum": ["data", "geometry", "placement", "scene", "power", "artifacts"]},
+          "representation": {"$ref": "#/$defs/text"},
+          "unit": {"type": ["string", "null"], "minLength": 1, "maxLength": 24}
+        }
+      }
+    },
+    "modules": {"type": "object", "minProperties": 1, "maxProperties": 32, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/module"}},
+    "connections": {
+      "type": "array", "maxItems": 128,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["from", "to", "purpose"],
+        "properties": {"from": {"$ref": "#/$defs/endpoint"}, "to": {"$ref": "#/$defs/endpoint"}, "purpose": {"$ref": "#/$defs/text"}}
+      }
+    },
+    "assumptions": {"$ref": "#/$defs/texts"},
+    "resource_budgets": {
+      "type": "object", "minProperties": 1, "maxProperties": 32,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {
+        "type": "object", "additionalProperties": false,
+        "required": ["unit", "planned", "actual", "interpretation"],
+        "properties": {
+          "unit": {"type": "string", "minLength": 1, "maxLength": 24},
+          "planned": {"anyOf": [{"type": "null"}, {"allOf": [{"$ref": "#/$defs/value_ref"}, {"properties": {"basis": {"enum": ["configured_assumption", "computed_bound"]}}}]}]},
+          "actual": {"anyOf": [{"type": "null"}, {"allOf": [{"$ref": "#/$defs/value_ref"}, {"properties": {"basis": {"enum": ["measured_local_execution", "measured_artifact"]}}}]}]},
+          "interpretation": {"$ref": "#/$defs/text"}
+        }
+      }
+    },
+    "evidence": {"type": "object", "minProperties": 1, "maxProperties": 64, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"$ref": "#/$defs/evidence"}},
+    "acceptance": {
+      "type": "array", "minItems": 1, "maxItems": 64,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["id", "target", "status", "observation", "evidence_refs"],
+        "properties": {
+          "id": {"$ref": "#/$defs/id"}, "target": {"$ref": "#/$defs/text"},
+          "status": {"enum": ["pass", "fail", "not_evaluated"]},
+          "observation": {"$ref": "#/$defs/text"},
+          "evidence_refs": {"type": "array", "items": {"$ref": "#/$defs/ref"}}
+        },
+        "if": {"properties": {"status": {"enum": ["pass", "fail"]}}},
+        "then": {"properties": {"evidence_refs": {"minItems": 1}}}
+      }
+    },
+    "metadata_license": {"const": "MIT"}
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[a-z][a-z0-9_]{0,47}$"},
+    "text": {"type": "string", "minLength": 1, "maxLength": 1600},
+    "texts": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/text"}},
+    "ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["evidence_id", "json_pointer"],
+      "properties": {"evidence_id": {"$ref": "#/$defs/id"}, "json_pointer": {"type": "string", "pattern": "^(?:/(?:[^~]|~[01])*)*$"}}
+    },
+    "value_ref": {
+      "type": "object", "additionalProperties": false,
+      "required": ["basis", "source"],
+      "properties": {
+        "basis": {"enum": ["configured_assumption", "computed_bound", "measured_local_execution", "measured_artifact"]},
+        "source": {"$ref": "#/$defs/ref"}
+      }
+    },
+    "ports": {"type": "object", "maxProperties": 32, "propertyNames": {"$ref": "#/$defs/id"}, "additionalProperties": {"type": "object", "additionalProperties": false, "required": ["type"], "properties": {"type": {"$ref": "#/$defs/id"}}}},
+    "module": {
+      "type": "object", "additionalProperties": false,
+      "required": ["role", "boundary_kind", "replaceable", "replacement_rule", "source_refs", "inputs", "outputs"],
+      "properties": {
+        "role": {"$ref": "#/$defs/text"},
+        "boundary_kind": {"enum": ["physical_concept", "procedural_stage"]},
+        "replaceable": {"type": "boolean"},
+        "replacement_rule": {"$ref": "#/$defs/text"},
+        "source_refs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ref"}},
+        "inputs": {"$ref": "#/$defs/ports"}, "outputs": {"$ref": "#/$defs/ports"}
+      }
+    },
+    "endpoint": {"type": "object", "additionalProperties": false, "required": ["module", "port"], "properties": {"module": {"$ref": "#/$defs/id"}, "port": {"$ref": "#/$defs/id"}}},
+    "evidence": {
+      "type": "object", "additionalProperties": false,
+      "required": ["path", "sha256", "bytes", "kind", "description"],
+      "properties": {
+        "path": {"type": "string", "minLength": 1, "maxLength": 512, "description": "Local relative path, resolved from the manifest directory."},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 0},
+        "kind": {"enum": ["configuration", "source_code", "result", "artifact", "review", "test_log"]},
+        "description": {"$ref": "#/$defs/text"}
+      }
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "revision": "world-forge-garden-r2",
+  "parent": "world-forge-garden-r1",
+  "reason": "Installed Blender lacks OpenImageDenoise support, so CPU Cycles explicitly uses 64 samples without denoising. Exact first renders showed cropped side corners; orthographic scale increased from 65 to 75 metres to include the complete terrain.",
+  "invariants": ["Seed 104729", "All mesh geometry and object transforms", "Two style palettes", "640 by 512 resolution"],
+  "geometry": {
+    "world": "48 metre miniature desert terrain with a flattened observatory clearing and protected route",
+    "modular_design": "Six-column open canopy, replaceable panel modules, bench sections and route markers",
+    "foliage": "Original shared-mesh succulent and agave rosette families, seeded instances",
+    "rocks": "Three original shared low-polygon rock meshes",
+    "boundary_cases": ["no plants in central clearing or protected route", "finite coordinates", "glTF bounds agree with Blender"]
+  },
+  "units": {"length": "metres", "time": "seconds", "angle": "radians"},
+  "materials": {
+    "desert_day": "Sand, terracotta, pale ceramic, sage foliage and restrained mint indicators",
+    "mint_twilight": "Dark indigo terrain, green foliage, cool ceramic and brighter mint indicators",
+    "invariant": "Only material values, world background and light values change; all geometry and object transforms stay fixed."
+  },
+  "shots": [
+    {"id": "day-overview", "start": 0, "end": 1, "framing": "Oblique orthographic establishing still, whole terrain plus visible modular pavilion", "action": "Generate and render the daylight material/light preset", "motion": "Static camera; no activity animation", "check": "Terrain, foliage, route and modular canopy are visually separable at 640 by 512 pixels"},
+    {"id": "twilight-overview", "start": 1, "end": 2, "framing": "Exact same camera and geometry as daylight still", "action": "Apply contrasting twilight materials and lighting, then render", "motion": "Static camera; no geometry change", "check": "Geometry signature is identical and visible palette/lighting differ"}
+  ],
+  "evidence_class": "Procedural geometry generation and rendered illustration, not physical simulation",
+  "acceptance": ["same-geometry style comparison", "original dependency-free generator", "editable blend", "portable GLB", "finite bounds and shared mesh statistics", "inspect actual rendered PNGs"]
+}

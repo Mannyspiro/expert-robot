@@ -1,0 +1,44 @@
+{
+  "schema": "merlin-design-manifest-validation/1",
+  "result": "pass",
+  "validator": "jsonschema.Draft202012Validator",
+  "jsonschema_version": "4.26.0",
+  "schema_sha256": "7b7a3e35fcb6fb408e724749ed7e18500298144531ae9629a8c62d890c5cfacf",
+  "validator_source_sha256": "97267b1889bcc154cfabd23d4c9cc12d8a4a798e2cd7930bcb3cf9f811f1f9a5",
+  "examples": [
+    {
+      "file": "storage_node.design.json",
+      "sha256": "2efcc296f52dacc08c093accd3f3ef11e6a70eeefaf7dec6a408aaa06fbd4fe0",
+      "schema_valid": true,
+      "reference_checks_valid": true,
+      "evidence_files_verified": 7,
+      "references_resolved": 30,
+      "module_count": 6,
+      "typed_connections_checked": 8,
+      "declared_acceptance_statuses": {
+        "pass": 4,
+        "fail": 1,
+        "not_evaluated": 1
+      },
+      "evidence_level": "arithmetic_model"
+    },
+    {
+      "file": "world_forge.design.json",
+      "sha256": "78d6f973afedddb2569dd03136175f40623b32aae656af29c975ea5c3b802c10",
+      "schema_valid": true,
+      "reference_checks_valid": true,
+      "evidence_files_verified": 13,
+      "references_resolved": 30,
+      "module_count": 7,
+      "typed_connections_checked": 7,
+      "declared_acceptance_statuses": {
+        "pass": 5,
+        "fail": 0,
+        "not_evaluated": 1
+      },
+      "evidence_level": "geometry_and_render"
+    }
+  ],
+  "elapsed_seconds": 0.047638287999689055,
+  "scope": "Schema, local evidence hashes/sizes, JSON Pointers, declared port directions/types and numeric budget-reference checks. Acceptance statuses are documented evidence claims, not rerun or certified by this metadata validator. No simulator, renderer, scheduler, network or hardware access is invoked."
+}

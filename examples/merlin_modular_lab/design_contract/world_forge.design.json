@@ -1,0 +1,575 @@
+{
+  "$schema": "./design.schema.json",
+  "manifest_version": "merlin-modular-design/1",
+  "design_id": "world_forge",
+  "design_version": "1.0.0",
+  "purpose": "Describe useful replacement seams in the original procedural Sonoran observatory garden and preserve its geometry/render evidence.",
+  "scope": "The current implementation is one Blender generator. Modules below are documented design boundaries within that generator, not separately installed plug-ins or an implemented plug-in API. Existing recipe and code remain authoritative.",
+  "evidence_level": {
+    "kind": "geometry_and_render",
+    "demonstrated": [
+      "Original terrain, shared foliage/rock geometry, modular pavilion and two rendered styles.",
+      "Geometry invariance across styles, fresh-process regeneration and bounded GLB checks."
+    ],
+    "not_demonstrated": [
+      "Physics, ecology, structural adequacy, manufactured hardware performance or actual interactive gameplay.",
+      "A complete glTF conformance certification, Godot import or independently deployable stage system."
+    ],
+    "physical_validation": "not_performed"
+  },
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "data": "B",
+    "time": "s",
+    "count": "count",
+    "pixels": "px"
+  },
+  "configuration_refs": [
+    {
+      "evidence_id": "world_recipe",
+      "json_pointer": ""
+    },
+    {
+      "evidence_id": "world_brief",
+      "json_pointer": ""
+    }
+  ],
+  "metadata_license": "MIT",
+  "interface_types": {
+    "mesh_set": {
+      "kind": "geometry",
+      "representation": "Original Blender mesh objects/datablocks with explicit metre scale and Z-up convention.",
+      "unit": "m"
+    },
+    "placement_field": {
+      "kind": "placement",
+      "representation": "Seeded height function plus clearing/route origin-exclusion predicates over x/y coordinates.",
+      "unit": "m"
+    },
+    "instance_set": {
+      "kind": "geometry",
+      "representation": "Shared mesh references and instance transforms; preserve instance family identity.",
+      "unit": "m"
+    },
+    "blender_scene": {
+      "kind": "scene",
+      "representation": "Assembled Blender geometry with camera, material references and lights.",
+      "unit": "m"
+    },
+    "delivery_files": {
+      "kind": "artifacts",
+      "representation": "Editable blend snapshots, daylight GLB, PNG previews and local evidence records.",
+      "unit": "B"
+    }
+  },
+  "modules": {
+    "terrain": {
+      "role": "Seeded heightfield, cutaway sides and protected route/clearing field.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Preserve the declared output contract and units, update the existing recipe/code, regenerate geometry/export evidence, and inspect final previews. Replacements do not inherit prior acceptance automatically.",
+      "source_refs": [
+        {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/terrain"
+        },
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "surface": {
+          "type": "mesh_set"
+        },
+        "placement": {
+          "type": "placement_field"
+        }
+      }
+    },
+    "asset_library": {
+      "role": "Original shared succulent, agave-rosette and rock mesh templates.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Preserve the declared output contract and units, update the existing recipe/code, regenerate geometry/export evidence, and inspect final previews. Replacements do not inherit prior acceptance automatically.",
+      "source_refs": [
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "meshes": {
+          "type": "mesh_set"
+        }
+      }
+    },
+    "placement": {
+      "role": "Seeded foliage/rock instance placement with explicit plant-origin exclusions.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Preserve the declared output contract and units, update the existing recipe/code, regenerate geometry/export evidence, and inspect final previews. Replacements do not inherit prior acceptance automatically.",
+      "source_refs": [
+        {
+          "evidence_id": "world_recipe",
+          "json_pointer": ""
+        },
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {
+        "field": {
+          "type": "placement_field"
+        },
+        "assets": {
+          "type": "mesh_set"
+        }
+      },
+      "outputs": {
+        "instances": {
+          "type": "instance_set"
+        }
+      }
+    },
+    "pavilion": {
+      "role": "Separately editable platform, columns, canopy panels, benches and sculptural instrument.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Preserve the declared output contract and units, update the existing recipe/code, regenerate geometry/export evidence, and inspect final previews. Replacements do not inherit prior acceptance automatically.",
+      "source_refs": [
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "geometry": {
+          "type": "mesh_set"
+        }
+      }
+    },
+    "assembly": {
+      "role": "Collect terrain, instances and pavilion, then establish the comparison camera.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Preserve the declared output contract and units, update the existing recipe/code, regenerate geometry/export evidence, and inspect final previews. Replacements do not inherit prior acceptance automatically.",
+      "source_refs": [
+        {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/camera"
+        },
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {
+        "terrain": {
+          "type": "mesh_set"
+        },
+        "foliage_rocks": {
+          "type": "instance_set"
+        },
+        "pavilion": {
+          "type": "mesh_set"
+        }
+      },
+      "outputs": {
+        "scene": {
+          "type": "blender_scene"
+        }
+      }
+    },
+    "style": {
+      "role": "set_style material/light presets; geometry and object transforms must remain invariant.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Change material/world/light values only for a style comparison; preserve mesh/object-transform signature and matched camera, then render and review both exact outputs.",
+      "source_refs": [
+        {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/styles"
+        },
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {
+        "scene": {
+          "type": "blender_scene"
+        }
+      },
+      "outputs": {
+        "scene": {
+          "type": "blender_scene"
+        }
+      }
+    },
+    "delivery": {
+      "role": "Save editable scenes, export daylight GLB and render both previews with recorded metrics.",
+      "boundary_kind": "procedural_stage",
+      "replaceable": true,
+      "replacement_rule": "Keep explicit file formats and units, verify exported mesh references/bounds, record hashes/timings and review actual previews. Other renderers require fresh appearance/compatibility evidence.",
+      "source_refs": [
+        {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/render"
+        },
+        {
+          "evidence_id": "world_generator",
+          "json_pointer": ""
+        },
+        {
+          "evidence_id": "world_glb_checker",
+          "json_pointer": ""
+        }
+      ],
+      "inputs": {
+        "scene": {
+          "type": "blender_scene"
+        }
+      },
+      "outputs": {
+        "files": {
+          "type": "delivery_files"
+        }
+      }
+    }
+  },
+  "connections": [
+    {
+      "from": {
+        "module": "terrain",
+        "port": "placement"
+      },
+      "to": {
+        "module": "placement",
+        "port": "field"
+      },
+      "purpose": "Place instances against the original height/exclusion field."
+    },
+    {
+      "from": {
+        "module": "asset_library",
+        "port": "meshes"
+      },
+      "to": {
+        "module": "placement",
+        "port": "assets"
+      },
+      "purpose": "Retain shared mesh templates."
+    },
+    {
+      "from": {
+        "module": "terrain",
+        "port": "surface"
+      },
+      "to": {
+        "module": "assembly",
+        "port": "terrain"
+      },
+      "purpose": "Supply the terrain display geometry."
+    },
+    {
+      "from": {
+        "module": "placement",
+        "port": "instances"
+      },
+      "to": {
+        "module": "assembly",
+        "port": "foliage_rocks"
+      },
+      "purpose": "Supply seeded shared instances."
+    },
+    {
+      "from": {
+        "module": "pavilion",
+        "port": "geometry"
+      },
+      "to": {
+        "module": "assembly",
+        "port": "pavilion"
+      },
+      "purpose": "Supply replaceable architectural concept geometry."
+    },
+    {
+      "from": {
+        "module": "assembly",
+        "port": "scene"
+      },
+      "to": {
+        "module": "style",
+        "port": "scene"
+      },
+      "purpose": "Apply a declared style to the same scene geometry."
+    },
+    {
+      "from": {
+        "module": "style",
+        "port": "scene"
+      },
+      "to": {
+        "module": "delivery",
+        "port": "scene"
+      },
+      "purpose": "Render and export the selected styled scene."
+    }
+  ],
+  "assumptions": [
+    "The native example was generated with installed Blender 4.3.2 and no external assets, add-ons or model inference.",
+    "The seed is reproducible within the pinned generator/configuration; byte-identical pixels across versions or devices are not promised.",
+    "Plant exclusion applies to origins, not a tested full-shape collision or avatar-navigation clearance.",
+    "Styles alter material/light values, not mesh geometry. Twilight has deliberately dark peripheral details.",
+    "Module boundaries describe refactoring/replacement intent within the present script, not a new execution framework."
+  ],
+  "resource_budgets": {
+    "render_threads": {
+      "unit": "count",
+      "planned": {
+        "basis": "configured_assumption",
+        "source": {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/render/threads"
+        }
+      },
+      "actual": null,
+      "interpretation": "Configured thread count, not measured CPU utilization or a physical core allocation guarantee."
+    },
+    "samples_per_pixel": {
+      "unit": "count",
+      "planned": {
+        "basis": "configured_assumption",
+        "source": {
+          "evidence_id": "world_recipe",
+          "json_pointer": "/render/samples"
+        }
+      },
+      "actual": null,
+      "interpretation": "Configured Cycles sampling setting; no sampling-efficiency claim is made."
+    },
+    "generator_execution": {
+      "unit": "s",
+      "planned": null,
+      "actual": {
+        "basis": "measured_local_execution",
+        "source": {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/total_wall_seconds"
+        }
+      },
+      "interpretation": "Observed inside-generator wall time includes geometry, save/export and both renders; startup/review time is excluded."
+    },
+    "portable_model_size": {
+      "unit": "B",
+      "planned": null,
+      "actual": {
+        "basis": "measured_artifact",
+        "source": {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/files/Merlin_World_Forge.glb/bytes"
+        }
+      },
+      "interpretation": "Actual accepted GLB file size, not a forecast for other designs."
+    },
+    "peak_process_memory": {
+      "unit": "B",
+      "planned": null,
+      "actual": null,
+      "interpretation": "Peak process memory and a render-memory allocation ceiling were not measured."
+    }
+  },
+  "evidence": {
+    "world_recipe": {
+      "path": "../world_forge/recipe.json",
+      "sha256": "723aa0110db3cccddb5a17e6cfcd374ae244bd10c4d688abe6e3e53b704d7532",
+      "bytes": 745,
+      "kind": "configuration",
+      "description": "Authoritative seed, units, terrain/instance and render settings."
+    },
+    "world_brief": {
+      "path": "../world_forge/scene_brief.json",
+      "sha256": "6f67e9871f8f10f01ae31f9fe7729166791bdac5244f2940e882e61760dc6635",
+      "bytes": 2416,
+      "kind": "configuration",
+      "description": "Visual intent, invariants and inspected framing revision."
+    },
+    "world_generator": {
+      "path": "../world_forge/build_world.py",
+      "sha256": "3571a6c9cf7e6d312134771a254fe86fe6f3351efd06e61e792cd0ffe65d3616",
+      "bytes": 20244,
+      "kind": "source_code",
+      "description": "Original GPL-3.0-or-later Blender-Python generator; metadata MIT does not relicense it."
+    },
+    "world_glb_checker": {
+      "path": "../world_forge/verify_glb.py",
+      "sha256": "b1910a6a5c61fec98fe771c6083eececbfb3fa0adb5af9ab810b86dc63bf03a6",
+      "bytes": 5949,
+      "kind": "source_code",
+      "description": "Focused independent GLB parser/checks."
+    },
+    "world_metrics": {
+      "path": "../world_forge/metrics.json",
+      "sha256": "7c5b1eec4d84a5efea0faf54d5c07163422386d7aca29944e4fd31587c3b25cb",
+      "bytes": 4016,
+      "kind": "result",
+      "description": "Measured scene statistics, signatures, output bytes and local timing."
+    },
+    "world_glb_validation": {
+      "path": "../world_forge/glb_validation.json",
+      "sha256": "ea2bc38942b1c42ecef1e67a36a4b7159d39bca6fb17ac70d964c740dfe5b3df",
+      "bytes": 684,
+      "kind": "result",
+      "description": "Embedded-buffer, mesh-reference, triangle and transformed-bounds checks."
+    },
+    "world_reproduction": {
+      "path": "../world_forge/reproducibility.json",
+      "sha256": "19967ebd52e5b05bb03297766a58bcf2217088f2ada415a75f69e6f8e23990f3",
+      "bytes": 833,
+      "kind": "result",
+      "description": "Fresh-process same-generator/config geometry and GLB reproduction evidence."
+    },
+    "world_review": {
+      "path": "../world_forge/visual_review.json",
+      "sha256": "896a27a830ec7249ec99640573cbbf886c7058c76bf9aad2af15096688daf66f",
+      "bytes": 1105,
+      "kind": "review",
+      "description": "Author and independent collaborator review tied to the final PNG hashes."
+    },
+    "day_blend": {
+      "path": "../world_forge/Merlin_World_Forge.blend",
+      "sha256": "054a9ff5b026fcfc5e2168df65c8656dbf75b6ef2b691dbdef962782a61fc3e0",
+      "bytes": 2515068,
+      "kind": "artifact",
+      "description": "Editable daylight scene."
+    },
+    "twilight_blend": {
+      "path": "../world_forge/Merlin_World_Forge_Twilight.blend",
+      "sha256": "1ba75fbb3c3c904cd8e59e026acd7213209780607891b1432fabadfce6430f44",
+      "bytes": 2515072,
+      "kind": "artifact",
+      "description": "Editable twilight scene with the same geometry."
+    },
+    "day_glb": {
+      "path": "../world_forge/Merlin_World_Forge.glb",
+      "sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1",
+      "bytes": 909212,
+      "kind": "artifact",
+      "description": "Self-contained daylight geometry/material GLB."
+    },
+    "day_preview": {
+      "path": "../world_forge/Preview_desert_day.png",
+      "sha256": "5ad1590abc29552b6ba99351c767c58c409a2b690834ab5a9cfdd681083bacb1",
+      "bytes": 433668,
+      "kind": "artifact",
+      "description": "Inspected daylight preview."
+    },
+    "twilight_preview": {
+      "path": "../world_forge/Preview_mint_twilight.png",
+      "sha256": "3001bfc58f60eccc261364aff25cb948db666191cf2c4c5aa6c59c55012280d2",
+      "bytes": 411086,
+      "kind": "artifact",
+      "description": "Inspected twilight preview."
+    }
+  },
+  "acceptance": [
+    {
+      "id": "origin_exclusions",
+      "target": "Zero plant origins in the configured clearing and protected route.",
+      "status": "pass",
+      "observation": "Both recorded origin counts are zero; full-shape clearance remains outside scope.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/protected_route_plant_origins"
+        },
+        {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/clearing_plant_origins"
+        }
+      ]
+    },
+    {
+      "id": "style_geometry_invariant",
+      "target": "Mesh vertices/faces and object transforms remain identical across styles.",
+      "status": "pass",
+      "observation": "The two style geometry signatures agree.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/same_geometry_across_styles"
+        },
+        {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/style_results"
+        }
+      ]
+    },
+    {
+      "id": "fresh_reproduction",
+      "target": "Fresh local regeneration reproduces the geometry signature and GLB.",
+      "status": "pass",
+      "observation": "The final generator/configuration reproduced matching counts/bounds/signature and byte-identical GLB.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_reproduction",
+          "json_pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "export_bounds",
+      "target": "GLB transformed bounds differ by no more than 0.01 m and preserve mesh/triangle counts.",
+      "status": "pass",
+      "observation": "Recorded difference is approximately 4.42e-8 m, with mesh and triangle checks passed.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_glb_validation",
+          "json_pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "preview_readability",
+      "target": "Inspect final day/twilight previews for complete framing and readable style distinction.",
+      "status": "pass",
+      "observation": "Author and independent collaborator found no blocking defect; some twilight peripheral details remain dark.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_review",
+          "json_pointer": ""
+        },
+        {
+          "evidence_id": "day_preview",
+          "json_pointer": ""
+        },
+        {
+          "evidence_id": "twilight_preview",
+          "json_pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "physics_and_interaction",
+      "target": "Run explicit physics and interactive acceptance before making such claims.",
+      "status": "not_evaluated",
+      "observation": "No physics solver, structural check or interactive-engine import was run.",
+      "evidence_refs": [
+        {
+          "evidence_id": "world_metrics",
+          "json_pointer": "/physics_solver_run"
+        },
+        {
+          "evidence_id": "world_review",
+          "json_pointer": "/interactive_engine_validation"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schema": "merlin-heightfield-experiment/1",
+  "python": "3.12.16",
+  "source": "original synthetic procedural heightfield",
+  "samples": 65536,
+  "checks": {
+    "reference_cases": 3,
+    "invalid_inputs_rejected": 5
+  },
+  "seed": 42,
+  "units": "metres",
+  "exact_master_retained": true,
+  "lossy_derivative": true,
+  "source_range_m": [
+    50.029788970947266,
+    181.32667541503906
+  ],
+  "error_bound_m": 0.001953154802777142,
+  "observed_max_error_m": 0.0019531033464232905,
+  "rmse_m": 0.0011249245698532557,
+  "scenario_allowed_error_m": 0.01,
+  "accepted_for_this_scenario": true,
+  "master_raw_bytes": 262144,
+  "master_compressed_bytes": 226825,
+  "derivative_raw_bytes_with_metadata": 131740,
+  "derivative_compressed_bytes_with_metadata": 123678,
+  "all_retained_representation_bytes": 743719,
+  "encode_wall_ms": 12.242203,
+  "encode_process_cpu_ms": 12.241301,
+  "decode_wall_ms": 3.34002,
+  "peak_process_memory_bytes": null,
+  "measurements": "One local run on this exact synthetic fixture; no general performance claim.",
+  "artifacts": [
+    {
+      "name": "terrain_master.f32",
+      "bytes": 262144,
+      "sha256": "74a1ffd29fd91404ada8f658426ab68b3a723bf06aeb335879cd9c5785ec3941"
+    },
+    {
+      "name": "terrain_master.f32.zlib",
+      "bytes": 226825,
+      "sha256": "4f2f51724c8db68c6ab89def2797a485178195a6aaf302d27746f6795c9a107d"
+    },
+    {
+      "name": "terrain_preview.u16",
+      "bytes": 131072,
+      "sha256": "8e18c2d45af021a5a72bdf4e2888aa512194257c0bd88a842d2e56b89638ee86"
+    },
+    {
+      "name": "terrain_preview.u16.zlib",
+      "bytes": 123010,
+      "sha256": "80f095f08227ade2eee36c65957a499e91fe476f896e1029d7cda2683d330afe"
+    },
+    {
+      "name": "terrain_preview.json",
+      "bytes": 668,
+      "sha256": "222cec07b8d484a313e390838efee5ca4e85a1b883e92e601ff6387f2ae0baa8"
+    }
+  ],
+  "limits": [
+    "Quantization is lossy; exact master remains separately retained.",
+    "The 1 cm error allowance is a declared display-terrain scenario, not a universal tolerance.",
+    "Retaining all comparison variants increases current storage; no net reclamation is claimed.",
+    "Glyphs and xenomaths are not responsible for these savings; the representation is ordinary bounded quantization.",
+    "Synthetic landform generation is not physical erosion or hardware simulation."
+  ]
+}

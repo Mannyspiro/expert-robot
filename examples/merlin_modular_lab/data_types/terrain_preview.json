@@ -1,0 +1,20 @@
+{
+  "declared_error_bound_m": 0.001953154802777142,
+  "dtype": "uint16_le",
+  "interpretation": "A display-terrain derivative. Do not substitute for engineering/scientific source values without an explicit error budget.",
+  "lossless": false,
+  "observed_max_error_m": 0.0019531033464232905,
+  "scenario_allowed_error_m": 0.01,
+  "schema": "merlin-derived-heightfield/1",
+  "seed": 42,
+  "shape": [
+    256,
+    256
+  ],
+  "source_dtype": "float32_le",
+  "source_role": "exact_retained_master",
+  "source_sha256": "74a1ffd29fd91404ada8f658426ab68b3a723bf06aeb335879cd9c5785ec3941",
+  "units": "metres",
+  "value_offset": 0.0,
+  "value_quantum": 0.003906309605554284
+}

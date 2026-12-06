@@ -1,0 +1,26 @@
+{
+  "schema": "merlin-glb-check/1",
+  "file": "Merlin_World_Forge.glb",
+  "sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1",
+  "bytes": 909212,
+  "glb_version": 2,
+  "embedded_buffers": true,
+  "mesh_nodes": 321,
+  "distinct_referenced_meshes": 79,
+  "instantiated_triangles": 44026,
+  "bounds_in_blender_metres": {
+    "min": [
+      -24.0,
+      -24.0,
+      -2.4000000953674316
+    ],
+    "max": [
+      24.0,
+      24.0,
+      5.390002683272883
+    ]
+  },
+  "max_bounds_difference_m": 4.423566224431852e-08,
+  "checks_passed": true,
+  "scope": "Bounded structural and actual-position checks; no complete glTF validator or game-engine import was run."
+}

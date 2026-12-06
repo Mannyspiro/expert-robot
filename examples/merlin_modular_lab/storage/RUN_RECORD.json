@@ -1,0 +1,80 @@
+{
+  "schema": "merlin-modular-lab-execution/1",
+  "review_date": "2026-12-05",
+  "timezone": "America/Phoenix",
+  "scope": "Original local standard-library code and synthetic arithmetic only; no storage devices accessed.",
+  "python_version": "3.12.16",
+  "reproducible_commands": [
+    [
+      "python3",
+      "-B",
+      "-m",
+      "unittest",
+      "-v",
+      "test_simulate"
+    ],
+    [
+      "python3",
+      "-B",
+      "simulate.py",
+      "--config",
+      "lab.json",
+      "--json",
+      "results.json",
+      "--report",
+      "REPORT.md"
+    ]
+  ],
+  "test_count": 19,
+  "test_runner_reported_seconds": 0.032,
+  "test_subprocess_wall_seconds": 0.08352053299950057,
+  "test_exit_code": 0,
+  "simulation_subprocess_wall_seconds": 0.032217737999417295,
+  "simulation_exit_code": 0,
+  "model_elapsed_seconds": 0.0018175019995396724,
+  "actual_hardware_measurements": null,
+  "independent_review": {
+    "mode": "Read-only code/contract review; no physical validation.",
+    "confirmed_issue": "Bus-powered non-drive modules could bypass upstream power checks.",
+    "resolution": "Version1 rejects usb_bus for non-drive modules; focused regression included."
+  },
+  "inputs": [
+    {
+      "file": "lab.json",
+      "bytes": 13597,
+      "sha256": "877fb6afdd99a88dcc7825c68d5bd0c0da4ac7f5a92df732774335b98f51b57d"
+    },
+    {
+      "file": "contract.schema.json",
+      "bytes": 12222,
+      "sha256": "e4d390387b7ac84a51cb2b90c39ce0ba12fd39c2522f2892325ba8ea84a1bc6f"
+    },
+    {
+      "file": "simulate.py",
+      "bytes": 30982,
+      "sha256": "53fc9b9eef2e89b53ca43a7d8485137ae91d3ea3ac8cae42467e7f187d2b29cf"
+    },
+    {
+      "file": "test_simulate.py",
+      "bytes": 12048,
+      "sha256": "bb0f0ef73a759dab5680d365b51f62f7b33fee24a6ea789f7c6f852a1dd1e45a"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "results.json",
+      "bytes": 33228,
+      "sha256": "037c9382b1df301e36bdbf8708daa4b80f8662854e89241b191b3ce611bfe9e8"
+    },
+    {
+      "file": "REPORT.md",
+      "bytes": 4726,
+      "sha256": "4585298b7f11773dab0876a1d0866e3a3e5e8a3a540df7bc53ed5082ecc74ea0"
+    },
+    {
+      "file": "TEST_RESULTS.txt",
+      "bytes": 2788,
+      "sha256": "8d0bea22427e4011a873799bfcfe335b1f1a5f5cb818e0b156dd62f82e24d6ea"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "merlin-catalog-distribution/1",
+  "uncompressed_file": "capability_catalog.json",
+  "capability_count": 1000,
+  "uncompressed_bytes": 3090022,
+  "catalog_sha256": "19e1cccb4c933d57660d7eb7d8db8bfb8ca3a69961db1019d4bdd5627fd175d1",
+  "compressed_bytes": 129474,
+  "compressed_sha256": "632751b695f9a2aa8acdce7ada7db972ee552b35ae4a7e1f54efa264e4e37cb4"
+}

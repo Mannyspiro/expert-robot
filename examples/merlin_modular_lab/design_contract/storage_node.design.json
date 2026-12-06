@@ -1,0 +1,526 @@
+{
+  "$schema": "./design.schema.json",
+  "manifest_version": "merlin-modular-design/1",
+  "design_id": "storage_node",
+  "design_version": "1.0.0",
+  "purpose": "Describe replaceable boundaries of the hypothetical six-drive storage node and preserve its arithmetic evidence.",
+  "scope": "Selected source scenario is node_1g, index 1. The source config remains authoritative for individual ports, six drive connections, power assignments and other scenarios. Grouped interfaces here are a boundary view, not additional hardware wiring or a new model.",
+  "evidence_level": {
+    "kind": "arithmetic_model",
+    "demonstrated": [
+      "Shared-path read bounds, whole-device replica capacity and declared failure-domain checks.",
+      "Declared supply/port arithmetic and local regression execution."
+    ],
+    "not_demonstrated": [
+      "Actual throughput, capacity availability, device compatibility, physical independence, endurance or power measurements.",
+      "Thermal physics, ingestion/repair behavior, fault injection into hardware or production integration."
+    ],
+    "physical_validation": "not_performed"
+  },
+  "units": {
+    "data": "B",
+    "rate": "B/s",
+    "power": "W",
+    "time": "s"
+  },
+  "configuration_refs": [
+    {
+      "evidence_id": "storage_config",
+      "json_pointer": ""
+    },
+    {
+      "evidence_id": "storage_config",
+      "json_pointer": "/scenarios/1"
+    }
+  ],
+  "metadata_license": "MIT",
+  "interface_types": {
+    "usb_read_bundle": {
+      "kind": "data",
+      "representation": "Bundle of separate drive-to-hub USB read paths; individual endpoints and host/device roles are in the source config.",
+      "unit": "B/s"
+    },
+    "usb_read_stream": {
+      "kind": "data",
+      "representation": "One aggregate USB read uplink toward its host; profile and port roles remain source-config assumptions.",
+      "unit": "B/s"
+    },
+    "ethernet_read_stream": {
+      "kind": "data",
+      "representation": "Aggregate Ethernet read path toward the client; no write or replication-ingest traffic is modeled.",
+      "unit": "B/s"
+    },
+    "dc_power": {
+      "kind": "power",
+      "representation": "Declared DC supply budget, not electrical qualification or a wiring instruction.",
+      "unit": "W"
+    }
+  },
+  "modules": {
+    "media_bank": {
+      "role": "Six separately identified drive/bridge concepts; retained-copy grouping is in planning.replica_groups.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve declared protocol/role and update the authoritative config; rerun contract, shared-link, placement and power checks. Hardware compatibility remains unqualified.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive1"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive2"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive3"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive4"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive5"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/drive6"
+        }
+      ],
+      "inputs": {
+        "power": {
+          "type": "dc_power"
+        }
+      },
+      "outputs": {
+        "reads": {
+          "type": "usb_read_bundle"
+        }
+      }
+    },
+    "powered_hub": {
+      "role": "Externally powered data-hub concept with one shared read uplink.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve declared protocol/role and update the authoritative config; rerun contract, shared-link, placement and power checks. Hardware compatibility remains unqualified.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/hub"
+        }
+      ],
+      "inputs": {
+        "reads": {
+          "type": "usb_read_bundle"
+        },
+        "power": {
+          "type": "dc_power"
+        }
+      },
+      "outputs": {
+        "uplink": {
+          "type": "usb_read_stream"
+        }
+      }
+    },
+    "storage_host": {
+      "role": "Mini-computer concept bridging storage reads to the selected Ethernet path.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve declared protocol/role and update the authoritative config; rerun contract, shared-link, placement and power checks. Hardware compatibility remains unqualified.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/mini_pc"
+        }
+      ],
+      "inputs": {
+        "archive": {
+          "type": "usb_read_stream"
+        },
+        "power": {
+          "type": "dc_power"
+        }
+      },
+      "outputs": {
+        "network": {
+          "type": "ethernet_read_stream"
+        }
+      }
+    },
+    "network": {
+      "role": "Allocated network-path concept; source assumptions do not prove a purchased device specification.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve declared protocol/role and update the authoritative config; rerun contract, shared-link, placement and power checks. Hardware compatibility remains unqualified.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/network"
+        }
+      ],
+      "inputs": {
+        "node": {
+          "type": "ethernet_read_stream"
+        },
+        "power": {
+          "type": "dc_power"
+        }
+      },
+      "outputs": {
+        "client": {
+          "type": "ethernet_read_stream"
+        }
+      }
+    },
+    "reader_client": {
+      "role": "Read sink; its power is explicitly excluded by the source null budget.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve declared protocol/role and update the authoritative config; rerun contract, shared-link, placement and power checks. Hardware compatibility remains unqualified.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/modules/client_pc"
+        }
+      ],
+      "inputs": {
+        "archive": {
+          "type": "ethernet_read_stream"
+        }
+      },
+      "outputs": {}
+    },
+    "supply_bank": {
+      "role": "Three declared supply identities, kept separate to expose shared supply domains.",
+      "boundary_kind": "physical_concept",
+      "replaceable": true,
+      "replacement_rule": "Preserve explicit supply identities or revise them deliberately; update capacities/efficiencies and rerun budgets and failure-domain checks. No electrical validation is implied.",
+      "source_refs": [
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/supplies/usb_power"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/supplies/pc_power"
+        },
+        {
+          "evidence_id": "storage_config",
+          "json_pointer": "/supplies/network_power"
+        }
+      ],
+      "inputs": {},
+      "outputs": {
+        "usb_dc": {
+          "type": "dc_power"
+        },
+        "host_dc": {
+          "type": "dc_power"
+        },
+        "network_dc": {
+          "type": "dc_power"
+        }
+      }
+    }
+  },
+  "connections": [
+    {
+      "from": {
+        "module": "media_bank",
+        "port": "reads"
+      },
+      "to": {
+        "module": "powered_hub",
+        "port": "reads"
+      },
+      "purpose": "Aggregate view of six separate source-config USB connections."
+    },
+    {
+      "from": {
+        "module": "powered_hub",
+        "port": "uplink"
+      },
+      "to": {
+        "module": "storage_host",
+        "port": "archive"
+      },
+      "purpose": "One shared upstream USB bottleneck."
+    },
+    {
+      "from": {
+        "module": "storage_host",
+        "port": "network"
+      },
+      "to": {
+        "module": "network",
+        "port": "node"
+      },
+      "purpose": "Selected node_1g Ethernet link."
+    },
+    {
+      "from": {
+        "module": "network",
+        "port": "client"
+      },
+      "to": {
+        "module": "reader_client",
+        "port": "archive"
+      },
+      "purpose": "Selected delivery path to one client."
+    },
+    {
+      "from": {
+        "module": "supply_bank",
+        "port": "usb_dc"
+      },
+      "to": {
+        "module": "media_bank",
+        "port": "power"
+      },
+      "purpose": "Shared declared usb_power supply."
+    },
+    {
+      "from": {
+        "module": "supply_bank",
+        "port": "usb_dc"
+      },
+      "to": {
+        "module": "powered_hub",
+        "port": "power"
+      },
+      "purpose": "Same supply identity as downstream drives."
+    },
+    {
+      "from": {
+        "module": "supply_bank",
+        "port": "host_dc"
+      },
+      "to": {
+        "module": "storage_host",
+        "port": "power"
+      },
+      "purpose": "Declared pc_power supply."
+    },
+    {
+      "from": {
+        "module": "supply_bank",
+        "port": "network_dc"
+      },
+      "to": {
+        "module": "network",
+        "port": "power"
+      },
+      "purpose": "Declared allocated network_power supply."
+    }
+  ],
+  "assumptions": [
+    "All hardware models and actual hardware measurements remain null in the authoritative lab config.",
+    "Data connections describe the read direction; power interfaces are budget associations, not new physical wiring.",
+    "Configured efficiencies and module limits bound aggregate parallel reads; minimum copy times are not forecasts.",
+    "Whole-device pairs are retained current copies, not a versioned backup. Default pairs share required failure domains.",
+    "The v1 storage contract permits usb_bus only for drives; powered non-drive modules require external_dc."
+  ],
+  "resource_budgets": {
+    "usable_capacity": {
+      "unit": "B",
+      "planned": {
+        "basis": "computed_bound",
+        "source": {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/capacity/after_reserve_bytes"
+        }
+      },
+      "actual": null,
+      "interpretation": "Planning budget after paired copies and reserve; actual usable hardware capacity is unknown."
+    },
+    "read_payload": {
+      "unit": "B/s",
+      "planned": {
+        "basis": "computed_bound",
+        "source": {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/read/assumption_based_payload_bound_Bps"
+        }
+      },
+      "actual": null,
+      "interpretation": "Aggregate upper bound, not measured throughput."
+    },
+    "peak_dc_demand": {
+      "unit": "W",
+      "planned": {
+        "basis": "computed_bound",
+        "source": {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/power/peak_required_dc_W"
+        }
+      },
+      "actual": null,
+      "interpretation": "Arithmetic from declared component peaks; actual hardware draw is unknown."
+    },
+    "model_execution": {
+      "unit": "s",
+      "planned": null,
+      "actual": {
+        "basis": "measured_local_execution",
+        "source": {
+          "evidence_id": "storage_run",
+          "json_pointer": "/model_elapsed_seconds"
+        }
+      },
+      "interpretation": "Observed Python validation/arithmetic time only; not storage performance."
+    },
+    "peak_process_memory": {
+      "unit": "B",
+      "planned": null,
+      "actual": null,
+      "interpretation": "Neither an allocation limit nor peak process memory was measured for this example."
+    }
+  },
+  "evidence": {
+    "storage_config": {
+      "path": "../storage/lab.json",
+      "sha256": "877fb6afdd99a88dcc7825c68d5bd0c0da4ac7f5a92df732774335b98f51b57d",
+      "bytes": 13597,
+      "kind": "configuration",
+      "description": "Authoritative module, topology, replica, rate and power assumptions."
+    },
+    "storage_schema": {
+      "path": "../storage/contract.schema.json",
+      "sha256": "e4d390387b7ac84a51cb2b90c39ce0ba12fd39c2522f2892325ba8ea84a1bc6f",
+      "bytes": 12222,
+      "kind": "configuration",
+      "description": "Source storage-model structural contract, including the non-drive bus-power rejection."
+    },
+    "storage_source": {
+      "path": "../storage/simulate.py",
+      "sha256": "53fc9b9eef2e89b53ca43a7d8485137ae91d3ea3ac8cae42467e7f187d2b29cf",
+      "bytes": 30982,
+      "kind": "source_code",
+      "description": "Original arithmetic implementation; this manifest does not execute it."
+    },
+    "storage_results": {
+      "path": "../storage/results.json",
+      "sha256": "037c9382b1df301e36bdbf8708daa4b80f8662854e89241b191b3ce611bfe9e8",
+      "bytes": 33228,
+      "kind": "result",
+      "description": "Recorded four-scenario arithmetic output with unknown actuals retained."
+    },
+    "storage_run": {
+      "path": "../storage/RUN_RECORD.json",
+      "sha256": "5006ecf47d08f04464e112e4b8e0037879d3729d68593c9433cc63de5159c93c",
+      "bytes": 2257,
+      "kind": "result",
+      "description": "Recorded command results, timings and source/output hashes after the narrow fix."
+    },
+    "storage_tests": {
+      "path": "../storage/test_simulate.py",
+      "sha256": "bb0f0ef73a759dab5680d365b51f62f7b33fee24a6ea789f7c6f852a1dd1e45a",
+      "bytes": 12048,
+      "kind": "source_code",
+      "description": "Known-answer and invalid-contract regression definitions."
+    },
+    "storage_test_log": {
+      "path": "../storage/TEST_RESULTS.txt",
+      "sha256": "8d0bea22427e4011a873799bfcfe335b1f1a5f5cb818e0b156dd62f82e24d6ea",
+      "bytes": 2788,
+      "kind": "test_log",
+      "description": "Recorded 19-test successful run."
+    }
+  },
+  "acceptance": [
+    {
+      "id": "known_answer_regressions",
+      "target": "All recorded regression tests complete successfully.",
+      "status": "pass",
+      "observation": "The recorded run reports 19 tests and exit code 0, including rejection of a bus-powered non-drive hub.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_run",
+          "json_pointer": "/test_count"
+        },
+        {
+          "evidence_id": "storage_run",
+          "json_pointer": "/test_exit_code"
+        },
+        {
+          "evidence_id": "storage_test_log",
+          "json_pointer": ""
+        }
+      ]
+    },
+    {
+      "id": "shared_link_bound",
+      "target": "A faster network must not remove the existing shared USB bound.",
+      "status": "pass",
+      "observation": "The recorded node_10g payload bound equals the direct USB payload bound; selected node_1g remains limited by Ethernet.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/0/read"
+        },
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/read"
+        },
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/3/read"
+        }
+      ]
+    },
+    {
+      "id": "copy_capacity",
+      "target": "The configured one-copy read size fits the after-reserve planning budget.",
+      "status": "pass",
+      "observation": "copy_fits_capacity_budget is true for the selected scenario; no physical capacity was measured.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/read/copy_fits_capacity_budget"
+        }
+      ]
+    },
+    {
+      "id": "independent_copy_domains",
+      "target": "Every default replica group satisfies its declared independent-domain requirements.",
+      "status": "fail",
+      "observation": "requirements_satisfied is false: default copy pairs share hub, host and supply dependencies.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/replica_placement"
+        }
+      ]
+    },
+    {
+      "id": "declared_power_budgets",
+      "target": "The selected scenario fits the declared supply and port assumptions.",
+      "status": "pass",
+      "observation": "Both source output flags are true; this is arithmetic acceptance only.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/power/supply_budgets_satisfied"
+        },
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/scenarios/1/power/port_budgets_satisfied"
+        }
+      ]
+    },
+    {
+      "id": "hardware_measurement",
+      "target": "Measure the selected physical build before asserting actual storage performance.",
+      "status": "not_evaluated",
+      "observation": "No physical build was selected or measured.",
+      "evidence_refs": [
+        {
+          "evidence_id": "storage_results",
+          "json_pointer": "/actual_measurements"
+        }
+      ]
+    }
+  ]
+}

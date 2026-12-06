@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+capabilities/capability_catalog.json
+capabilities/capability_catalog.source.json
+capabilities/capability_catalog.reranked.json
+browser/Merlin_Capability_Atlas.html
+world_forge/*.blend
+world_forge/*.glb
+world_forge/*.png
+world_forge/*.log
+data_types/generated/
+
