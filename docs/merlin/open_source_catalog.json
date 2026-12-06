@@ -1,0 +1,355 @@
+{
+  "schema": "merlin-open-source-capability-catalog/1",
+  "review_date": "2026-12-05",
+  "date_timezone": "America/Phoenix",
+  "scope": "Public upstream sources and synthetic qualification planning only.",
+  "default_decision": "Keep the current zero-dependency core and existing runtime. Add one optional component only after a measured unmet need.",
+  "evidence_policy": {
+    "revisions": "Default-branch heads and latest-release API responses observed during this review; head and release identities are separate.",
+    "selected_source_files": "Exact UTF-8 byte counts checked against upstream Git blobs where materialized.",
+    "release_assets": "Provider-reported compressed installer/archive bytes; binaries were not downloaded.",
+    "model_artifacts": "Publisher LFS byte counts and SHA-256 values; weights were not downloaded or locally hashed.",
+    "unknown": "Null denotes unmeasured or unavailable evidence, not zero.",
+    "runtime_qualification": "No third-party installation, execution, model inference, production integration, or hardware benchmark was performed."
+  },
+  "repositories": [
+    {
+      "id": "rclone/rclone",
+      "role": "Optional Drive transfer tool",
+      "adoption": "Defer until runtime Drive credentials are qualified and transfer operations exceed the existing bounded adapter's needs.",
+      "repository_url": "https://github.com/rclone/rclone",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/rclone/rclone/blob/2884f218a14ffca51dee2b29eca395b1e4c0d020/COPYING",
+      "observed_head": "2884f218a14ffca51dee2b29eca395b1e4c0d020",
+      "observed_head_date_utc": "2026-12-04T11:41:53Z",
+      "observed_latest_release": {
+        "tag": "v1.76.0",
+        "published_at": "2026-11-06T16:29:59Z",
+        "url": "https://github.com/rclone/rclone/releases/tag/v1.76.0",
+        "metadata_url": "https://api.github.com/repos/rclone/rclone/releases/latest"
+      },
+      "artifact": {
+        "name": "rclone-v1.76.0-linux-amd64.zip",
+        "size_bytes": 32194302,
+        "evidence": "GitHub release asset metadata; no binary downloaded.",
+        "url": "https://github.com/rclone/rclone/releases/download/v1.76.0/rclone-v1.76.0-linux-amd64.zip"
+      },
+      "benefit": "Mature provider-specific file transfer, copy and verification commands.",
+      "minimal_integration": "Optional external CLI for explicit immutable pack copies and verification; keep BioBrain manifests and retention decisions authoritative.",
+      "costs": {
+        "software_license_fee": "No MIT license fee.",
+        "installed_bytes": null,
+        "ram_bytes": null,
+        "external": "Storage plan, network and host compute remain separate costs."
+      },
+      "relevant_permissions": "Host-side rclone requires its own configured Drive OAuth credentials/scopes. ChatGPT connector access does not supply those credentials.",
+      "operational_notes": [
+        "Prefer copy/copyto and verification for an initial archive path; copy does not delete destination files.",
+        "A provider copy command does not itself qualify the existing Titan route or substitute for BioBrain checksum readback."
+      ],
+      "sources": [
+        "https://rclone.org/drive/",
+        "https://rclone.org/commands/rclone_copy/",
+        "https://rclone.org/commands/rclone_check/",
+        "https://github.com/rclone/rclone/tree/2884f218a14ffca51dee2b29eca395b1e4c0d020"
+      ]
+    },
+    {
+      "id": "ggml-org/llama.cpp",
+      "role": "Optional local model runtime",
+      "adoption": "Defer until a measured task needs another local runtime. The current endpoint may be used only for public/synthetic qualification until its protected-content route is qualified.",
+      "repository_url": "https://github.com/ggml-org/llama.cpp",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/ggml-org/llama.cpp/blob/7258196bf3df9cd7d78e8a00111f5412cf8c55da/LICENSE",
+      "observed_head": "7258196bf3df9cd7d78e8a00111f5412cf8c55da",
+      "observed_head_date_utc": "2026-12-05T22:22:00Z",
+      "observed_latest_release": {
+        "tag": "v1.1.1",
+        "published_at": "2026-12-04T08:21:49Z",
+        "url": "https://github.com/ggml-org/llama.cpp/releases/tag/v1.1.1",
+        "metadata_url": "https://api.github.com/repos/ggml-org/llama.cpp/releases/latest"
+      },
+      "artifact": {
+        "runtime_download_bytes": null,
+        "note": "The observed latest-release response exposed a 7-byte nightly-tag.txt pointer, not a runtime binary. No runtime size is inferred from that pointer."
+      },
+      "benefit": "C/C++ inference and a compatible local API server; selected GGUF files can be loaded without an entire agent platform.",
+      "minimal_integration": "Keep the runtime as one optional process behind the existing model boundary; initially use text only.",
+      "costs": {
+        "software_license_fee": "No MIT license fee.",
+        "installed_bytes": null,
+        "ram_bytes": null,
+        "external": "Model weights, execution buffers, context/cache, CPU/GPU time and electricity remain separate."
+      },
+      "relevant_permissions": "Reading weights and serving a local endpoint are distinct from granting the model application or Drive tools.",
+      "sources": [
+        "https://github.com/ggml-org/llama.cpp/blob/7258196bf3df9cd7d78e8a00111f5412cf8c55da/README.md",
+        "https://github.com/ggml-org/llama.cpp/blob/master/tools/server/README.md"
+      ]
+    },
+    {
+      "id": "langchain-ai/langgraph",
+      "role": "Optional durable graph execution library",
+      "adoption": "Defer until branching, restart recovery or human pauses become materially harder than the existing bounded state machine.",
+      "repository_url": "https://github.com/langchain-ai/langgraph",
+      "license_spdx": "MIT",
+      "license_url": "https://github.com/langchain-ai/langgraph/blob/1947e3b58703d9a1f62db6a29af3376c44ad0c25/LICENSE",
+      "observed_head": "1947e3b58703d9a1f62db6a29af3376c44ad0c25",
+      "observed_head_date_utc": "2026-12-04T21:47:31Z",
+      "observed_latest_release": {
+        "tag": "1.2.25",
+        "published_at": "2026-12-01T15:43:20Z",
+        "url": "https://github.com/langchain-ai/langgraph/releases/tag/1.2.25",
+        "metadata_url": "https://api.github.com/repos/langchain-ai/langgraph/releases/latest"
+      },
+      "benefit": "Thread checkpoints, resumable graph execution, interrupts and graph-state history.",
+      "minimal_integration": "One isolated experimental graph with a persistent checkpointer; keep exact content in BioBrain and use graph state for references/results.",
+      "costs": {
+        "software_license_fee": "No MIT license fee for the reviewed library.",
+        "python_requirement": ">=3.11",
+        "direct_dependencies": [
+          "langchain-core>=1.4.7,<2",
+          "langgraph-checkpoint>=4.3.0,<5.0.0",
+          "langgraph-sdk>=0.4.6,<0.5.0",
+          "langgraph-prebuilt>=1.1.3,<1.2.0",
+          "xxhash>=3.5.0",
+          "pydantic>=2.7.4"
+        ],
+        "wheel_bytes": null,
+        "installed_bytes": null,
+        "checkpoint_storage_bytes": null
+      },
+      "relevant_permissions": "Application code still defines tool credentials and external effects. A graph framework does not grant permission or guarantee exactly-once external effects.",
+      "operational_notes": [
+        "InMemorySaver loses checkpoints on process restart.",
+        "Use a bounded retention policy. Checkpoint accumulation has a storage cost.",
+        "Any side effect retried after a crash still requires a stable operation ID and deduplication boundary."
+      ],
+      "sources": [
+        "https://github.com/langchain-ai/langgraph/blob/1947e3b58703d9a1f62db6a29af3376c44ad0c25/libs/langgraph/pyproject.toml",
+        "https://docs.langchain.com/oss/python/langgraph/persistence"
+      ]
+    }
+  ],
+  "workspace_candidate": {
+    "id": "CopilotKit/OpenBot",
+    "identity": "The OpenBot AI coworker workspace at open.bot. The phrase 'open bot' alone is ambiguous; this is a scoped candidate, not a silent substitution for OpenClaw, OpenHands, OpenJarvis or robotics OpenBot.",
+    "repository_url": "https://github.com/CopilotKit/OpenBot",
+    "adoption": "Do not integrate the full workspace or Zod into the current core. Revisit only if a shared agent UI/governance requirement is established.",
+    "observed_head": "7f1cdb883bb3931f28e477e809bdee0ff062a3de",
+    "observed_head_date_utc": "2026-12-06T01:38:38Z",
+    "observed_latest_release": {
+      "tag": "v1.2.11",
+      "published_at": "2026-12-04T06:31:46Z",
+      "url": "https://github.com/CopilotKit/OpenBot/releases/tag/v1.2.11",
+      "metadata_url": "https://api.github.com/repos/CopilotKit/OpenBot/releases/latest"
+    },
+    "license": {
+      "application_template_spdx": "MIT",
+      "application_license_url": "https://github.com/CopilotKit/OpenBot/blob/7f1cdb883bb3931f28e477e809bdee0ff062a3de/LICENSE",
+      "intelligence": "Separately licensed. Free local license for personal experimentation; free evaluation trial; production license required beyond evaluation.",
+      "production_price": null
+    },
+    "structure": {
+      "package_manager": "bun@1.4.3",
+      "package_version": "1.2.11",
+      "bun_workspaces": [
+        "app",
+        "shared",
+        "extension",
+        "management-agent",
+        "tokens"
+      ],
+      "other_runtime_components": [
+        "Docker/published API and Bot images",
+        "PostgreSQL",
+        "Bot computer/browser services",
+        "CopilotKit Intelligence",
+        "Configured local or external model"
+      ],
+      "agent_interface": "AG-UI",
+      "tool_interface": "MCP"
+    },
+    "installer": {
+      "name": "OpenBot-mac-arm64.dmg",
+      "size_bytes": 98387745,
+      "url": "https://github.com/CopilotKit/OpenBot/releases/download/v1.2.11/OpenBot-mac-arm64.dmg",
+      "evidence": "GitHub release metadata; installer was not downloaded.",
+      "excludes": "Docker images, model weights, database and working data; this is not installed-stack size."
+    },
+    "runtime_cost": {
+      "installed_bytes": null,
+      "ram_bytes": null,
+      "evaluation_cpu_request_vcpu_publisher": 3.15,
+      "additional_install_job_request_vcpu_publisher": 0.4,
+      "evidence": "Publisher Kubernetes evaluation configuration, not a local measurement or a general minimum.",
+      "intelligence_license_cost": null
+    },
+    "smallest_worthwhile_unit_examined": {
+      "path": "shared/plan.ts",
+      "source_bytes": 4435,
+      "git_blob_sha1": "d1d7c453c4a4c6085ce6aa0057e8d167259d9022",
+      "source_url": "https://github.com/CopilotKit/OpenBot/blob/7f1cdb883bb3931f28e477e809bdee0ff062a3de/shared/plan.ts",
+      "license_file_bytes": 1067,
+      "source_and_license_bytes": 5502,
+      "behavior": "A visible plan/checklist with four statuses, up to eight steps and strict schema validation; plan updates are stored in conversation messages.",
+      "direct_dependency": "zod",
+      "other_requirement": "TypeScript-compatible integration",
+      "boundary": "This is a status representation, not an execution engine, persistent checkpoint store, permission system or complete UI.",
+      "decision": "Reference only; no source integrated or archived as an additional skill. Native existing structures should be preferred if this behavior is needed."
+    },
+    "relevant_privacy": "Publisher says fully local operation is possible with a compatible local model; initial downloads, account sign-in and local license renewal need internet. External models/apps receive their requests.",
+    "sources": [
+      "https://github.com/CopilotKit/OpenBot/blob/7f1cdb883bb3931f28e477e809bdee0ff062a3de/README.md",
+      "https://github.com/CopilotKit/OpenBot/blob/7f1cdb883bb3931f28e477e809bdee0ff062a3de/package.json",
+      "https://github.com/CopilotKit/OpenBot/tree/7f1cdb883bb3931f28e477e809bdee0ff062a3de/shared"
+    ]
+  },
+  "models": [
+    {
+      "model_id": "Qwen/Qwen3.5-0.8B",
+      "selection": "First small candidate only if a local model qualification is needed.",
+      "intended_role": "Bounded text extraction, classification and short drafting experiments.",
+      "license_spdx": "Apache-2.0",
+      "original_revision": "2fc06364715b967f1860aea9cf38778875588b17",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/README.md",
+      "license_url": "https://huggingface.co/Qwen/Qwen3.5-0.8B/blob/2fc06364715b967f1860aea9cf38778875588b17/LICENSE",
+      "language_model_parameters_publisher": "0.8B",
+      "artifact": {
+        "publisher": "ggml-org",
+        "publisher_role": "Runtime-maintainer conversion publisher; original model publisher is Qwen.",
+        "repository": "ggml-org/Qwen3.5-0.8B-GGUF",
+        "revision": "1c0b5292de5ccd62235595d1557c0d70d46c3d9d",
+        "filename": "Qwen3.5-0.8B-Q8_0.gguf",
+        "quantization": "Q8_0",
+        "size_bytes": 833590240,
+        "sha256_publisher": "49738991d8d1441056f9048043a518bf61ff8c83bb51eed9b621358f7797da30",
+        "sha256_locally_verified": false,
+        "metadata_url": "https://huggingface.co/ggml-org/Qwen3.5-0.8B-GGUF/blob/1c0b5292de5ccd62235595d1557c0d70d46c3d9d/Qwen3.5-0.8B-Q8_0.gguf",
+        "size_evidence": "Publisher LFS pointer byte count; no weights downloaded."
+      },
+      "runtime_memory_bytes_measured": null,
+      "tokens_per_second_measured": null,
+      "business_task_accuracy_measured": null,
+      "limitations": [
+        "The model card positions this scale for prototyping, task-specific fine-tuning and research/development.",
+        "Text-only scope first; the single weight file excludes any separate vision projector.",
+        "Storage bytes are not peak RAM, VRAM or proof of hardware fit.",
+        "No claim of frontier-model equivalence or autonomous reliability."
+      ]
+    },
+    {
+      "model_id": "Qwen/Qwen3.5-4B",
+      "selection": "Single conditional upgrade after a demonstrated quality failure in the smaller candidate.",
+      "intended_role": "Retry the same fixed task suite; adopt only if the improvement merits the measured resource cost.",
+      "license_spdx": "Apache-2.0",
+      "original_revision": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/README.md",
+      "license_url": "https://huggingface.co/Qwen/Qwen3.5-4B/blob/851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a/LICENSE",
+      "language_model_parameters_publisher": "4B",
+      "artifact": {
+        "publisher": "ggml-org",
+        "publisher_role": "Runtime-maintainer conversion publisher; original model publisher is Qwen.",
+        "repository": "ggml-org/Qwen3.5-4B-GGUF",
+        "revision": "8d43d974efc48399cb58957ad49c8b26bf5a109c",
+        "filename": "Qwen3.5-4B-Q4_K_M.gguf",
+        "quantization": "Q4_K_M",
+        "size_bytes": 3032091584,
+        "sha256_publisher": "217002fa8008ef4fc6d548353a3aebef055a96e6ff8e0e2c0953ef8254a89c14",
+        "sha256_locally_verified": false,
+        "metadata_url": "https://huggingface.co/ggml-org/Qwen3.5-4B-GGUF/blob/8d43d974efc48399cb58957ad49c8b26bf5a109c/Qwen3.5-4B-Q4_K_M.gguf",
+        "size_evidence": "Publisher LFS pointer byte count; no weights downloaded."
+      },
+      "runtime_memory_bytes_measured": null,
+      "tokens_per_second_measured": null,
+      "business_task_accuracy_measured": null,
+      "limitations": [
+        "Hardware fit, quantized-model accuracy and local latency remain unmeasured.",
+        "Use one loaded model and a bounded context first.",
+        "Do not retain multiple model variants without a measured benefit.",
+        "Drive capacity does not provide inference RAM, VRAM or compute."
+      ]
+    }
+  ],
+  "skill_archive": {
+    "name": "anthropics/webapp-testing",
+    "source_repository": "https://github.com/anthropics/skills",
+    "source_commit": "c82f95bc9d46711013adb11f692bcd915f559ce0",
+    "license_spdx": "Apache-2.0",
+    "license_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt",
+    "purpose": "A small reusable UI verification reference for future Merlin web workflows; not a new runtime dependency.",
+    "status": "Six pinned public upstream files materialized as inert text with a separate manifest. No activation, installation or execution; this review does not assert a Drive upload.",
+    "upstream_total_bytes": 22394,
+    "upstream_file_count": 6,
+    "manifest_name": "MANIFEST.json",
+    "preserve": "Keep source attribution, source commit, upstream license and all six files together.",
+    "runtime_requirements": [
+      "Python",
+      "Playwright Python package and compatible Chromium for examples",
+      "The target web app and its own server dependencies"
+    ],
+    "installed_dependency_bytes": null,
+    "limitations": [
+      "A small skill source bundle does not imply a small Playwright/browser installation.",
+      "Upstream instructions are reference material and do not override task permissions or environment-specific browser guidance."
+    ],
+    "files": [
+      {
+        "path": "SKILL.md",
+        "size_bytes": 3913,
+        "sha256": "51b7349e77ec63b7744a6f63647e7566a0b4d2e301121cc10e8c2113af6556a2",
+        "git_blob_sha1": "4726215301db64a0cc4d41fc3219c61f37a30f4a",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/SKILL.md"
+      },
+      {
+        "path": "LICENSE.txt",
+        "size_bytes": 11345,
+        "sha256": "bc6b3af2f331cbc7fb0da1344efb2cbe5877a31498b4d70dbc7000f3405a1362",
+        "git_blob_sha1": "4f881c52d1f72f4cfb720e339e2d35c3058d01a9",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/LICENSE.txt"
+      },
+      {
+        "path": "scripts/with_server.py",
+        "size_bytes": 3693,
+        "sha256": "b0dcf4918935b795f4eda9821579b9902119235ff4447f687a30286e7d0925fd",
+        "git_blob_sha1": "431f2eba16b268b7f3e2ae4daae9db41c0289b6d",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/scripts/with_server.py"
+      },
+      {
+        "path": "examples/console_logging.py",
+        "size_bytes": 1027,
+        "sha256": "ea46877289acb82da7e7ce59d0bc37c8977cd57e2a006d0c88d7a1c625bf95da",
+        "git_blob_sha1": "9329b5e232ed53d944bfe95e750070117d31b9ab",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/console_logging.py"
+      },
+      {
+        "path": "examples/element_discovery.py",
+        "size_bytes": 1463,
+        "sha256": "d63c89604a22f8845d724e95dda45db49b1bf57c25ce0a83afbb7b8da3d402f0",
+        "git_blob_sha1": "917ba72f52421a1b324f93ae8e38af72010a87b9",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/element_discovery.py"
+      },
+      {
+        "path": "examples/static_html_automation.py",
+        "size_bytes": 953,
+        "sha256": "9d533aafb875ee3ab8b8ebf8f5b9003ac8d999da3d09b285cce252e623140064",
+        "git_blob_sha1": "90bbedcc08cdb345c74fb938ebad02c0baf56603",
+        "source_url": "https://github.com/anthropics/skills/blob/c82f95bc9d46711013adb11f692bcd915f559ce0/skills/webapp-testing/examples/static_html_automation.py"
+      }
+    ]
+  },
+  "qualification": {
+    "status": "Proposed acceptance work, not results from this research.",
+    "first_experiment": "One bounded public/synthetic workflow using the existing core, explicit stop budget and exact input/output references.",
+    "measures": [
+      "Task correctness and source fidelity",
+      "Schema validity",
+      "Wall time and peak resident memory",
+      "Retries and duplicate external effects",
+      "Total retained local and remote bytes",
+      "Recovery after a deliberately interrupted run"
+    ],
+    "adoption_rule": "Name the concrete missing capability, compare against the existing path on the same inputs, and add one component only if the measured benefit justifies dependencies and operating cost.",
+    "production_gate": "This catalog does not qualify a production Titan route, runtime OAuth, actual Drive quota, private data handling, or 4 TB operation."
+  }
+}

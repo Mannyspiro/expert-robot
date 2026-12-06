@@ -1,0 +1,34 @@
+{
+  "schema": "merlin-drive-restore-receipt/1",
+  "archive_bytes": 21193,
+  "archive_sha256": "a889643b8dbab6b57c9cc7cb71241b57eaf8661576391eb2e803c057b370fc5c",
+  "provider_checksum_matched": true,
+  "download_sha256_matched": true,
+  "all_manifest_members_verified": true,
+  "restore_runs": [
+    {
+      "name": "local_graph",
+      "status": "completed",
+      "run_id_preserved": true,
+      "checkpoint_matches_except_elapsed": true,
+      "artifact_references_verified": 4,
+      "new_dispatch_after_restore": false,
+      "sqlite_integrity": "ok"
+    },
+    {
+      "name": "native_graph",
+      "status": "cancelled",
+      "run_id_preserved": true,
+      "checkpoint_matches_except_elapsed": true,
+      "artifact_references_verified": 1,
+      "new_dispatch_after_restore": false,
+      "sqlite_integrity": "ok"
+    }
+  ],
+  "transport": "connected Google Drive account upload and raw authenticated download",
+  "runtime_drive_oauth_qualified": false,
+  "titan_qualified": false,
+  "live_trial_complete": false,
+  "native_failure_retained": true,
+  "archive_members": 14
+}
