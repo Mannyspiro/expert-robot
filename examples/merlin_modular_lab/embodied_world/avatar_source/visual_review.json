@@ -1,0 +1,45 @@
+{
+  "schema": "merlin-avatar-visual-review/1",
+  "revision": "merlin-avatar-r1",
+  "author_inspected_exact_previews": true,
+  "selected_look": "sage_ceramic",
+  "choice_basis": "Same camera/geometry look comparison: lighter ceramic separates forearms, shins and chest from dark joints while retaining teal metal and bronze accents.",
+  "images": {
+    "Look_A_Deep_Metal.png": "70b8fd6484808bd1fbde056b3fda67451e444c75859e95ff361d27a153d59c4b",
+    "Merlin_Avatar_Preview.png": "947bd1ea345e146069f47bfea842ba56f829c35a5c3ba78f533463b16d2ff11a",
+    "Merlin_Avatar_Walk_Pose.png": "9658733c31192b93ab6e166dc38c76cf5dddf2e24b8c4e59124be44fdaf4d59f",
+    "Merlin_Avatar_Wave_Pose.png": "5478adae8289fba2e0fb6a41c91ebc0230540e7699ef9ff3653ca442da922737"
+  },
+  "observations": [
+    "Complete avatar silhouette and feet remain in frame.",
+    "Mint eye marks, three fingers per hand, thumbs and separated boots are readable.",
+    "Walk sample shows opposed arm/leg articulation.",
+    "Wave sample keeps the raised hand beside the head without obscuring the visor."
+  ],
+  "parent_feedback": "Root accepted the avatar appearance pending export checks; those checks subsequently passed.",
+  "independent_scores": {
+    "scale": "Subjective 1\u201310, still previews only",
+    "implementation_readability": 8,
+    "visual_interest": 8,
+    "attention_focal_hierarchy": 8,
+    "visual_quality": 8
+  },
+  "review_scope": "Exact still previews and sampled authored poses; no full motion-video review, controller or physics qualification.",
+  "limitation": "Fine Cycles grain remains in highlights/shadows because the installed Blender build lacks the optional denoiser.",
+  "improvement_lesson": "Retain rigid named pivots and direct exact-GLB import checks for small avatars; test animation layering and collision only in the actual controller integration.",
+  "next_test": "Root will test player movement, camera and clip playback with the integrated renderer.",
+  "independent_reviewer": "collaborator /root/biobrain_core",
+  "independent_preview_hashes": {
+    "Merlin_Avatar_Preview.png": "947bd1ea345e146069f47bfea842ba56f829c35a5c3ba78f533463b16d2ff11a",
+    "Merlin_Avatar_Walk_Pose.png": "9658733c31192b93ab6e166dc38c76cf5dddf2e24b8c4e59124be44fdaf4d59f",
+    "Merlin_Avatar_Wave_Pose.png": "5478adae8289fba2e0fb6a41c91ebc0230540e7699ef9ff3653ca442da922737"
+  },
+  "independent_observations": [
+    "No blocking framing or obvious mesh-intersection defect in the three inspected stills.",
+    "Full body, hat and feet remain in frame; raised hand clears the hat and reads as a wave.",
+    "Face/chest light give a clear focal point and bronze fingertips remain distinguishable.",
+    "Walk still has a restrained stride; gait quality and foot sliding cannot be judged from one sample.",
+    "Reflective surfaces have cosmetic render grain at this scale."
+  ],
+  "independent_review_limits": "No full-animation or physics validation, and no independent A/B preference: reviewer did not inspect dark Look A."
+}

@@ -1,0 +1,46 @@
+{
+  "schema": "merlin-public-independent-review/1",
+  "scope": "synthetic HTTP/filesystem-free transport tests and source review only",
+  "reviewed_source": {
+    "path": "stream_to_drive.py",
+    "bytes": 17224,
+    "sha256": "ee72412fc51f50cc3cdfe906625ecac915c28b4fa85e832892638e6522c5f7c2"
+  },
+  "reviewed_test_source": {
+    "path": "test_stream_to_drive.py",
+    "sha256": "c40d60cffbcfdda2aec24189b7a3ce3492f890c7a52a4654a53e5fd9df750802"
+  },
+  "associated_notebook": {
+    "path": "Stream_DeepSeek_to_Drive.ipynb",
+    "bytes": 52590,
+    "sha256": "24ccbc70c9e1322ffdfcb52fc5fb900307d8a99ff649628ad773659934452a76",
+    "default_run_status": "peer dry-run evidence; not independently authenticated"
+  },
+  "test_command": "python -B -m unittest -v test_stream_to_drive.py",
+  "independent_test_exit_code": 0,
+  "independent_tests_passed": 16,
+  "independent_test_process_wall_seconds": 0.23097814800075867,
+  "independent_test_output_sha256": "3ea4aad4fa51cb05c22f9c75ddf07825d59f57af37809f362b5cd8ea418bb6fa",
+  "source_unchanged_during_test": true,
+  "reviewed_invariants": [
+    "contiguous 308 acknowledgement offsets cannot regress or exceed bytes sent",
+    "expired in-memory session restarts the same incomplete file",
+    "inventory pins exact destination, manifest, revision and requires complete search",
+    "finite provider quota/usage and maximum upload size are checked before content writes",
+    "full-file HTTP200 allowed only within the 8MiB bound with exact local checksum",
+    "provider SHA256 and exact size must match before final-name publication and are checked again afterwards",
+    "prior request payload is released before allocating the next range",
+    "sessions are memory-only and transport failures do not echo session URLs"
+  ],
+  "confirmed_issue_resolution": "Expired-session recovery was added and independently reproduced; whole-file HTTP200 compatibility was constrained and tested. No remaining material blocker in the reviewed scope.",
+  "limits": [
+    "no Drive API or authentication called by this reviewer",
+    "no model weights downloaded by this reviewer for this review",
+    "no live end-to-end cloud upload or durability claim",
+    "large-file integrity is provider SHA256+size against pinned publisher metadata; no independent whole-large-source rehash",
+    "8MiB is a payload-buffer bound, not a whole Python/kernel RAM bound",
+    "one live kernel is required; completed files resume after kernel loss, incomplete files restart"
+  ],
+  "source_edits_by_reviewer": false,
+  "public_sources_and_synthetic_fixtures_only": true
+}

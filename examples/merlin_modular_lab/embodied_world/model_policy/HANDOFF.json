@@ -1,0 +1,59 @@
+{
+  "schema": "merlin-model-policy-handoff/1",
+  "files": [
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 7263,
+      "sha256": "7e4e452f3b854bfb6067807f56b146b082d384691b2c45759b3e8ecc7c80575d"
+    },
+    {
+      "path": "LICENSE_REVIEW.json",
+      "bytes": 11214,
+      "sha256": "a5489b62093bcb4b6a0550e97d84ba2a30d62ee9c05511dd579862fa142cbd5c"
+    },
+    {
+      "path": "README.md",
+      "bytes": 1528,
+      "sha256": "613c1a022f4842a4f3a3c78187e9b8a78afd323c85962c5883eee5a751fc2ec5"
+    },
+    {
+      "path": "TEST_RESULTS.txt",
+      "bytes": 532,
+      "sha256": "5aee25767b32196dbc04981c2b1f3eb302794fdf492e6d5dd4c60d7e7d1855c2"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 1370,
+      "sha256": "31044c8fa4552aa5492ac66964271e78c2a345bbcacdcb83d2fc1217ba29bf65"
+    },
+    {
+      "path": "pilot_archive.json",
+      "bytes": 793,
+      "sha256": "34756f8a9ac7f72b44e844100252ae5f35790ebe53802abf991a79f7402197f3"
+    },
+    {
+      "path": "policy.json",
+      "bytes": 2284,
+      "sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987"
+    },
+    {
+      "path": "policy.py",
+      "bytes": 1842,
+      "sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f"
+    },
+    {
+      "path": "qwen4_archive.json",
+      "bytes": 5662,
+      "sha256": "3dc7227a7b6f5fba3d8a9a3a13ca35dce3ae06f6ad1ddac044901b3fad49687c"
+    },
+    {
+      "path": "test_policy.py",
+      "bytes": 1831,
+      "sha256": "f4717a89b8457d135d760914627b858c7792fb988c7f7c095ea32b7dcb4b9f3c"
+    }
+  ],
+  "total_listed_bytes": 34319,
+  "manifest_excludes_itself": true,
+  "integration": "Call validate_model before live archive/authentication, using exact pinned raw manifest bytes, exact full total, license pins and explicit cost/cap. Inference is unavailable until a separately trusted host/resource/cost adapter exists.",
+  "evidence_status": "frozen; admission source and manifest pins unchanged after independent audit"
+}

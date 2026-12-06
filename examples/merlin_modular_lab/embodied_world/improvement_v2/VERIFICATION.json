@@ -1,0 +1,152 @@
+{
+  "schema": "merlin-bounded-improvement-verification/2",
+  "status": "complete_baseline_retained_no_development_signal",
+  "source": "simulation",
+  "content_class": "synthetic",
+  "identity": {
+    "preregistrationSha256": "fbfa04de3596f953cc5c831c954edb3ec3d3a570d73c3214165770f86be68014",
+    "constructionSourceSha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479",
+    "designReviewSha256": "eaa861bfce664de95c672fbf0ee57bc9dabfab7eae61a16bc7bc32e7b1cdb568",
+    "engineSha256": "cff2646bcb50c5cda1288b0fcfb9fd72e8684c37e7e101413d53f518e120cb4c",
+    "coreSha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927",
+    "priorEvidenceSha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464",
+    "reusedV1HelperSha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01"
+  },
+  "design_approval": "DESIGN_REVIEW.json",
+  "tests": {
+    "command": "node --test embodied_forge_work/improvement_v2/experiment.test.mjs",
+    "passed": 5,
+    "failed": 0,
+    "output": "TEST_RESULTS.tap",
+    "author_work": "AUTHOR_TEST_WORK.json",
+    "observed_author_core_ticks": 113
+  },
+  "development": {
+    "evaluations": 12,
+    "scenario_ids": [
+      "dev_1",
+      "dev_2",
+      "dev_3"
+    ],
+    "baseline_mean_ready_seconds": 600.0,
+    "candidate_means_ready_seconds": {
+      "prior_shade": 600.0,
+      "energy_buffer": 600.0,
+      "short_charge": 600.0
+    },
+    "baseline_unready_mean_seconds": 0.0,
+    "assessment": "not_assessable_for_improvement_zero_development_headroom",
+    "learning_signal_observed": false,
+    "frozen_policy": {
+      "id": "baseline",
+      "parameters": null
+    },
+    "frozen_after_evaluations": 12,
+    "frozen_before_final": true
+  },
+  "final": {
+    "evaluations": 6,
+    "comparison": "baseline_vs_frozen_baseline",
+    "scenario_ids": [
+      "final_1",
+      "final_2",
+      "final_3"
+    ],
+    "baseline_mean_ready_seconds": 592.9333333333334,
+    "frozen_mean_ready_seconds": 592.9333333333334,
+    "verdict": {
+      "decision": "reject_keep_baseline",
+      "assessable": true,
+      "passed": false,
+      "baselineUnreadyMeanSeconds": 7.066666666666606,
+      "meanGainSeconds": 0,
+      "deficitFractionRecovered": 0,
+      "requiredMeanGainSeconds": 1,
+      "acceptedPolicy": {
+        "id": "baseline",
+        "parameters": null
+      },
+      "productionPromoted": false,
+      "reasons": [
+        "predeclared deficit-recovery/absolute-gain target not met",
+        "development retained baseline"
+      ]
+    }
+  },
+  "invariants": {
+    "passed_evaluations": 18,
+    "exact_checkpoint_replays": 18,
+    "max_absolute_energy_residual_J": 3.1257513910532e-08,
+    "all_projects_completed": true,
+    "project_completion_ticks": [
+      934,
+      942
+    ],
+    "depleted_ticks": 0,
+    "hot_ticks": 0,
+    "high_fatigue_ticks": 0
+  },
+  "budget": {
+    "planned_experiment_ticks": 109152,
+    "reserved_experiment_ticks": 109152,
+    "observed_experiment_ticks": 109152,
+    "main_ticks": 108000,
+    "replay_ticks": 1152,
+    "interrupted_ticks_upper_bound": 0,
+    "experiment_cap_ticks": 128000,
+    "author_test_cap_ticks": 1000,
+    "author_test_observed_ticks": 113,
+    "independent_review_cap_ticks": 1000,
+    "independent_review_observed_ticks": 113,
+    "combined_cap_ticks": 130000,
+    "retained_run_output_bytes": 75945,
+    "output_cap_bytes": 5000000,
+    "independent_review_receipt": "INDEPENDENT_REVIEW.json",
+    "combined_observed_ticks": 109378
+  },
+  "resources": {
+    "wall_seconds": 0.8493916199999999,
+    "cpu_seconds": 1.512686,
+    "process_peak_rss_bytes": 106356736,
+    "measurement_scope": "Two local experiment invocations around an intentional completed-evaluation pause. Timing excludes identity preflight and final report writes; process peak RSS includes Node. Test/review resources are separate.",
+    "external_api_calls": 0,
+    "measured_local_energy_J": null,
+    "measured_total_cost_USD": null
+  },
+  "unchanged_artifact_pins": {
+    "../core/world.mjs": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927",
+    "../improvement/experiment.mjs": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01",
+    "../improvement/run/results.json": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464",
+    "../model_policy/policy.py": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f",
+    "../model_policy/policy.json": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987"
+  },
+  "run_files": [
+    {
+      "path": "run/checkpoint.json",
+      "bytes": 31336,
+      "sha256": "7cab467907d8af1c877ae66be9fd101c0471e4f69d80b5a7897ffc247c883544"
+    },
+    {
+      "path": "run/final_world.json",
+      "bytes": 12512,
+      "sha256": "5b6e6bdc7fbefcf627389874bf8f44755d9022d53831c6352e0978e85d3f2d38"
+    },
+    {
+      "path": "run/results.json",
+      "bytes": 19164,
+      "sha256": "0b3d63efd942901b1063d8fe88967bf89395d9ed2a3cdb3d38b06b981a85af93"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "bytes": 12933,
+      "sha256": "ec7e3b89c1353ed2b8e0465580a44e74ffde6645f30ad3bce4a4a4c6113187c0"
+    }
+  ],
+  "limits": [
+    "The development set saturated readiness for every controller. No new controller was selected and no nonbaseline controller was evaluated on final cases.",
+    "Final deficit 7.0667 seconds made the registered 1-second/10%-recovery gate feasible, but the frozen baseline showed zero gain. This demonstrates no improvement.",
+    "Fresh fixed seeds prevent reuse of v1 cases; six authored-generator cases in one toy world do not establish statistical or physical generalization.",
+    "This is parameter selection, not frontier-model training or recursive self-improvement. No production promotion occurred.",
+    "No more scenarios, candidates or threshold changes were introduced after evaluation. No network, model, hardware or paid API was used."
+  ]
+}

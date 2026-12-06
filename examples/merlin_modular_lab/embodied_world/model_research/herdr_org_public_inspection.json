@@ -1,0 +1,19 @@
+{
+  "schema": "merlin-public-source-inspection/1",
+  "url": "https://herdr.org/",
+  "retrieved_bytes": 5725,
+  "sha256": "f35375cbb6e2a411c9fa414e341f0b38a635347e23d90be379a59df42a0712f2",
+  "anchor_links": [
+    "https://herdr.org/",
+    "https://herdr.org/#platform",
+    "https://herdr.org/#signal",
+    "https://herdr.org/#use-cases",
+    "https://herdr.org/cdn-cgi/l/email-protection#5038353c3c3f1038352234227e3f2237",
+    "https://herdr.org/cdn-cgi/l/email-protection#5d35383131321d35382f392f73322f3a"
+  ],
+  "source_or_license_links_found": [],
+  "finding": "No public source/license established from inspected landing page and bounded official-domain searches; absence is not proof of proprietary status.",
+  "selected_product": "herdr.org",
+  "nonselected_namesake": "herdrdev/herdr and herdr.dev are distinct; not substituted",
+  "third_party_code_executed": false
+}

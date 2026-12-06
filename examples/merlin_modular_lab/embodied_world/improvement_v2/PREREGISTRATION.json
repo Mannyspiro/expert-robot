@@ -1,0 +1,236 @@
+{
+  "schema": "merlin-bounded-parameter-preregistration/2",
+  "source": "simulation",
+  "contentClass": "synthetic",
+  "priorEvidence": {
+    "results": "../improvement/run/results.json",
+    "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464",
+    "lessons": [
+      "Generation 2 tied the earlier-shade winner; no further improvement was demonstrated.",
+      "The fixed 5-second final gate exceeded the old final set's available headroom; baseline was retained."
+    ],
+    "reuse": "Use the prior shade controller as one declared candidate, not as fresh evidence. No v1 scenarios or final outcomes are used to select v2 parameters."
+  },
+  "coreSha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927",
+  "construction": {
+    "algorithm": "SHA256 of merlin-improvement-v2:seed:caseIndex:field; first uint32 big-endian divided by 2^32; exact transformations in preregister.mjs.",
+    "developmentSeed": 2026120601,
+    "finalSeed": 2026120602,
+    "ranges": {
+      "sun": [
+        0.2,
+        0.95
+      ],
+      "ambientC": [
+        26,
+        35
+      ],
+      "avatarEnergyFraction": [
+        0.08,
+        0.53
+      ],
+      "stationEnergyFraction": [
+        0.02,
+        0.25
+      ],
+      "interruptionStartTick": [
+        1500,
+        3000
+      ],
+      "interruptionDurationTicks": [
+        600,
+        1200
+      ]
+    },
+    "interruption": "Set input.sun=0 for startTick <= current tick < startTick+durationTicks; restore initial sun afterward. Buffers may continue supplying loads. This is not complete electrical power loss.",
+    "baselineCalibrationRuns": 0
+  },
+  "development": [
+    {
+      "id": "dev_1",
+      "seed": 2026120601,
+      "caseIndex": 0,
+      "initial": {
+        "sun": 0.25,
+        "ambientC": 34.1,
+        "avatarEnergyFraction": 0.3,
+        "stationEnergyFraction": 0.13
+      },
+      "sunlightInterruption": {
+        "startTick": 2107,
+        "durationTicks": 694,
+        "sun": 0
+      }
+    },
+    {
+      "id": "dev_2",
+      "seed": 2026120601,
+      "caseIndex": 1,
+      "initial": {
+        "sun": 0.32,
+        "ambientC": 33,
+        "avatarEnergyFraction": 0.32,
+        "stationEnergyFraction": 0.12
+      },
+      "sunlightInterruption": {
+        "startTick": 2748,
+        "durationTicks": 758,
+        "sun": 0
+      }
+    },
+    {
+      "id": "dev_3",
+      "seed": 2026120601,
+      "caseIndex": 2,
+      "initial": {
+        "sun": 0.92,
+        "ambientC": 28,
+        "avatarEnergyFraction": 0.51,
+        "stationEnergyFraction": 0.07
+      },
+      "sunlightInterruption": {
+        "startTick": 2054,
+        "durationTicks": 1100,
+        "sun": 0
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "final_1",
+      "seed": 2026120602,
+      "caseIndex": 0,
+      "initial": {
+        "sun": 0.24,
+        "ambientC": 26.1,
+        "avatarEnergyFraction": 0.18,
+        "stationEnergyFraction": 0.16
+      },
+      "sunlightInterruption": {
+        "startTick": 2708,
+        "durationTicks": 728,
+        "sun": 0
+      }
+    },
+    {
+      "id": "final_2",
+      "seed": 2026120602,
+      "caseIndex": 1,
+      "initial": {
+        "sun": 0.84,
+        "ambientC": 27.4,
+        "avatarEnergyFraction": 0.19,
+        "stationEnergyFraction": 0.12
+      },
+      "sunlightInterruption": {
+        "startTick": 1866,
+        "durationTicks": 735,
+        "sun": 0
+      }
+    },
+    {
+      "id": "final_3",
+      "seed": 2026120602,
+      "caseIndex": 2,
+      "initial": {
+        "sun": 0.36,
+        "ambientC": 28.3,
+        "avatarEnergyFraction": 0.23,
+        "stationEnergyFraction": 0.09
+      },
+      "sunlightInterruption": {
+        "startTick": 1612,
+        "durationTicks": 977,
+        "sun": 0
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "prior_shade",
+      "parameters": {
+        "chargeOn": 0.35,
+        "chargeOff": 0.7,
+        "shadeOn": 37.9
+      }
+    },
+    {
+      "id": "energy_buffer",
+      "parameters": {
+        "chargeOn": 0.45,
+        "chargeOff": 0.75,
+        "shadeOn": 37.9
+      }
+    },
+    {
+      "id": "short_charge",
+      "parameters": {
+        "chargeOn": 0.35,
+        "chargeOff": 0.55,
+        "shadeOn": 38.1
+      }
+    }
+  ],
+  "baseline": "Unchanged core built-in homeostasis, with its default obstacles and one power_module project requested at tick 0.",
+  "candidateController": {
+    "source": "User-authorized deterministic script through applyManualAction; no LLM/model output.",
+    "rulesInPriorityOrder": [
+      "Charge if energy fraction <=.10, or keep charging while previous mode=charge and fraction<.20.",
+      "Seek shade if temperature>=shadeOn, or keep shade while previous mode=shade and temperature>shadeOn-.8.",
+      "Charge if energy fraction<chargeOn, or keep charging while previous mode=charge and fraction<chargeOff.",
+      "Rest if fatigue>=.55, or keep resting while previous mode=rest and fatigue>.10; otherwise idle."
+    ],
+    "command": "Apply on mode change or before 30-second override expiry; no direct world-state or energy edits."
+  },
+  "objective": {
+    "name": "ready_seconds",
+    "direction": "higher",
+    "readyTick": "energy>=.20*capacity AND temperature<=38.4 C AND fatigue<=.55",
+    "absoluteMeanGainSeconds": 1,
+    "baselineUnreadyFractionRecovered": 0.1,
+    "arithmetic": "D = 600 - mean(baseline ready seconds); G = mean(candidate ready seconds) - mean(baseline ready seconds). Require G>=max(1,.10*D).",
+    "notAssessable": "Missing/nonfinite baseline, failed baseline invariants/task/checkpoint, or D<1 second. Zero headroom never passes; no division by zero.",
+    "feasibility": "For D>=1, max(1,.10*D)<=D, so the required gain never exceeds the theoretical readiness headroom. This does not guarantee any candidate can attain it."
+  },
+  "gates": {
+    "exactPairs": "Exactly one baseline and frozen-candidate result for each of the three preregistered final IDs; no extras or duplicates.",
+    "perCase": [
+      "No decrease in ready seconds.",
+      "No increase in depleted ticks (energy<=1 J), hot ticks (>40 C), or high-fatigue ticks (>0.8).",
+      "Power-module project completes within horizon and no later than paired baseline.",
+      "Operational energy conserved; core validation passes; midpoint continuation and final checkpoint round trip are exact."
+    ],
+    "outcome": "retain_offline_candidate, reject_keep_baseline, or not_assessable_keep_baseline; never production promotion."
+  },
+  "sequence": [
+    "Before any simulation, persist this preregistration and obtain independent design approval.",
+    "Evaluate baseline and three candidates on all three development scenarios:12 evaluations.",
+    "Choose the feasible candidate with greatest development mean readiness, strictly above baseline; ties follow declared order. Otherwise freeze baseline.",
+    "Persist the frozen policy before any final scenario is stepped.",
+    "Evaluate final baseline and frozen policy once each on three final scenarios:6 evaluations.",
+    "Apply the fixed final gate once. Preserve result; no retuning, extra search or production changes."
+  ],
+  "budget": {
+    "dtSeconds": 0.1,
+    "horizonTicks": 6000,
+    "replayTicksPerEvaluation": 64,
+    "expectedEvaluations": 18,
+    "expectedExperimentTicks": 109152,
+    "maximumExperimentTicks": 128000,
+    "authorTestTickAllowance": 1000,
+    "independentReviewTickAllowance": 1000,
+    "maximumCombinedCoreTicks": 130000,
+    "maximumRetainedOutputBytes": 5000000,
+    "externalApiCalls": 0,
+    "paidRequests": 0,
+    "measuredLocalEnergyJ": null,
+    "measuredTotalCostUsd": null
+  },
+  "checkpoint": "Reserve an entire evaluation before stepping; completed cases are resumed without repetition. Crash reservations are never reclaimed. Midpoint world export/import plus controller memory replays64 ticks against uninterrupted execution. Source/plan/core hashes bind resume. Single local writer only.",
+  "limits": [
+    "One toy simulator; six fixed seeded cases do not establish statistical or physical generalization.",
+    "Threshold selection is parameter adaptation, not recursive frontier-model self-improvement.",
+    "No core/model-policy/v1 edits, external model, network, dependency, hardware or production promotion."
+  ],
+  "constructionSourceSha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479"
+}

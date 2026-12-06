@@ -1,0 +1,21 @@
+test_bad_acknowledgements_are_rejected (test_stream_to_drive.Tests.test_bad_acknowledgements_are_rejected) ... ok
+test_default_is_zero_network_dry_run (test_stream_to_drive.Tests.test_default_is_zero_network_dry_run) ... ok
+test_expired_session_restarts_partial_in_same_runner (test_stream_to_drive.Tests.test_expired_session_restarts_partial_in_same_runner) ... ok
+test_foreign_parent_duplicate_or_final_mismatch_is_not_overwritten (test_stream_to_drive.Tests.test_foreign_parent_duplicate_or_final_mismatch_is_not_overwritten) ... ok
+test_incomplete_inventory_blocks_all_writes (test_stream_to_drive.Tests.test_incomplete_inventory_blocks_all_writes) ... ok
+test_lost_ack_probes_and_does_not_expose_session (test_stream_to_drive.Tests.test_lost_ack_probes_and_does_not_expose_session) ... ok
+test_malformed_range_short_huge_or_encoded_source_is_rejected (test_stream_to_drive.Tests.test_malformed_range_short_huge_or_encoded_source_is_rejected) ... ok
+test_missing_or_bad_provider_hash_leaves_partial (test_stream_to_drive.Tests.test_missing_or_bad_provider_hash_leaves_partial) ... ok
+test_one_payload_buffer_never_exceeds_eight_mib (test_stream_to_drive.Tests.test_one_payload_buffer_never_exceeds_eight_mib) ... ok
+test_original_name_only_after_provider_hash_and_idempotent_skip (test_stream_to_drive.Tests.test_original_name_only_after_provider_hash_and_idempotent_skip) ... ok
+test_partial_acknowledgement_uses_exact_server_offset (test_stream_to_drive.Tests.test_partial_acknowledgement_uses_exact_server_offset) ... ok
+test_partial_after_lost_kernel_restarts_same_file_id (test_stream_to_drive.Tests.test_partial_after_lost_kernel_restarts_same_file_id) ... ok
+test_rename_ack_loss_recovers_as_verified_complete (test_stream_to_drive.Tests.test_rename_ack_loss_recovers_as_verified_complete) ... ok
+test_small_whole_file_200_requires_hash_but_partial_200_is_rejected (test_stream_to_drive.Tests.test_small_whole_file_200_requires_hash_but_partial_200_is_rejected) ... ok
+test_unknown_and_insufficient_quota_block_before_writes (test_stream_to_drive.Tests.test_unknown_and_insufficient_quota_block_before_writes) ... ok
+test_untrusted_session_origin_and_unpinned_manifest_fail (test_stream_to_drive.Tests.test_untrusted_session_origin_and_unpinned_manifest_fail) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.105s
+
+OK

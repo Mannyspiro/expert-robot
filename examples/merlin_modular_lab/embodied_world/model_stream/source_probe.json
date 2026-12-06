@@ -1,0 +1,26 @@
+{
+  "schema": "merlin-public-source-probe/1",
+  "drive_calls": 0,
+  "auth_used": false,
+  "weight_body_byte_limit": 262144,
+  "results": [
+    {
+      "file": "LICENSE",
+      "requested_bytes": 1084,
+      "status": 206,
+      "received_bytes": 1084,
+      "sha256_of_received_bytes": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "scope": "whole_public_document",
+      "result": "exact_document_hash_verified"
+    },
+    {
+      "file": "model-00001-of-00048.safetensors",
+      "requested_bytes": 262144,
+      "status": 206,
+      "received_bytes": 262144,
+      "sha256_of_received_bytes": "6d84f1fa9a43b0f4ef0b5b0929e87c2855abb2e8fd52cb4ea21840c9cf71caba",
+      "scope": "weight_prefix_only_not_full_shard_verification",
+      "result": "bounded_prefix_received"
+    }
+  ]
+}

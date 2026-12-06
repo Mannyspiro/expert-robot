@@ -1,0 +1,142 @@
+{
+  "schema": "merlin-replay-resources/1",
+  "source": "local_synthetic_measurement",
+  "runtime": {
+    "node": "v24.22.3",
+    "platform": "linux",
+    "arch": "x64"
+  },
+  "fixedTickSeconds": 0.1,
+  "maximumRecipeTicks": 6000,
+  "maximumCommandCount": 64,
+  "inventory": [
+    {
+      "path": "index.html",
+      "bytes": 21721,
+      "gzipBytes": 6882,
+      "sha256": "7a2af1599046fcb31debd6ec885f08114baa23eb6d489e9bdc9130f6c34bb49c"
+    },
+    {
+      "path": "app.mjs",
+      "bytes": 17728,
+      "gzipBytes": 7023,
+      "sha256": "61d76481552e4ea3cf563a2ad18d8c08288e6fe947c663f80925fb9d35ded178"
+    },
+    {
+      "path": "episodes.mjs",
+      "bytes": 3670,
+      "gzipBytes": 1627,
+      "sha256": "e271a6a087069006677be940ee54b371837a3851cae857221c476d26a9cb60fe"
+    },
+    {
+      "path": "runner.mjs",
+      "bytes": 13409,
+      "gzipBytes": 4795,
+      "sha256": "183536500fbd2b024f32eb75e0d7453211f602d1c36cd25154d033a0ba36b3f1"
+    },
+    {
+      "path": "../core/world.mjs",
+      "bytes": 51905,
+      "gzipBytes": 13574,
+      "sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+    },
+    {
+      "path": "../web/render.mjs",
+      "bytes": 20259,
+      "gzipBytes": 7534,
+      "sha256": "4b7a9ddab84f6090b732e213c172d80e2a0400616f7c70ccc41e00755671f50e"
+    },
+    {
+      "path": "../web/assets/Merlin_World_Forge.glb",
+      "bytes": 909212,
+      "gzipBytes": 327554,
+      "sha256": "03d35dfe898d3d7c8589f091d445ca1faa21425ab7ca814b244d09e3d62ea7b1"
+    },
+    {
+      "path": "../web/assets/Merlin_Avatar.glb",
+      "bytes": 535736,
+      "gzipBytes": 135668,
+      "sha256": "0f5b6dfb04bf4be2eae44794e3ed477152162960e238963c94eb5ee58f42ecc8"
+    }
+  ],
+  "episodes": [
+    {
+      "id": "sun-workshop",
+      "simulatedSeconds": 108,
+      "recipeBytes": 1171,
+      "completeRunMs": [
+        35.248811,
+        17.376342000000008,
+        13.235783999999995,
+        12.722107999999992,
+        11.422957999999994
+      ],
+      "medianMs": 13.235783999999995,
+      "timelineRows": 11,
+      "compactSamples": 12,
+      "acceptancePassed": 4,
+      "acceptanceTotal": 4,
+      "finalComplete": true,
+      "reportJSONBytes": 5411
+    },
+    {
+      "id": "find-the-charge",
+      "simulatedSeconds": 180,
+      "recipeBytes": 1198,
+      "completeRunMs": [
+        14.048328999999995,
+        11.80135899999999,
+        8.641960000000012,
+        7.540818999999999,
+        7.7919680000000255
+      ],
+      "medianMs": 8.641960000000012,
+      "timelineRows": 6,
+      "compactSamples": 19,
+      "acceptancePassed": 4,
+      "acceptanceTotal": 4,
+      "finalComplete": true,
+      "reportJSONBytes": 5005
+    },
+    {
+      "id": "after-the-dark",
+      "simulatedSeconds": 128,
+      "recipeBytes": 1529,
+      "completeRunMs": [
+        15.039214999999984,
+        14.458358999999973,
+        16.011773000000005,
+        36.507491000000016,
+        21.996594000000016
+      ],
+      "medianMs": 16.011773000000005,
+      "timelineRows": 15,
+      "compactSamples": 14,
+      "acceptancePassed": 5,
+      "acceptanceTotal": 5,
+      "finalComplete": true,
+      "reportJSONBytes": 6639
+    }
+  ],
+  "rawBytes": {
+    "galleryRuntime": 56528,
+    "sharedCoreRenderer": 72164,
+    "sharedAssets": 1444948,
+    "allRuntimeAndAssets": 1573640
+  },
+  "localGzipSumBytes": 504657,
+  "standaloneBase64AssetBytesEstimate": 1926600,
+  "estimateNotes": "Base64 asset estimate excludes HTML/module wrapper changes. Local gzip sizes are measured byte counts, not observed network transfer sizes. Timing excludes asset parsing, browser rendering, download and model calls.",
+  "videoFramesStored": 0,
+  "modelCalls": 0,
+  "browserQualification": "Not performed by this subtask; parent owns exact browser acceptance.",
+  "unknownActuals": {
+    "browserPeakMemoryBytes": null,
+    "networkTransferBytes": null,
+    "hardwarePerformance": null
+  },
+  "outputFiles": [
+    "episode_results.json",
+    "RESOURCE_REPORT.json"
+  ]
+}

@@ -1,0 +1,94 @@
+TAP version 13
+# Subtest: sun-workshop: complete replay meets real core targets and produces valid state
+ok 1 - sun-workshop: complete replay meets real core targets and produces valid state
+  ---
+  duration_ms: 67.486991
+  type: 'test'
+  ...
+# Subtest: sun-workshop: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+ok 2 - sun-workshop: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+  ---
+  duration_ms: 162.605493
+  type: 'test'
+  ...
+# Subtest: find-the-charge: complete replay meets real core targets and produces valid state
+ok 3 - find-the-charge: complete replay meets real core targets and produces valid state
+  ---
+  duration_ms: 29.919575
+  type: 'test'
+  ...
+# Subtest: find-the-charge: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+ok 4 - find-the-charge: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+  ---
+  duration_ms: 90.896166
+  type: 'test'
+  ...
+# Subtest: after-the-dark: complete replay meets real core targets and produces valid state
+ok 5 - after-the-dark: complete replay meets real core targets and produces valid state
+  ---
+  duration_ms: 30.957185
+  type: 'test'
+  ...
+# Subtest: after-the-dark: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+ok 6 - after-the-dark: repeated reconstruction and nonmonotonic seek preserve state, events and pose
+  ---
+  duration_ms: 144.502215
+  type: 'test'
+  ...
+# Subtest: solar study compares fixed sites, builds all stages, verifies once and increases panel area
+ok 7 - solar study compares fixed sites, builds all stages, verifies once and increases panel area
+  ---
+  duration_ms: 10.602178
+  type: 'test'
+  ...
+# Subtest: outage is not an instant battery deletion: work consumes the remaining station energy
+ok 8 - outage is not an instant battery deletion: work consumes the remaining station energy
+  ---
+  duration_ms: 12.536618
+  type: 'test'
+  ...
+# Subtest: battery recovery is baseline navigation plus delivered energy, with loss and release recorded
+ok 9 - battery recovery is baseline navigation plus delivered energy, with loss and release recorded
+  ---
+  duration_ms: 7.17033
+  type: 'test'
+  ...
+# Subtest: playback chunk sizes have no effect on final world, pose or evidence
+ok 10 - playback chunk sizes have no effect on final world, pose or evidence
+  ---
+  duration_ms: 59.433206
+  type: 'test'
+  ...
+# Subtest: same-tick command order is explicit, stable and preserved through a backward seek
+ok 11 - same-tick command order is explicit, stable and preserved through a backward seek
+  ---
+  duration_ms: 2.729559
+  type: 'test'
+  ...
+# Subtest: current-state evidence does not borrow successes from a future complete run
+ok 12 - current-state evidence does not borrow successes from a future complete run
+  ---
+  duration_ms: 18.421989
+  type: 'test'
+  ...
+# Subtest: replay outputs round-trip through the existing exact checkpoint codec
+ok 13 - replay outputs round-trip through the existing exact checkpoint codec
+  ---
+  duration_ms: 77.769097
+  type: 'test'
+  ...
+# Subtest: invalid recipes and unbounded seeks fail before mutating replay state
+ok 14 - invalid recipes and unbounded seeks fail before mutating replay state
+  ---
+  duration_ms: 4.314401
+  type: 'test'
+  ...
+1..14
+# tests 14
+# suites 0
+# pass 14
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 821.515513

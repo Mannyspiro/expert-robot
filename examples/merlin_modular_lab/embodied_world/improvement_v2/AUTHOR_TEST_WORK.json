@@ -1,0 +1,13 @@
+{
+  "schema": "merlin-improvement-test-work/1",
+  "allowance_ticks": 1000,
+  "reserved_ticks": 113,
+  "observed_ticks": 113,
+  "state": "completed",
+  "invocations": 1,
+  "test_source_sha256": "7379da1c0620f9bf570983cfe56da2f413240c942b29e3f084f67ec0d0096ffa",
+  "scope": "Only independent tiny fixture; no development or final cases.",
+  "tests_passed": 5,
+  "tests_failed": 0,
+  "output_sha256": "c416ce262dd7c3a3766fbbec133f73f102b5312d16ed07af02343da5eb0557c2"
+}

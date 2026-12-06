@@ -1,0 +1,117 @@
+{
+  "schema": "merlin-bounded-improvement-verification/1",
+  "result": "completed_baseline_retained",
+  "source": "simulation",
+  "content_class": "synthetic",
+  "identity": {
+    "planSha256": "4bdf8fde07c6189ab3ecd043d3d77d2da10b2d5fa76362a354eea01cbe3867fa",
+    "sourceSha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01",
+    "coreSha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+  },
+  "tests": {
+    "command": "node --test embodied_forge_work/improvement/experiment.test.mjs",
+    "passed": 4,
+    "failed": 0,
+    "output": "TEST_RESULTS.tap",
+    "attempted_core_ticks_per_test_invocation": 113
+  },
+  "experiment": {
+    "generations": 2,
+    "search_evaluations": 27,
+    "heldout_evaluations": 6,
+    "frozen_after_evaluation": 27,
+    "candidate": {
+      "id": "g1_shade",
+      "parameters": {
+        "chargeOn": 0.35,
+        "chargeOff": 0.7,
+        "shadeOn": 37.9
+      }
+    },
+    "search_mean_baseline_seconds": 488.5,
+    "search_mean_candidate_seconds": 494.4666666666667,
+    "generation_2_additional_gain_seconds": 0,
+    "heldout_mean_baseline_seconds": 495.43333333333334,
+    "heldout_mean_candidate_seconds": 497.6666666666667,
+    "heldout_gain_seconds": 2.2333333333333485,
+    "minimum_required_gain_seconds": 5,
+    "theoretical_remaining_heldout_headroom_seconds": 4.566666666666663,
+    "verdict": {
+      "passed": false,
+      "reasons": [
+        "minimum mean readiness gain not met"
+      ],
+      "meanGainSeconds": 2.2333333333333485,
+      "acceptedPolicy": {
+        "id": "baseline",
+        "parameters": null
+      },
+      "productionPromoted": false,
+      "action": "rollback_to_baseline"
+    }
+  },
+  "invariants": {
+    "passed_evaluations": 33,
+    "exact_midpoint_replay_evaluations": 33,
+    "maximum_observed_absolute_energy_residual_J": 1.9674189388751984e-08,
+    "project_completed_ticks": [
+      934
+    ],
+    "depleted_ticks": 0,
+    "hot_ticks": 0,
+    "high_fatigue_ticks": 0
+  },
+  "budget": {
+    "limit_ticks": 180000,
+    "reserved_ticks": 167112,
+    "observed_completed_ticks": 167112,
+    "main_ticks": 165000,
+    "replay_ticks": 2112,
+    "unknown_interrupted_ticks_upper_bound": 0,
+    "output_limit_bytes": 5000000,
+    "listed_run_output_bytes": 109480
+  },
+  "resources": {
+    "measurement_scope": "Two local process invocations, one deliberate completed-evaluation pause then resume. Timing ends before each final report/checkpoint write. RSS includes the Node runtime.",
+    "wall_seconds": 1.167921156,
+    "cpu_seconds": 1.69978,
+    "process_peak_rss_bytes": 124448768,
+    "external_api_calls": 0,
+    "measured_local_energy_J": null,
+    "measured_total_cost_USD": null
+  },
+  "run_files": [
+    {
+      "path": "run/checkpoint.json",
+      "bytes": 44948,
+      "sha256": "8d16c7a42e65611cf41378dcc8eb40452409a3a1be51b949ecac5ce3d89233b7"
+    },
+    {
+      "path": "run/final_world.json",
+      "bytes": 15588,
+      "sha256": "f11cb9f72a376bf9d74eb5823184232b74bcd893dbee091716ade8f006d5bbb0"
+    },
+    {
+      "path": "run/preregistration.json",
+      "bytes": 2704,
+      "sha256": "59cea860c7e1b95a82b4824c87232b23a982f5908d77cff04e91d3776137528a"
+    },
+    {
+      "path": "run/results.json",
+      "bytes": 33302,
+      "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "bytes": 12938,
+      "sha256": "be1b906077ffc12b251ee947dd643b11d851b77a2099acb0463c8ba3bc9f48ad"
+    }
+  ],
+  "limits": [
+    "The baseline already scored 495.4333 of 500 seconds on held-out cases. Its remaining 4.5667-second headroom makes the fixed 5-second acceptance gate unattainable on this set. The gate was not weakened after observing this.",
+    "The second generation did not improve the first winner; no recursive improvement trend was demonstrated.",
+    "Six hand-authored scenarios in one toy simulator do not establish real-world safety, statistical generalization or improved language-model reasoning.",
+    "Rollback is the accepted controller choice. final_world.json retains a candidate evaluation as evidence; it is not promoted or presented as a live accepted state.",
+    "No LLM, network, paid API, production or hardware action occurred. No source or core self-modification occurred."
+  ]
+}

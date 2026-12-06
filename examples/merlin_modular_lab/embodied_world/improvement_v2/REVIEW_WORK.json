@@ -1,0 +1,14 @@
+{
+  "schema": "merlin-independent-review-work/1",
+  "allowance_ticks": 1000,
+  "reserved_ticks": 113,
+  "observed_ticks": 113,
+  "state": "completed",
+  "invocations": 1,
+  "test_source_sha256": "7379da1c0620f9bf570983cfe56da2f413240c942b29e3f084f67ec0d0096ffa",
+  "scope": "One five-test focused file; only a tiny independent fixture steps the core. No development/final experiment repeated.",
+  "process_wall_seconds": 0.25086633799999997,
+  "tests_passed": 5,
+  "exit_code": 0,
+  "output_sha256": "653852fad49f8941d176fd9c204225d581ab3d61724c56306e5ded6edebe303b"
+}

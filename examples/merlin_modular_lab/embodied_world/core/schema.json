@@ -1,0 +1,38 @@
+{
+  "schema": "merlin-embodied-interface/1",
+  "module": "./world.mjs",
+  "world_schema": "merlin-embodied-world/1",
+  "ground_plane": "XZ; meters; renderer supplies visual ground Y",
+  "world_bounds": {"minX": -24, "maxX": 24, "minZ": -24, "maxZ": 24},
+  "step_dt_seconds": {"exclusive_min": 0, "max": 0.1},
+  "factory_options": {
+    "sessionId": "bounded safe string; deterministic default demo-session",
+    "sun": "0..1, default0.85",
+    "ambientC": "-10..50, default32",
+    "avatarEnergyFraction": "0..1, default0.38; initialization only",
+    "stationEnergyFraction": "0..1, default0.3; initialization only",
+    "homeostasis": "boolean, default true",
+    "obstacles": "optional bounded array of {id,x,z,radiusM}"
+  },
+  "state_paths": {
+    "environment": ["sun", "ambientC"],
+    "player": ["position.x", "position.z", "velocity.x", "velocity.z", "energyJ", "capacityJ", "temperatureC", "fatigue", "homeostasis", "goal", "goalSource"],
+    "station": ["position.x", "position.z", "energyJ", "capacityJ"],
+    "pad": ["position.x", "position.z", "radiusM"],
+    "shade": ["position.x", "position.z", "radiusM"],
+    "bots[]": ["id", "role", "position.x", "position.z", "velocity.x", "velocity.z", "mode", "target", "workJ"],
+    "project": ["id", "requestId", "status", "phase", "survey.index", "survey.results", "selected", "build.stageIndex", "build.workJ", "verify.workJ"],
+    "constructions[]": ["id", "projectId", "position", "stages.foundation", "stages.frame", "stages.panel", "active"],
+    "energyLedger": "cumulative operational energy in joules, including initial stored energy",
+    "lastFlow": "actual previous-step rates in watts",
+    "obstacles[]": ["id", "x", "z", "radiusM"],
+    "actionOverride": "null or bounded user/model_proposal action with simulated expiry",
+    "externalSensorSamples[]": "bounded unverified observations; cannot alter energy, environment or control"
+  },
+  "step_input": {"move": {"x": "-1..1", "z": "-1..1"}, "run": "optional boolean", "sun": "optional0..1", "ambientC": "optional-10..50", "paused": "optional boolean", "homeostasis": "optional boolean"},
+  "model_proposal": {"action": "charge|shade|rest|idle|manual", "durationSeconds": "optional1..30"},
+  "project_request": {"requestId": "bounded safe string", "kind": "power_module"},
+  "export_envelope": {"schema": "merlin-embodied-export/1", "encoding": "utf-8", "payload": "exact canonical JSON text of state; hash these UTF-8 bytes without reserializing", "sha256": "lowercase SHA-256 of payload UTF-8 bytes"},
+  "functions": ["createWorld(options={})", "stepWorld(state,input={},dt)", "observe(state)", "requestProject(state,{requestId,kind:'power_module'})", "applyModelAction(state,{action,durationSeconds})", "applyManualAction(state,{action,durationSeconds})", "ingestSensorSample(state,sample)", "exportWorld(state) async", "importWorld(envelope) async", "validateWorld(state)", "energyBalance(state)"],
+  "scope": "deterministic software simulation only; no biological feelings, actual hardware, LLM research or production scheduler"
+}

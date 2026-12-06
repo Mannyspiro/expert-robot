@@ -1,0 +1,68 @@
+{
+  "schema": "merlin-improvement-v2-design-review/1",
+  "decision": "approved_for_one_bounded_run",
+  "preregistration_sha256": "fbfa04de3596f953cc5c831c954edb3ec3d3a570d73c3214165770f86be68014",
+  "construction_source_sha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479",
+  "scope": "Pre-execution design approval for exactly the registered deterministic simulation experiment. This is not a result, implementation qualification, production approval or permission to expand the search.",
+  "review_checks": {
+    "preregistration_sha256": "fbfa04de3596f953cc5c831c954edb3ec3d3a570d73c3214165770f86be68014",
+    "construction_source_sha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479",
+    "independent_scenario_reconstruction_matches": true,
+    "six_distinct_initial_states": true,
+    "v1_initial_states_not_reused": true,
+    "development_evaluations": 12,
+    "final_evaluations": 6,
+    "planned_experiment_ticks": 109152,
+    "experiment_hard_tick_cap": 128000,
+    "combined_hard_tick_cap": 130000,
+    "review_core_ticks": 0,
+    "headroom_proof": "For 1 <= D <= 600, both 1 <= D and 0.1*D <= D, hence max(1,0.1*D) <= D. D < 1 is not assessable.",
+    "source_core_v1_pins_match": true
+  },
+  "objective": {
+    "horizon_seconds": 600,
+    "baseline_deficit": "D = 600 - mean(baseline ready seconds)",
+    "candidate_gain": "G = mean(candidate ready seconds) - mean(baseline ready seconds)",
+    "required_gain": "max(1 second, 0.10 * D)",
+    "assessment_rule": "Invalid baseline or D < 1 second is not assessable and retains baseline.",
+    "headroom_conclusion": "For every assessable D in [1, 600], the required gain is at most D. This establishes mathematical feasibility only, not attainability by any candidate.",
+    "v1_scope": "The v1 failed five-second gate and result remain unchanged. Reusing its development winner is explicitly prior evidence; the v2 result must stand on fresh registered final cases."
+  },
+  "isolation": {
+    "development_evaluations": 12,
+    "candidate_list": "Exactly the three registered fixed controllers; no candidate additions, parameter edits or extra generations.",
+    "freeze": "Record the selected policy after all 12 development evaluations and before any final scenario step.",
+    "final_evaluations": 6,
+    "selection": "Use development results only, with declared candidate-order tie breaking and actual baseline fallback.",
+    "final_use": "Run each registered baseline/frozen final pair once; apply the fixed gate once; preserve rejection or non-assessability without retuning.",
+    "scenario_evidence": "Independent SHA-256-counter reconstruction matches all six registered cases; all initial-state tuples are distinct and differ from v1."
+  },
+  "implementation_requirements": [
+    "Before any core step, validate this receipt and the exact preregistration hash. Bind immutable engine, construction, core, plan and design-receipt hashes into the execution checkpoint.",
+    "Validate row quantities and units: counts must be bounded nonnegative integers, ready seconds must derive from ready ticks and dt, project ticks must be valid, and metrics must be finite and within the horizon.",
+    "Require the exact registered scenario pair set, without duplicates, omissions or extra rows. Development feasibility and final acceptance must enforce no paired readiness, critical-counter, project, energy or checkpoint regression.",
+    "Keep operational energy conservation and deep final world validation. Replay the midpoint world plus controller memory for 64 ticks with the identical scenario input schedule, charging each replay step.",
+    "Charge every attempted main or replay step and reserve the whole evaluation before execution. Never reclaim an unknown crash reservation. Separate author-test and reviewer ticks from experiment ticks.",
+    "Keep the 128,000 experiment-tick cap, 1,000 author-test cap, 1,000 reviewer cap and 130,000 combined maximum. Limit retained experiment outputs to 5,000,000 bytes and distinguish source/test/documentation sizes from run output.",
+    "Record wall/CPU time in explicit seconds and RSS in bytes with its measurement scope. Unmeasured local energy and total monetary cost remain null, not zero.",
+    "On rejection, invalid evidence or non-assessability, accepted parameters must be the actual baseline. Passing may retain an offline candidate only; no runtime deployment, source rewriting or production promotion.",
+    "No final-data-driven goalpost changes, new seeds, additional experiments, model/network calls or alterations of v1/core/model-policy sources."
+  ],
+  "resource_accounting": {
+    "independent_review_core_ticks_so_far": 0,
+    "independent_review_core_tick_limit": 1000,
+    "author_reported_core_evaluations_before_review": 0,
+    "calibration_runs_registered": 0,
+    "planned_experiment_core_ticks": 109152,
+    "hard_experiment_core_tick_cap": 128000,
+    "combined_core_tick_cap": 130000,
+    "pure_data_reconstruction_only": true
+  },
+  "remaining_design_blockers": [],
+  "limitations": [
+    "Only six fixed synthetic cases on one toy simulator; this design does not establish statistical or physical generalization.",
+    "Theoretical objective headroom does not imply the safety/project constraints or available controllers can achieve the target.",
+    "Approval is of the registered design. The final independent review must bind the executed source/results and verify the actual accepted parameters.",
+    "Local hashes and cooperative single-writer recovery are integrity controls, not protection against a hostile rewritten local store."
+  ]
+}

@@ -1,0 +1,18 @@
+test_actual_protected_main_refuses_direct_commit_and_unverified_merge (test_import_checkpoint.ForgeCheckpointTests.test_actual_protected_main_refuses_direct_commit_and_unverified_merge) ... ok
+test_canonical_empty_repository_can_be_initialized (test_import_checkpoint.ForgeCheckpointTests.test_canonical_empty_repository_can_be_initialized) ... ok
+test_corrupt_backup_is_rejected_without_overwrite (test_import_checkpoint.ForgeCheckpointTests.test_corrupt_backup_is_rejected_without_overwrite) ... ok
+test_duplicate_keys_rejected_even_with_matching_payload_hash (test_import_checkpoint.ForgeCheckpointTests.test_duplicate_keys_rejected_even_with_matching_payload_hash) ... ok
+test_foreign_database_is_unchanged (test_import_checkpoint.ForgeCheckpointTests.test_foreign_database_is_unchanged) ... ok
+test_hash_mismatch_rejected_before_database_creation (test_import_checkpoint.ForgeCheckpointTests.test_hash_mismatch_rejected_before_database_creation) ... ok
+test_invalid_energy_state_rejected_by_actual_shared_core (test_import_checkpoint.ForgeCheckpointTests.test_invalid_energy_state_rejected_by_actual_shared_core) ... ok
+test_path_traversal_session_and_artifact_paths_rejected (test_import_checkpoint.ForgeCheckpointTests.test_path_traversal_session_and_artifact_paths_rejected) ... ok
+test_private_or_hardware_sources_rejected (test_import_checkpoint.ForgeCheckpointTests.test_private_or_hardware_sources_rejected) ... ok
+test_real_artifact_exact_checkpoint_and_idempotent_replay (test_import_checkpoint.ForgeCheckpointTests.test_real_artifact_exact_checkpoint_and_idempotent_replay) ... ok
+test_retry_recovers_commit_written_before_pull_request_failure (test_import_checkpoint.ForgeCheckpointTests.test_retry_recovers_commit_written_before_pull_request_failure) ... ok
+test_same_database_and_backup_path_is_rejected (test_import_checkpoint.ForgeCheckpointTests.test_same_database_and_backup_path_is_rejected) ... ok
+test_size_limit_is_enforced_before_json_parse (test_import_checkpoint.ForgeCheckpointTests.test_size_limit_is_enforced_before_json_parse) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.979s
+
+OK

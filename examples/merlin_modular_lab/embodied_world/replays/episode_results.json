@@ -1,0 +1,971 @@
+[
+  {
+    "schema": "merlin-world-replay-report/1",
+    "recipeId": "sun-workshop",
+    "source": "deterministic_synthetic_replay",
+    "complete": true,
+    "tick": 1080,
+    "timeS": 108,
+    "fixedTickS": 0.1,
+    "durationTicks": 1080,
+    "recipeBytes": 1171,
+    "stats": {
+      "initialEnergyJ": 8400,
+      "minEnergyJ": 7536.00000000004,
+      "maxEnergyJ": 8400,
+      "chargeTick": null,
+      "recoveredTick": null,
+      "releasedTick": null,
+      "powerWaitTick": null,
+      "powerResumedTick": null,
+      "waitingTicks": 0,
+      "unpoweredTicks": 0,
+      "unpoweredWorkViolations": 0,
+      "unpoweredMotionViolations": 0,
+      "maxAbsResidualJ": 3.092281986027956e-10,
+      "allBalancesConserved": true
+    },
+    "checks": [
+      {
+        "id": "three_candidates",
+        "label": "Compare all three candidate sites",
+        "passed": true,
+        "status": "met",
+        "detail": "3 / 3 sites"
+      },
+      {
+        "id": "verified_module",
+        "label": "Build and verify one solar module",
+        "passed": true,
+        "status": "met",
+        "detail": "4 / 4 core checks passed"
+      },
+      {
+        "id": "one_output",
+        "label": "Produce exactly one artifact and receipt",
+        "passed": true,
+        "status": "met",
+        "detail": "1 artifact · 1 receipt"
+      },
+      {
+        "id": "energy_conserved",
+        "label": "Conserve the declared operational energy ledger",
+        "passed": true,
+        "status": "met",
+        "detail": "Max absolute ledger residual 3.09e-10 J"
+      }
+    ],
+    "energy": {
+      "scope": "operational energy; thermal exchange is a separate toy model",
+      "availableJ": 60053.5,
+      "storedJ": 21078.193000000167,
+      "spentJ": 38975.30699999954,
+      "residualJ": 2.9103830456733704e-10,
+      "conserved": true
+    },
+    "outputs": {
+      "artifacts": 1,
+      "receipts": 1,
+      "selectedCandidate": "east_open",
+      "completedTick": 934
+    },
+    "compactSamples": [
+      {
+        "tick": 0,
+        "avatarEnergyJ": 8400,
+        "stationEnergyJ": 6000,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": null
+      },
+      {
+        "tick": 100,
+        "avatarEnergyJ": 8320.000000000073,
+        "stationEnergyJ": 6617.349999999988,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 200,
+        "avatarEnergyJ": 8240.000000000146,
+        "stationEnergyJ": 7242.0999999999685,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 300,
+        "avatarEnergyJ": 8160.000000000182,
+        "stationEnergyJ": 7860.049999999956,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 400,
+        "avatarEnergyJ": 8080.000000000164,
+        "stationEnergyJ": 8481.399999999963,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 500,
+        "avatarEnergyJ": 8000.0000000001455,
+        "stationEnergyJ": 9098.750000000042,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 600,
+        "avatarEnergyJ": 7920.000000000127,
+        "stationEnergyJ": 9695.300000000092,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 700,
+        "avatarEnergyJ": 7840.000000000109,
+        "stationEnergyJ": 10232.650000000061,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 800,
+        "avatarEnergyJ": 7760.000000000091,
+        "stationEnergyJ": 10830.800000000114,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "verify"
+      },
+      {
+        "tick": 900,
+        "avatarEnergyJ": 7680.000000000073,
+        "stationEnergyJ": 11448.150000000192,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "verify"
+      },
+      {
+        "tick": 1000,
+        "avatarEnergyJ": 7600.000000000055,
+        "stationEnergyJ": 12513.073000000159,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "complete"
+      },
+      {
+        "tick": 1080,
+        "avatarEnergyJ": 7536.00000000004,
+        "stationEnergyJ": 13542.193000000125,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "complete"
+      }
+    ],
+    "timeline": [
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "world_created",
+        "label": "World initialized",
+        "source": "simulation",
+        "data": {
+          "initialAvatarEnergyJ": 8400,
+          "initialStationEnergyJ": 6000,
+          "energyBasis": "explicitly precharged reset scenario"
+        }
+      },
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "recipe_input",
+        "label": "Request one solar module",
+        "source": "authored_scenario_input",
+        "data": {
+          "tick": 0,
+          "op": "project",
+          "requestId": "solar-module",
+          "label": "Request one solar module"
+        }
+      },
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "project_requested",
+        "label": "Team begins its solar study",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "requestId": "solar-module"
+        }
+      },
+      {
+        "tick": 124,
+        "timeS": 12.4,
+        "type": "candidate_surveyed",
+        "label": "Surveyed canopy edge",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "candidateId": "canopy_edge",
+          "scoreW": 9.5041515190165,
+          "valid": true
+        }
+      },
+      {
+        "tick": 203,
+        "timeS": 20.3,
+        "type": "candidate_surveyed",
+        "label": "Surveyed east open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "candidateId": "east_open",
+          "scoreW": 65.73068634048505,
+          "valid": true
+        }
+      },
+      {
+        "tick": 386,
+        "timeS": 38.6,
+        "type": "candidate_surveyed",
+        "label": "Surveyed west open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "candidateId": "west_open",
+          "scoreW": 62.91309934318687,
+          "valid": true
+        }
+      },
+      {
+        "tick": 386,
+        "timeS": 38.6,
+        "type": "site_selected",
+        "label": "Selected east open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "candidateId": "east_open"
+        }
+      },
+      {
+        "tick": 614,
+        "timeS": 61.400000000000006,
+        "type": "component_built",
+        "label": "Built foundation",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "component": "foundation"
+        }
+      },
+      {
+        "tick": 674,
+        "timeS": 67.4,
+        "type": "component_built",
+        "label": "Built frame",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "component": "frame"
+        }
+      },
+      {
+        "tick": 724,
+        "timeS": 72.4,
+        "type": "component_built",
+        "label": "Built panel",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "component": "panel"
+        }
+      },
+      {
+        "tick": 934,
+        "timeS": 93.4,
+        "type": "project_verified",
+        "label": "Module verified; one artifact recorded",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-sun-workshop:project:solar-module",
+          "artifactId": "replay-sun-workshop:project:solar-module:artifact"
+        }
+      }
+    ],
+    "videoFramesStored": 0,
+    "modelCalls": 0,
+    "scope": "Shared core simulation only; deterministic state reconstruction, no physical qualification or process-crash recovery."
+  },
+  {
+    "schema": "merlin-world-replay-report/1",
+    "recipeId": "find-the-charge",
+    "source": "deterministic_synthetic_replay",
+    "complete": true,
+    "tick": 1800,
+    "timeS": 180,
+    "fixedTickS": 0.1,
+    "durationTicks": 1800,
+    "recipeBytes": 1198,
+    "stats": {
+      "initialEnergyJ": 1440,
+      "minEnergyJ": 1342,
+      "maxEnergyJ": 10019.760000000399,
+      "chargeTick": 50,
+      "recoveredTick": 1716,
+      "releasedTick": 1717,
+      "powerWaitTick": null,
+      "powerResumedTick": null,
+      "waitingTicks": 0,
+      "unpoweredTicks": 0,
+      "unpoweredWorkViolations": 0,
+      "unpoweredMotionViolations": 0,
+      "maxAbsResidualJ": 2.5320332497358322e-9,
+      "allBalancesConserved": true
+    },
+    "checks": [
+      {
+        "id": "baseline_charge",
+        "label": "Reach the pad under the baseline charge rule",
+        "passed": true,
+        "status": "met",
+        "detail": "First delivered charge at 5.0 s"
+      },
+      {
+        "id": "battery_above_80",
+        "label": "Recover to at least 80% battery",
+        "passed": true,
+        "status": "met",
+        "detail": "83.5% battery now"
+      },
+      {
+        "id": "recovery_released",
+        "label": "Release the recovery goal at its threshold",
+        "passed": true,
+        "status": "met",
+        "detail": "Goal released at 171.7 s"
+      },
+      {
+        "id": "energy_conserved",
+        "label": "Conserve the declared operational energy ledger",
+        "passed": true,
+        "status": "met",
+        "detail": "Max absolute ledger residual 2.53e-9 J"
+      }
+    ],
+    "energy": {
+      "scope": "operational energy; thermal exchange is a separate toy model",
+      "availableJ": 81340,
+      "storedJ": 16365.960000000163,
+      "spentJ": 64974.0399999973,
+      "residualJ": 2.5320332497358322e-9,
+      "conserved": true
+    },
+    "outputs": {
+      "artifacts": 0,
+      "receipts": 0,
+      "selectedCandidate": null,
+      "completedTick": null
+    },
+    "compactSamples": [
+      {
+        "tick": 0,
+        "avatarEnergyJ": 1440,
+        "stationEnergyJ": 7000,
+        "sun": 0.9,
+        "goal": "idle",
+        "phase": null
+      },
+      {
+        "tick": 100,
+        "avatarEnergyJ": 1587.7600000000016,
+        "stationEnergyJ": 7333.899999999987,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 200,
+        "avatarEnergyJ": 2083.760000000005,
+        "stationEnergyJ": 7275.799999999974,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 300,
+        "avatarEnergyJ": 2579.760000000009,
+        "stationEnergyJ": 7217.699999999961,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 400,
+        "avatarEnergyJ": 3075.7600000000125,
+        "stationEnergyJ": 7159.599999999948,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 500,
+        "avatarEnergyJ": 3571.760000000016,
+        "stationEnergyJ": 7101.4999999999345,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 600,
+        "avatarEnergyJ": 4067.7600000000198,
+        "stationEnergyJ": 7043.399999999921,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 700,
+        "avatarEnergyJ": 4563.760000000023,
+        "stationEnergyJ": 6985.299999999908,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 800,
+        "avatarEnergyJ": 5059.760000000027,
+        "stationEnergyJ": 6927.199999999895,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 900,
+        "avatarEnergyJ": 5555.76000000003,
+        "stationEnergyJ": 6869.099999999882,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1000,
+        "avatarEnergyJ": 6051.760000000034,
+        "stationEnergyJ": 6810.999999999869,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1100,
+        "avatarEnergyJ": 6547.7600000000375,
+        "stationEnergyJ": 6752.899999999856,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1200,
+        "avatarEnergyJ": 7043.760000000041,
+        "stationEnergyJ": 6694.799999999843,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1300,
+        "avatarEnergyJ": 7539.760000000045,
+        "stationEnergyJ": 6636.69999999983,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1400,
+        "avatarEnergyJ": 8035.760000000048,
+        "stationEnergyJ": 6578.599999999817,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1500,
+        "avatarEnergyJ": 8531.760000000115,
+        "stationEnergyJ": 6520.499999999804,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1600,
+        "avatarEnergyJ": 9027.76000000021,
+        "stationEnergyJ": 6462.39999999979,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1700,
+        "avatarEnergyJ": 9523.760000000304,
+        "stationEnergyJ": 6404.299999999777,
+        "sun": 0.9,
+        "goal": "charge",
+        "phase": null
+      },
+      {
+        "tick": 1800,
+        "avatarEnergyJ": 10019.760000000399,
+        "stationEnergyJ": 6346.199999999764,
+        "sun": 0.9,
+        "goal": "idle",
+        "phase": null
+      }
+    ],
+    "timeline": [
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "world_created",
+        "label": "World initialized",
+        "source": "simulation",
+        "data": {
+          "initialAvatarEnergyJ": 1440,
+          "initialStationEnergyJ": 7000,
+          "energyBasis": "explicitly precharged reset scenario"
+        }
+      },
+      {
+        "tick": 1,
+        "timeS": 0.1,
+        "type": "goal_changed",
+        "label": "Baseline rule: charge",
+        "source": "derived_simulation_observation",
+        "data": {
+          "goal": "charge",
+          "goalSource": "baseline"
+        }
+      },
+      {
+        "tick": 50,
+        "timeS": 5,
+        "type": "charging_started",
+        "label": "Charging pad delivers energy",
+        "source": "derived_simulation_observation",
+        "data": {
+          "wirelessDeliveredW": 57.599999999999994
+        }
+      },
+      {
+        "tick": 1716,
+        "timeS": 171.60000000000002,
+        "type": "battery_recovered",
+        "label": "Battery reaches 80%",
+        "source": "derived_simulation_observation",
+        "data": {
+          "energyJ": 9603.12000000032
+        }
+      },
+      {
+        "tick": 1717,
+        "timeS": 171.70000000000002,
+        "type": "goal_changed",
+        "label": "Baseline rule: idle",
+        "source": "derived_simulation_observation",
+        "data": {
+          "goal": "idle",
+          "goalSource": "baseline"
+        }
+      },
+      {
+        "tick": 1717,
+        "timeS": 171.70000000000002,
+        "type": "recovery_released",
+        "label": "Baseline rule releases the charge goal",
+        "source": "derived_simulation_observation",
+        "data": {}
+      }
+    ],
+    "videoFramesStored": 0,
+    "modelCalls": 0,
+    "scope": "Shared core simulation only; deterministic state reconstruction, no physical qualification or process-crash recovery."
+  },
+  {
+    "schema": "merlin-world-replay-report/1",
+    "recipeId": "after-the-dark",
+    "source": "deterministic_synthetic_replay",
+    "complete": true,
+    "tick": 1280,
+    "timeS": 128,
+    "fixedTickS": 0.1,
+    "durationTicks": 1280,
+    "recipeBytes": 1529,
+    "stats": {
+      "initialEnergyJ": 7200,
+      "minEnergyJ": 6175.999999999767,
+      "maxEnergyJ": 7200,
+      "chargeTick": null,
+      "recoveredTick": null,
+      "releasedTick": null,
+      "powerWaitTick": 110,
+      "powerResumedTick": 301,
+      "waitingTicks": 191,
+      "unpoweredTicks": 191,
+      "unpoweredWorkViolations": 0,
+      "unpoweredMotionViolations": 0,
+      "maxAbsResidualJ": 7.09405867382884e-10,
+      "allBalancesConserved": true
+    },
+    "checks": [
+      {
+        "id": "power_wait",
+        "label": "Observe the worker waiting for power",
+        "passed": true,
+        "status": "met",
+        "detail": "19.1 s in waiting_power"
+      },
+      {
+        "id": "no_work_without_power",
+        "label": "Stop worker motion and work when delivered load power is zero",
+        "passed": true,
+        "status": "met",
+        "detail": "191 zero-load-power ticks · 0 motion/work violations"
+      },
+      {
+        "id": "verified_module",
+        "label": "Build and verify one solar module",
+        "passed": true,
+        "status": "met",
+        "detail": "4 / 4 core checks passed"
+      },
+      {
+        "id": "one_output",
+        "label": "Produce exactly one artifact and receipt",
+        "passed": true,
+        "status": "met",
+        "detail": "1 artifact · 1 receipt"
+      },
+      {
+        "id": "energy_conserved",
+        "label": "Conserve the declared operational energy ledger",
+        "passed": true,
+        "status": "met",
+        "detail": "Max absolute ledger residual 7.09e-10 J"
+      }
+    ],
+    "energy": {
+      "scope": "operational energy; thermal exchange is a separate toy model",
+      "availableJ": 50031.5,
+      "storedJ": 13154.036999999691,
+      "spentJ": 36877.46299999962,
+      "residualJ": 6.912159733474255e-10,
+      "conserved": true
+    },
+    "outputs": {
+      "artifacts": 1,
+      "receipts": 1,
+      "selectedCandidate": "east_open",
+      "completedTick": 1126
+    },
+    "compactSamples": [
+      {
+        "tick": 0,
+        "avatarEnergyJ": 7200,
+        "stationEnergyJ": 0,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": null
+      },
+      {
+        "tick": 100,
+        "avatarEnergyJ": 7119.999999999982,
+        "stationEnergyJ": 11.470000000000427,
+        "sun": 0,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 200,
+        "avatarEnergyJ": 7039.999999999964,
+        "stationEnergyJ": 0,
+        "sun": 0,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 300,
+        "avatarEnergyJ": 6959.999999999945,
+        "stationEnergyJ": 0,
+        "sun": 0,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 400,
+        "avatarEnergyJ": 6879.999999999927,
+        "stationEnergyJ": 625.0199999999987,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 500,
+        "avatarEnergyJ": 6799.999999999909,
+        "stationEnergyJ": 1242.370000000002,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "survey"
+      },
+      {
+        "tick": 600,
+        "avatarEnergyJ": 6719.999999999891,
+        "stationEnergyJ": 1863.7200000000132,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 700,
+        "avatarEnergyJ": 6639.999999999873,
+        "stationEnergyJ": 2481.0700000000074,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 800,
+        "avatarEnergyJ": 6559.9999999998545,
+        "stationEnergyJ": 3071.2200000000043,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 900,
+        "avatarEnergyJ": 6479.999999999836,
+        "stationEnergyJ": 3608.5700000000193,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "build"
+      },
+      {
+        "tick": 1000,
+        "avatarEnergyJ": 6399.999999999818,
+        "stationEnergyJ": 4213.120000000011,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "verify"
+      },
+      {
+        "tick": 1100,
+        "avatarEnergyJ": 6319.9999999998,
+        "stationEnergyJ": 4831.269999999998,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "verify"
+      },
+      {
+        "tick": 1200,
+        "avatarEnergyJ": 6239.999999999782,
+        "stationEnergyJ": 5948.9169999999585,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "complete"
+      },
+      {
+        "tick": 1280,
+        "avatarEnergyJ": 6175.999999999767,
+        "stationEnergyJ": 6978.036999999925,
+        "sun": 0.85,
+        "goal": "idle",
+        "phase": "complete"
+      }
+    ],
+    "timeline": [
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "world_created",
+        "label": "World initialized",
+        "source": "simulation",
+        "data": {
+          "initialAvatarEnergyJ": 7200,
+          "initialStationEnergyJ": 0,
+          "energyBasis": "explicitly precharged reset scenario"
+        }
+      },
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "recipe_input",
+        "label": "Request one solar module",
+        "source": "authored_scenario_input",
+        "data": {
+          "tick": 0,
+          "op": "project",
+          "requestId": "solar-module",
+          "label": "Request one solar module"
+        }
+      },
+      {
+        "tick": 0,
+        "timeS": 0,
+        "type": "project_requested",
+        "label": "Team begins its solar study",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "requestId": "solar-module"
+        }
+      },
+      {
+        "tick": 20,
+        "timeS": 2,
+        "type": "recipe_input",
+        "label": "Scenario input: sunlight off",
+        "source": "authored_scenario_input",
+        "data": {
+          "tick": 20,
+          "op": "input",
+          "values": {
+            "sun": 0
+          },
+          "label": "Scenario input: sunlight off"
+        }
+      },
+      {
+        "tick": 110,
+        "timeS": 11,
+        "type": "power_wait",
+        "label": "Stored power is exhausted; worker waits",
+        "source": "derived_simulation_observation",
+        "data": {}
+      },
+      {
+        "tick": 300,
+        "timeS": 30,
+        "type": "recipe_input",
+        "label": "Scenario input: sunlight returns",
+        "source": "authored_scenario_input",
+        "data": {
+          "tick": 300,
+          "op": "input",
+          "values": {
+            "sun": 0.85
+          },
+          "label": "Scenario input: sunlight returns"
+        }
+      },
+      {
+        "tick": 301,
+        "timeS": 30.1,
+        "type": "power_resumed",
+        "label": "Available power resumes the same project",
+        "source": "derived_simulation_observation",
+        "data": {}
+      },
+      {
+        "tick": 316,
+        "timeS": 31.6,
+        "type": "candidate_surveyed",
+        "label": "Surveyed canopy edge",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "candidateId": "canopy_edge",
+          "scoreW": 9.5041515190165,
+          "valid": true
+        }
+      },
+      {
+        "tick": 395,
+        "timeS": 39.5,
+        "type": "candidate_surveyed",
+        "label": "Surveyed east open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "candidateId": "east_open",
+          "scoreW": 65.73068634048505,
+          "valid": true
+        }
+      },
+      {
+        "tick": 578,
+        "timeS": 57.800000000000004,
+        "type": "candidate_surveyed",
+        "label": "Surveyed west open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "candidateId": "west_open",
+          "scoreW": 62.91309934318687,
+          "valid": true
+        }
+      },
+      {
+        "tick": 578,
+        "timeS": 57.800000000000004,
+        "type": "site_selected",
+        "label": "Selected east open",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "candidateId": "east_open"
+        }
+      },
+      {
+        "tick": 806,
+        "timeS": 80.60000000000001,
+        "type": "component_built",
+        "label": "Built foundation",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "component": "foundation"
+        }
+      },
+      {
+        "tick": 866,
+        "timeS": 86.60000000000001,
+        "type": "component_built",
+        "label": "Built frame",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "component": "frame"
+        }
+      },
+      {
+        "tick": 916,
+        "timeS": 91.60000000000001,
+        "type": "component_built",
+        "label": "Built panel",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "component": "panel"
+        }
+      },
+      {
+        "tick": 1126,
+        "timeS": 112.60000000000001,
+        "type": "project_verified",
+        "label": "Module verified; one artifact recorded",
+        "source": "simulation",
+        "data": {
+          "projectId": "replay-after-the-dark:project:solar-module",
+          "artifactId": "replay-after-the-dark:project:solar-module:artifact"
+        }
+      }
+    ],
+    "videoFramesStored": 0,
+    "modelCalls": 0,
+    "scope": "Shared core simulation only; deterministic state reconstruction, no physical qualification or process-crash recovery."
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "schema": "merlin-replay-browser-review/1",
+  "method": "Actual cloud Chrome UI, managed Sites preview",
+  "episodes": [
+    {
+      "id": "little-more-sun",
+      "final_tick": 1080,
+      "checks_met": 4,
+      "checks_total": 4,
+      "artifacts": 1
+    },
+    {
+      "id": "find-the-charge",
+      "final_tick": 1800,
+      "checks_met": 4,
+      "checks_total": 4,
+      "battery_percent": 83.5
+    },
+    {
+      "id": "after-the-dark",
+      "final_tick": 1280,
+      "checks_met": 5,
+      "checks_total": 5,
+      "waiting_power_s": 19.1,
+      "zero_load_ticks": 191,
+      "worker_motion_work_violations": 0
+    }
+  ],
+  "controls_verified": [
+    "episode selection",
+    "play",
+    "chapter seek",
+    "current-cursor evidence"
+  ],
+  "renderer": "Software 3D fallback; WebGL2 unavailable in test browser",
+  "observed_render_cpu_ms": [
+    31.1,
+    38.0,
+    43.2,
+    46.1
+  ],
+  "not_tested": [
+    "physical hardware",
+    "mobile hardware",
+    "GPU renderer performance",
+    "live model proposals"
+  ],
+  "correction": {
+    "finding": "After a completed episode, selecting another episode could retain COMPLETE stage badge until the next action.",
+    "fix": "Always derive badge from current runner and playback state.",
+    "corrected_app_sha256": "a51fbfae9aa106c034b0f1c3a0637e404336d8f17b3884eec9a6e60286dbad39",
+    "browser_recheck_pending": false,
+    "browser_recheck": "Completed episode then selected battery episode: tick0, 12% energy, PAUSED badge and 1/4 current-cursor checks observed."
+  }
+}

@@ -81,3 +81,7 @@ The durable controller lives in the enclosing repository at `python/merlin/exper
 
 See [LICENSE_SCOPE.md](LICENSE_SCOPE.md) for MIT metadata/code, the GPL Blender generator, original artwork rights, and the separate terms of pre-existing and referenced components.
 
+
+## Playable embodied workshop
+
+[Embodied World](embodied_world/README.md) adds an original animated Merlin avatar, player controls, synthetic body feedback, conservative environmental power, visible survey/build/verify bots, checkpoint restoration and an importer that reuses canonical Merlin Forge. The 1,000-capability tree remains a planning catalog.

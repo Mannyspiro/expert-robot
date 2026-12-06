@@ -1,0 +1,28 @@
+{
+  "revision": "merlin-avatar-r1",
+  "parent": null,
+  "viewer": "A player who needs a readable, original embodied research-world avatar",
+  "geometry": {
+    "silhouette": "Approximately 1.6 metre robotic mage, broad bent cap/hood, compact torso, visible hands and grounded boots",
+    "articulation": "Named parented rigid pelvis, torso, head, paired upper/lower arms, hands, thighs, shins and feet; no skinning",
+    "face": "Dark bronze-framed visor with two mint eye marks and a short central status-shaped mark; no claims of feelings",
+    "body": "Teal ceramic and metallic panels, bronze collar/belt/joints and a mint core",
+    "boundary_cases": ["neutral feet at ground origin", "less than 20000 instantiated triangles", "no studio objects in GLB", "Walk and Wave animate multiple named body parts", "root remains stationary"]
+  },
+  "units": {"length": "metres", "time": "seconds", "angle": "radians"},
+  "materials": {
+    "look_a": "Deep emerald metal body with low roughness and dark hood",
+    "look_b": "Lighter sage ceramic body with metallic teal hood and bronze accents",
+    "selection_test": "Compare the same frame/camera at 640 square; prefer readable face, hands, feet and body articulation",
+    "lighting": "Large warm key, cool fill and mint rim; no texture downloads or external environment map"
+  },
+  "shots": [
+    {"id": "look-a", "start": 0, "end": 1, "framing": "Whole-body front three-quarter orthographic view with ground margin", "motion": "Neutral static pose", "action": "Render deep metallic look at the fixed camera", "check": "Eyes, fingertips, boot separation and cap outline remain visible"},
+    {"id": "look-b", "start": 1, "end": 2, "framing": "Exact same whole-body camera and geometry", "motion": "Neutral static pose", "action": "Render sage ceramic look with identical lighting", "check": "Assess body/visor contrast and record a concrete look choice"},
+    {"id": "walk-pose", "start": 2, "end": 3, "framing": "Same view on an authored walk key pose", "motion": "Quarter-cycle sampled from the actual Walk track", "action": "Show opposing arm/leg articulation and rigid-piece continuity", "check": "Feet, hands and lower-leg pieces remain distinct without a moving root"},
+    {"id": "wave-pose", "start": 3, "end": 4, "framing": "Same view on the raised-hand gesture", "motion": "Peak sampled from the actual Wave track", "action": "Raise the right arm and articulate the hand while preserving the face", "check": "Hand is readable beside the head and does not obscure the visor"}
+  ],
+  "evidence_class": "Original 3D geometry, authored rigid kinematic animation and renderer output, not physical simulation or autonomous activity",
+  "acceptance": ["GLB plus editable blend", "self-contained materials", "named parented body nodes", "neutral height about 1.6 m and feet at origin", "under 20k triangles", "verified clips and scene bounds", "inspect exact preview and sampled animation poses"],
+  "verified_lesson_applied": "Use Cycles CPU with denoising disabled on this installed build; include complete silhouette margins and preserve exact reviewed output hashes."
+}

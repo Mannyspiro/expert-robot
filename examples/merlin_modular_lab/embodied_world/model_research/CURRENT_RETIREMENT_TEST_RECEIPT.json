@@ -1,0 +1,89 @@
+{
+  "schema": "merlin-current-retirement-tests/1",
+  "result": "passed",
+  "scope": "Current public API/CLI/notebook retirement contract and still-supported read-only planning/verification. No production source or guard was changed in this test update.",
+  "paths_relative_to": "this receipt's directory",
+  "test_file": {
+    "path": "test_download_archive.py",
+    "bytes": 10418,
+    "sha256": "09262500ada365a543302631d1e9b1fd010cb2d04ea3ae61d02822ff24dacd4c"
+  },
+  "results_log": {
+    "path": "CURRENT_RETIREMENT_TEST_RESULTS.txt",
+    "bytes": 1673,
+    "sha256": "36e2e00b55d320b027d5d2a68ff62507644c4cfe661b3e313b55e2f868327835"
+  },
+  "execution": {
+    "command": "python -B -m unittest -v test_download_archive.py",
+    "cwd": "model_research",
+    "tests_passed": 9,
+    "tests_failed": 0,
+    "process_wall_seconds": 0.10977671799992095,
+    "exit_code": 0,
+    "scope": "Only this focused updated test file was run.",
+    "real_network_calls": 0,
+    "authentication_calls": 0,
+    "model_execution": false,
+    "real_model_weights_accessed": false,
+    "synthetic_payload_bytes": 26,
+    "temporary_fixture_directories_remaining": 0
+  },
+  "covered_contracts": [
+    "Live API refuses before manifest, destination, free-space or transport access, including a supplied large budget and simultaneous offline flag.",
+    "CLI --run refuses before reading the manifest or inspecting the cache.",
+    "Notebook embeds the current retired source; both live-flag cells refuse before any import/authentication or archive call.",
+    "All four default notebook code cells execute only read-only planning on a temporary destination.",
+    "Default planning creates no destination and does not claim provider quota or verified existing hashes.",
+    "Offline verification reads existing synthetic files without write-capable opens, metadata publication or network calls; corrupt bytes are preserved.",
+    "Missing and partial files are reported without creating, promoting or modifying them.",
+    "Invalid paths, URLs, hashes, Boolean byte units and excessive payload totals are rejected.",
+    "Oversized partial files and symlinks are rejected without following or overwriting external fixture bytes."
+  ],
+  "previous_test_preservation": {
+    "bytes": 9617,
+    "sha256": "61e1b2ee7fe3fd2d0580a39a3e4fbfc1a177981fff2d4bb1f8f989731849a339",
+    "retained_zip_entry": "test_download_archive.py",
+    "retained_bytes_match": true,
+    "archive_path": "Merlin_Frontier_Archive_Research.zip",
+    "archive_sha256": "283bb7fa750e7c195ea74f167eb7552ae3ac61d003aababf3c7829b3b521db62",
+    "note": "The prior 15-test live-transfer suite is retained byte-for-byte inside the immutable historical archive. It is superseded as the current executable test contract."
+  },
+  "protected_source_and_historical_evidence_unchanged": [
+    {
+      "path": "download_archive.py",
+      "bytes": 19126,
+      "sha256": "d1ef0240f00a614fcdd91528e3f470368e7c7df10d1634f4ccacc8757cefc44e"
+    },
+    {
+      "path": "Download_DeepSeek_Archive.ipynb",
+      "bytes": 62934,
+      "sha256": "762f893fe525c8b546a2224fc9f26300883e1b44604ad6f6e0f9c844e3cefc95"
+    },
+    {
+      "path": "Merlin_Frontier_Archive_Research.zip",
+      "bytes": 2409631,
+      "sha256": "283bb7fa750e7c195ea74f167eb7552ae3ac61d003aababf3c7829b3b521db62"
+    },
+    {
+      "path": "DOWNLOADER_VERIFICATION.json",
+      "bytes": 2733,
+      "sha256": "20cb9660d212ee2fede48a683a468fc54640b6d61ddf5cc64899bf92b8d15353"
+    },
+    {
+      "path": "DOWNLOADER_TEST_RESULTS.txt",
+      "bytes": 2522,
+      "sha256": "cb76a6156d6d9a14eda55576161b5759d05ba6d86056fccb10b65a6985c9b2ba"
+    },
+    {
+      "path": "FILESYSTEM_ROUTE_RETIREMENT.json",
+      "bytes": 7016,
+      "sha256": "32b75e5edec0eb1481ec81117257bb553ae9b6a8a81e5b8dd08552bc6f6b5a0d"
+    }
+  ],
+  "limits": [
+    "These tests validate retirement and local read-only behavior; they do not qualify the model_stream live transfer, provider billing, cloud mount behavior or inference.",
+    "Temporary fixture setup intentionally writes tiny synthetic local files; production live paths remain blocked.",
+    "Earlier 15-test receipts and the prior targeted-retirement receipt remain unchanged records of their own snapshots. This receipt binds the current replacement test file.",
+    "Cloud-backed filesystem reads may cause provider activity outside this local-fixture test; no cloud mount was used."
+  ]
+}

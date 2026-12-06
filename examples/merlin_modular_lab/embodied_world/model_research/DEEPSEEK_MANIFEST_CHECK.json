@@ -1,0 +1,15 @@
+{
+  "schema": "merlin-pinned-archive-manifest-check/1",
+  "weight_files": 48,
+  "index_referenced_weight_files": 48,
+  "tensor_index_entries": 96085,
+  "exact_shard_set_match": true,
+  "document_files_sha256_verified": 7,
+  "weight_hashes_status": "publisher metadata only; no weight transfer",
+  "payload_total_bytes": 510310573012,
+  "largest_weight": {
+    "path": "model-00048-of-00048.safetensors",
+    "size_bytes": 101537926640,
+    "sha256": "9dc51433e195bc78b5ad846b68643cc0351d3b174e5e4309222d3b7402c83afd"
+  }
+}

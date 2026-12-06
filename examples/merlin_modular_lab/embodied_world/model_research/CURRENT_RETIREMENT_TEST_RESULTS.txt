@@ -1,0 +1,14 @@
+test_default_plan_creates_nothing_and_does_not_claim_verified_hashes (test_download_archive.RetiredRouteTests.test_default_plan_creates_nothing_and_does_not_claim_verified_hashes) ... ok
+test_live_api_refuses_before_manifest_destination_or_transport (test_download_archive.RetiredRouteTests.test_live_api_refuses_before_manifest_destination_or_transport) ... ok
+test_live_cli_refuses_before_reading_missing_manifest_or_cache (test_download_archive.RetiredRouteTests.test_live_cli_refuses_before_reading_missing_manifest_or_cache) ... ok
+test_notebook_default_runs_only_read_only_planning (test_download_archive.RetiredRouteTests.test_notebook_default_runs_only_read_only_planning) ... ok
+test_notebook_embeds_retired_source_and_live_cells_refuse_before_auth (test_download_archive.RetiredRouteTests.test_notebook_embeds_retired_source_and_live_cells_refuse_before_auth) ... ok
+test_offline_missing_or_partial_files_are_not_created_or_promoted (test_download_archive.RetiredRouteTests.test_offline_missing_or_partial_files_are_not_created_or_promoted) ... ok
+test_offline_verifies_existing_bytes_and_preserves_corruption (test_download_archive.RetiredRouteTests.test_offline_verifies_existing_bytes_and_preserves_corruption) ... ok
+test_plan_and_offline_reject_oversized_partial_and_symlink (test_download_archive.RetiredRouteTests.test_plan_and_offline_reject_oversized_partial_and_symlink) ... ok
+test_plan_rejects_invalid_paths_hashes_units_and_payload_budget (test_download_archive.RetiredRouteTests.test_plan_rejects_invalid_paths_hashes_units_and_payload_budget) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.013s
+
+OK

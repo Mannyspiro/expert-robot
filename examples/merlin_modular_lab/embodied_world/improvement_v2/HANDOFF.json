@@ -1,0 +1,121 @@
+{
+  "schema": "merlin-bounded-improvement-handoff/2",
+  "status": "frozen_baseline_retained",
+  "source": "simulation",
+  "content_class": "synthetic",
+  "files": [
+    {
+      "path": "AUTHOR_TEST_WORK.json",
+      "bytes": 467,
+      "sha256": "dac56142b66fa5f2d8c2086cdc986deb43b5dd415b135ea6ae6c9e097843f4aa"
+    },
+    {
+      "path": "DESIGN_REVIEW.json",
+      "bytes": 5643,
+      "sha256": "eaa861bfce664de95c672fbf0ee57bc9dabfab7eae61a16bc7bc32e7b1cdb568"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 9414,
+      "sha256": "f05de10b84863efdeec9e1b647a69e34343226707261c5606cd6304780b0683d"
+    },
+    {
+      "path": "PREREGISTRATION.json",
+      "bytes": 8363,
+      "sha256": "fbfa04de3596f953cc5c831c954edb3ec3d3a570d73c3214165770f86be68014"
+    },
+    {
+      "path": "README.md",
+      "bytes": 4868,
+      "sha256": "60558d2b14f4073ef2b8d50de88262c728482637988e0d10573f8fc2295ff4b6"
+    },
+    {
+      "path": "REVIEW_WORK.json",
+      "bytes": 569,
+      "sha256": "65e0bd209477404e64d653042116e1d1ffa536d7e45a716de1aede38baddfde4"
+    },
+    {
+      "path": "TEST_RESULTS.tap",
+      "bytes": 657,
+      "sha256": "c416ce262dd7c3a3766fbbec133f73f102b5312d16ed07af02343da5eb0557c2"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 5946,
+      "sha256": "1c3638f001406b11f8056d3705e9ede8951a46196c5984209940e16be9e3669e"
+    },
+    {
+      "path": "experiment.mjs",
+      "bytes": 17876,
+      "sha256": "cff2646bcb50c5cda1288b0fcfb9fd72e8684c37e7e101413d53f518e120cb4c"
+    },
+    {
+      "path": "experiment.test.mjs",
+      "bytes": 5733,
+      "sha256": "7379da1c0620f9bf570983cfe56da2f413240c942b29e3f084f67ec0d0096ffa"
+    },
+    {
+      "path": "preregister.mjs",
+      "bytes": 7854,
+      "sha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479"
+    },
+    {
+      "path": "run/checkpoint.json",
+      "bytes": 31336,
+      "sha256": "7cab467907d8af1c877ae66be9fd101c0471e4f69d80b5a7897ffc247c883544"
+    },
+    {
+      "path": "run/final_world.json",
+      "bytes": 12512,
+      "sha256": "5b6e6bdc7fbefcf627389874bf8f44755d9022d53831c6352e0978e85d3f2d38"
+    },
+    {
+      "path": "run/results.json",
+      "bytes": 19164,
+      "sha256": "0b3d63efd942901b1063d8fe88967bf89395d9ed2a3cdb3d38b06b981a85af93"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "bytes": 12933,
+      "sha256": "ec7e3b89c1353ed2b8e0465580a44e74ffde6645f30ad3bce4a4a4c6113187c0"
+    }
+  ],
+  "total_listed_bytes": 143335,
+  "manifest_excludes_itself": true,
+  "preregistered_before_simulation": true,
+  "independent_design_approval_before_simulation": true,
+  "one_registered_experiment_completed": true,
+  "candidate_frozen_after_development_evaluations": 12,
+  "frozen_policy": {
+    "id": "baseline",
+    "parameters": null
+  },
+  "development_assessment": "zero headroom; all baseline/candidate cases 600/600, so no learning signal",
+  "final_comparison": "baseline_vs_frozen_baseline",
+  "final_decision": "reject_keep_baseline",
+  "production_promoted": false,
+  "work_ticks": {
+    "experiment": 109152,
+    "author_tests": 113,
+    "independent_review": 113,
+    "combined_observed": 109378,
+    "combined_cap": 130000
+  },
+  "resources": {
+    "experiment_wall_seconds": 0.8493916199999999,
+    "experiment_cpu_seconds": 1.512686,
+    "process_peak_rss_bytes": 106356736,
+    "retained_run_output_bytes": 75945,
+    "external_api_calls": 0,
+    "measured_local_energy_J": null,
+    "measured_total_cost_USD": null
+  },
+  "core_v1_model_policy_unchanged": true,
+  "next_action": "Review the preserved negative result; no further threshold search is part of this goal.",
+  "limits": [
+    "No nonbaseline controller was evaluated on final cases.",
+    "This is a synthetic parameter-selection experiment, not demonstrated frontier-model self-improvement.",
+    "Exact local hashes and checkpoint replay are not physical qualification or hostile-store rollback protection.",
+    "Resource figures describe this registered run; later reproductions need separate authorization and accounting."
+  ]
+}

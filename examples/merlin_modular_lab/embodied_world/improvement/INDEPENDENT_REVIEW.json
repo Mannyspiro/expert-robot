@@ -1,0 +1,146 @@
+{
+  "schema": "merlin-bounded-improvement-independent-review/1",
+  "result": "implementation_passes_bounded_review; candidate_rejected; benchmark_ceiling_limitation",
+  "scope": "Read-only review of a two-generation deterministic parameter experiment on the unchanged synthetic world core. This receipt does not qualify production deployment, physical safety, recursive code rewriting, an LLM or general intelligence.",
+  "reviewed_files": [
+    {
+      "path": "experiment.mjs",
+      "sha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01"
+    },
+    {
+      "path": "experiment.test.mjs",
+      "sha256": "97f7dd282f14d2372c4df5358b2e1bd495ff4c762ada3fb42f25d8261662b07a"
+    },
+    {
+      "path": "run/results.json",
+      "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464"
+    },
+    {
+      "path": "run/preregistration.json",
+      "sha256": "59cea860c7e1b95a82b4824c87232b23a982f5908d77cff04e91d3776137528a"
+    },
+    {
+      "path": "run/checkpoint.json",
+      "sha256": "8d16c7a42e65611cf41378dcc8eb40452409a3a1be51b949ecac5ce3d89233b7"
+    },
+    {
+      "path": "run/final_world.json",
+      "sha256": "f11cb9f72a376bf9d74eb5823184232b74bcd893dbee091716ade8f006d5bbb0"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "sha256": "be1b906077ffc12b251ee947dd643b11d851b77a2099acb0463c8ba3bc9f48ad"
+    },
+    {
+      "path": "../core/world.mjs",
+      "sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+    }
+  ],
+  "objective_review": {
+    "metric": "Ready seconds within a 500-second scenario: energy at least 20% of capacity, toy temperature at most 38.4 C, fatigue at most 0.55.",
+    "interpretation": "Declared synthetic scoring assumptions, not measured biological limits.",
+    "selection": "Four generation-1 threshold controllers; four deterministic bounded generation-2 mutations of the feasible generation-1 search winner.",
+    "separation": "The first 27 evaluations use only the three preregistered search scenarios. One candidate is frozen before six final evaluations: baseline and frozen candidate on each of three distinct held-out scenarios.",
+    "heldout_feedback_used_for_search": false,
+    "production_promotion": false,
+    "source_self_rewriting": false,
+    "model_training_or_model_calls": false
+  },
+  "observed_outcome": {
+    "generation1Winner": "g1_shade",
+    "parameters": {
+      "chargeOn": 0.35,
+      "chargeOff": 0.7,
+      "shadeOn": 37.9
+    },
+    "searchBaselineMeanReadySeconds": 488.5,
+    "searchWinnerMeanReadySeconds": 494.4666666666667,
+    "searchMeanGainSeconds": 5.966666666666697,
+    "generation2": "All four mutations tied the generation-1 winner; none replaced it.",
+    "frozenAfterEvaluationCount": 27,
+    "heldout": {
+      "baselineMeanSeconds": 495.43333333333334,
+      "candidateMeanSeconds": 497.6666666666667,
+      "meanGainSeconds": 2.2333333333333485,
+      "possibleHeadroomSeconds": 4.566666666666663,
+      "requiredMeanGainSeconds": 5,
+      "gateMathematicallyUnreachable": true
+    },
+    "finalVerdict": "rollback_to_baseline",
+    "acceptedPolicy": {
+      "id": "baseline",
+      "parameters": null
+    },
+    "productionPromoted": false,
+    "criticalCounters": "Every recorded depleted/hot/high-fatigue counter is zero; every project completed at tick 934; all row energy/checkpoint flags passed.",
+    "finalWorldMeaning": "run/final_world.json is the final candidate evaluation checkpoint, retained as evidence. It is not an accepted controller or production state."
+  },
+  "benchmark_design_limitation": {
+    "severity": "material interpretation limitation",
+    "finding": "The baseline already averages 495.43333333333334 of 500 possible ready seconds on the held-out cases. Even a perfect candidate could improve only 4.566666666666663 seconds, below the preregistered 5-second acceptance gate.",
+    "consequence": "The final acceptance gate is mathematically unreachable on these cases. The run shows a bounded search and honest rejection, not an accepted improvement or proof of useful recursive self-improvement.",
+    "handling": "Preserve the preregistered threshold and rejected result. Do not retune this completed run. A future separate preregistration should use less saturated cases or a feasible effect threshold, and fresh final cases.",
+    "threshold_changed_after_results": false
+  },
+  "verification": {
+    "unit_test_command": "node --test experiment.test.mjs",
+    "unit_test_cwd": "improvement",
+    "unit_tests_passed": 4,
+    "unit_test_process_wall_seconds": 0.33247863899999996,
+    "independent_probes": {
+      "missingFinalPairsRejected": true,
+      "positiveMeanWithPerCaseRegressionRejected": true,
+      "actualBaselineRollbackConfirmed": true,
+      "checkpointAndFinalWorldIntegrityPassed": true,
+      "searchFrozenBeforeHeldout": true
+    },
+    "independent_review_core_ticks": 118,
+    "review_tick_breakdown": {
+      "focused_test_suite": 113,
+      "earlier_short_frozen_baseline_replay": 5,
+      "final_integrity_and_gate_probes": 0
+    },
+    "source_and_evidence_unchanged": true,
+    "additional_checks": [
+      "Recomputed source/core/plan identities and matched them to preregistration and results.",
+      "Confirmed 33 unique evaluation identities, search-only rows before the recorded freeze, and held-out-only rows afterward.",
+      "Recomputed generation-2 parameters from the generation-1 winner.",
+      "Matched all 33 reservations to 5,064 observed ticks each and to the recorded total.",
+      "Recomputed held-out means and the exact failed verdict; confirmed accepted parameters are baseline.",
+      "Verified saved progress-checkpoint hash, rows, completed state and null pending entry.",
+      "Imported and re-exported the final world checkpoint through the real core; its SHA-256 matches the final evaluation row.",
+      "Confirmed the repaired final gate rejects an incomplete set of final pairs.",
+      "Confirmed a synthetic candidate with mean gain above 5 seconds still rolls back when one paired scenario regresses."
+    ]
+  },
+  "budget_review": {
+    "experiment_evaluations": 33,
+    "main_ticks_per_evaluation": 5000,
+    "replay_ticks_per_evaluation": 64,
+    "reserved_experiment_ticks": 167112,
+    "observed_experiment_ticks": 167112,
+    "interrupted_ticks_upper_bound": 0,
+    "declared_tick_cap": 180000,
+    "observed_final_run_output_bytes": 109480,
+    "declared_run_output_cap_bytes": 5000000,
+    "output_limit_behavior": "Before a replacement write, the code charges existing run-directory bytes plus the full new temporary artifact. Final byte count is measured here; peak filesystem behavior was not fault-injected.",
+    "recovery": "Actual delivered evidence has a controlled stop after one completed evaluation and a resume. Source and tests preserve interrupted work reservations instead of reclaiming unknown crash work. No forced process-crash test was performed in this review.",
+    "costs": "No network or model/API calls. Wall/CPU/RSS values are process observations in the saved run; electricity and total monetary cost remain unknown."
+  },
+  "resolved_findings": [
+    {
+      "finding": "The initial finalGate accepted one paired held-out scenario when both sides omitted the other two declared cases.",
+      "resolution": "Final source requires exactly one baseline and one frozen row for every preregistered final scenario; missing, duplicate and extra rows are rejected.",
+      "verification": "Independent original two-row reproducer now rejects, and focused tests cover incomplete, duplicate and extra final rows.",
+      "status": "fixed_before_the_recorded_experiment"
+    }
+  ],
+  "remaining_implementation_blockers": [],
+  "scope_limits": [
+    "Only six authored synthetic scenarios; no statistical generalization, real-world safety, frontier-model improvement or biological learning claim follows.",
+    "Candidate checkpoints are evidence; no code, production route or accepted controller was automatically replaced.",
+    "Checkpoint hashes detect accidental alteration and pin the local code/plan; they do not authenticate a hostile rewritten local store.",
+    "Controlled resume and exact midpoint replay were observed; physical failure durability and multi-host concurrency are outside this experiment.",
+    "The materially unreachable final gate is retained and reported as a benchmark-design limitation."
+  ]
+}

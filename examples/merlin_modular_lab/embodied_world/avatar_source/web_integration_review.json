@@ -1,0 +1,67 @@
+{
+  "schema": "merlin-web-integration-review/1",
+  "mode": "Read-only source review plus bounded pure Node geometry/provenance checks. No root web/core source edits by this reviewer.",
+  "reviewed_files": {
+    "web/render.mjs": {
+      "sha256": "4b7a9ddab84f6090b732e213c172d80e2a0400616f7c70ccc41e00755671f50e",
+      "bytes": 20259
+    },
+    "web/app.mjs": {
+      "sha256": "8f459d7e75d59e60357340428148b99145f97fb91ce18038556887199ee07a26",
+      "bytes": 21472
+    },
+    "core/world.mjs": {
+      "sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927",
+      "bytes": 51905
+    }
+  },
+  "scope": [
+    "Original rigid GLB integration and simple renderer/animation state",
+    "Local movement-control provenance",
+    "Visible walkable-surface height at the default shade target",
+    "Checkpoint restore handling for local visual state"
+  ],
+  "findings": [
+    {
+      "id": "WFWEB-001",
+      "issue": "Local Charge/Shade/Rest and homeostasis controls called applyModelAction, labeling user actions as model proposals.",
+      "resolution": "Root imports and uses applyManualAction for local controls; Apply proposal retains applyModelAction.",
+      "status": "fixed_in_reviewed_snapshot",
+      "verification": "Read current call sites; pure Node check returned manual_action_accepted/source=user versus model_action_accepted/source=model_proposal."
+    },
+    {
+      "id": "WFWEB-002",
+      "issue": "Wave used absolute world time and a 2.4-second window for a 2.0-second clip; movement speed multiplication could also jump animation phase.",
+      "resolution": "Root stores waveStartedAt, samples elapsed wave time for 2.0 seconds, and accumulates walkPhase from actual speed and simulation steps.",
+      "status": "fixed_in_reviewed_snapshot",
+      "verification": "Read current wave click handler, renderer clip-time selection and accumulated walkPhase update. Browser playback verification remains root-owned."
+    },
+    {
+      "id": "WFWEB-003",
+      "issue": "At the default shade target (2,-1), the old 0.43 m sampler plus 0.04 m sole offset placed feet about 0.09 m below the visible inner ring top.",
+      "resolution": "Root accounts for the inner ring, platform, foundation and paver tops, and uses a 0.005 m avatar sole clearance.",
+      "status": "fixed_in_reviewed_snapshot",
+      "verification": {
+        "method": "Pure Node parse of the currently served original world GLB and current createTerrainSampler.",
+        "shade_target_xz": [
+          2,
+          -1
+        ],
+        "inner_ring_top_m": 0.5599999874830246,
+        "sampler_ground_m": 0.56,
+        "avatar_sole_m": 0.5650000000000001,
+        "sole_clearance_m": 0.0050000125169754606
+      }
+    },
+    {
+      "id": "WFWEB-004",
+      "issue": "Restoring an earlier or same-tick branched checkpoint retained old wave timers, walk phase and render-cache key, allowing long/negative-time wave selection or a stale frame.",
+      "resolution": "Root clears waveUntil, waveStartedAt, walkPhase, lastRenderKey and the step accumulator during restore.",
+      "status": "fixed_in_reviewed_snapshot",
+      "verification": "Read current restore() reset assignments."
+    }
+  ],
+  "remaining_material_findings_in_this_bounded_review": [],
+  "browser_verification": "Not performed by this reviewer; root owns live browser verification of final deployed/current UI.",
+  "limits": "No broad renderer fuzzing, authentication review, model-outbox audit, physical simulation validation or claim that schema/hash checks authenticate provenance. The receipt identifies only the inspected source snapshot."
+}

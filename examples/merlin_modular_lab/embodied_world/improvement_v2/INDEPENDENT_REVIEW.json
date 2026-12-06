@@ -1,0 +1,185 @@
+{
+  "schema": "merlin-improvement-v2-independent-review/1",
+  "result": "protocol_followed_no_improvement_development_saturated",
+  "scope": "Independent pre-execution preregistration review and bounded post-execution audit of one recorded offline parameter experiment. No extra development/final experiment, model call or production change.",
+  "design_review": {
+    "path": "DESIGN_REVIEW.json",
+    "sha256": "eaa861bfce664de95c672fbf0ee57bc9dabfab7eae61a16bc7bc32e7b1cdb568",
+    "decision": "approved_for_one_bounded_run",
+    "review_core_ticks_before_execution": 0
+  },
+  "reviewed_files": [
+    {
+      "path": "PREREGISTRATION.json",
+      "sha256": "fbfa04de3596f953cc5c831c954edb3ec3d3a570d73c3214165770f86be68014"
+    },
+    {
+      "path": "preregister.mjs",
+      "sha256": "3706b41d1ae16be7ab49eb5e278be6be65e00e8e82d852e76f72827e7bfef479"
+    },
+    {
+      "path": "DESIGN_REVIEW.json",
+      "sha256": "eaa861bfce664de95c672fbf0ee57bc9dabfab7eae61a16bc7bc32e7b1cdb568"
+    },
+    {
+      "path": "experiment.mjs",
+      "sha256": "cff2646bcb50c5cda1288b0fcfb9fd72e8684c37e7e101413d53f518e120cb4c"
+    },
+    {
+      "path": "experiment.test.mjs",
+      "sha256": "7379da1c0620f9bf570983cfe56da2f413240c942b29e3f084f67ec0d0096ffa"
+    },
+    {
+      "path": "AUTHOR_TEST_WORK.json",
+      "sha256": "dac56142b66fa5f2d8c2086cdc986deb43b5dd415b135ea6ae6c9e097843f4aa"
+    },
+    {
+      "path": "run/results.json",
+      "sha256": "0b3d63efd942901b1063d8fe88967bf89395d9ed2a3cdb3d38b06b981a85af93"
+    },
+    {
+      "path": "run/checkpoint.json",
+      "sha256": "7cab467907d8af1c877ae66be9fd101c0471e4f69d80b5a7897ffc247c883544"
+    },
+    {
+      "path": "run/final_world.json",
+      "sha256": "5b6e6bdc7fbefcf627389874bf8f44755d9022d53831c6352e0978e85d3f2d38"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "sha256": "ec7e3b89c1353ed2b8e0465580a44e74ffde6645f30ad3bce4a4a4c6113187c0"
+    },
+    {
+      "path": "../improvement/experiment.mjs",
+      "sha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01"
+    },
+    {
+      "path": "../improvement/run/results.json",
+      "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464"
+    },
+    {
+      "path": "../core/world.mjs",
+      "sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+    },
+    {
+      "path": "REVIEW_WORK.json",
+      "sha256": "65e0bd209477404e64d653042116e1d1ffa536d7e45a716de1aede38baddfde4"
+    }
+  ],
+  "observed_outcome": {
+    "development_evaluations": 12,
+    "development_baseline_ready_seconds": [
+      600,
+      600,
+      600
+    ],
+    "development_alternative_policies": [
+      "prior_shade",
+      "energy_buffer",
+      "short_charge"
+    ],
+    "development_alternative_scores": "Every one of the nine alternative-policy development rows also scored 600/600 ready seconds.",
+    "development_headroom_seconds": 0,
+    "development_learning_signal": false,
+    "selection": "No policy was strictly better than baseline; registered tie/fallback behavior froze baseline after 12 development evaluations.",
+    "frozen_policy": {
+      "id": "baseline",
+      "parameters": null
+    },
+    "frozen_before_any_final_step": true,
+    "final_evaluations": 6,
+    "final_nonbaseline_candidate_evaluated": false,
+    "final_comparison": "Baseline versus the identical frozen baseline policy, with a distinct result ID.",
+    "final_per_case_baseline_ready_seconds": [
+      588.2,
+      590.6,
+      600
+    ],
+    "final_per_case_frozen_ready_seconds": [
+      588.2,
+      590.6,
+      600
+    ],
+    "final_baseline_mean_ready_seconds": 592.9333333333334,
+    "final_baseline_unready_mean_seconds": 7.066666666666606,
+    "required_mean_gain_seconds": 1,
+    "observed_mean_gain_seconds": 0,
+    "verdict": "reject_keep_baseline",
+    "actual_accepted_policy": {
+      "id": "baseline",
+      "parameters": null
+    },
+    "production_promoted": false,
+    "source_self_rewritten": false
+  },
+  "interpretation": {
+    "headroom_gate": "The preregistered relative/absolute final gate is mathematically feasible for assessable baseline deficits. This run's final deficit was 7.066666666666606 seconds and required gain was 1 second.",
+    "material_limitation": "The development cases all saturated the 600-second objective, leaving no signal by which a strictly better policy could be selected. Fixing final-gate arithmetic did not guarantee a useful development workload.",
+    "claim_supported": "The design and evidence controls operated on the registered run, preserved a negative result and retained the baseline.",
+    "claims_not_supported": [
+      "Successful controller improvement.",
+      "Nonbaseline held-out generalization, because no nonbaseline policy advanced to final evaluation.",
+      "Recursive source rewriting, frontier-model learning, biological adaptation or production qualification."
+    ],
+    "future_work": "Any future workload/headroom qualification requires a separately registered experiment and fresh final cases. Do not retune, relabel or rerun this completed experiment to obtain a pass."
+  },
+  "verification": {
+    "unit_test_command": "node --test experiment.test.mjs",
+    "unit_test_cwd": "improvement_v2",
+    "unit_tests_passed": 5,
+    "unit_test_process_wall_seconds": 0.25086633799999997,
+    "independent_pure_gate_probes": {
+      "missingFinalPairsRejected": true,
+      "positiveMeanWithPerCaseRegressionRejected": true,
+      "finalRowsCannotEnterDevelopmentSelection": true,
+      "checkpointAndFinalWorldIntegrityPassed": true
+    },
+    "source_and_evidence_unchanged": true,
+    "checks": [
+      "Independently reconstructed all six preregistered seed-derived cases before execution; source/core/v1 pins and budget arithmetic matched.",
+      "Execution identities bind the exact preregistration, construction source, independent design receipt, engine, unchanged core and v1 reference/helper hashes.",
+      "All 18 evaluation identities are unique; the first 12 rows are development and the last six are final. Frozen policy is recorded at count 12 before final stepping.",
+      "Every evaluation reserved and observed 6,064 main/replay ticks; each recorded sunlight-interruption count equals its registered duration.",
+      "Ready seconds equal ready ticks times 0.1 seconds, with bounded finite metrics and successful checkpoint/invariant flags.",
+      "All recorded critical counters are zero. Paired final project completion ticks match (942, 934, 934); no final project regression exists.",
+      "Recomputed final deficit, required gain, zero observed gain, rejection and actual baseline parameters.",
+      "Verified progress-checkpoint hash/rows/verdict/completion state; imported and re-exported the final world with its exact SHA-256 and conserved energy.",
+      "A missing final pair is rejected; a synthetic positive mean gain cannot excuse one paired readiness regression; final rows cannot enter development selection."
+    ],
+    "maximum_recorded_absolute_energy_residual_j": 3.1257513910532e-8,
+    "final_world_scope": "Final baseline evaluation evidence only; no live world was automatically adopted."
+  },
+  "resource_accounting": {
+    "experiment_main_and_replay_ticks": 109152,
+    "experiment_reserved_ticks": 109152,
+    "experiment_unknown_crash_tick_upper_bound": 0,
+    "experiment_tick_cap": 128000,
+    "author_test_ticks": 113,
+    "author_test_allowance": 1000,
+    "independent_review_ticks": 113,
+    "independent_review_allowance": 1000,
+    "independent_review_work_receipt": "REVIEW_WORK.json",
+    "combined_observed_v2_ticks": 109378,
+    "combined_v2_tick_cap": 130000,
+    "retained_run_output_bytes": 75945,
+    "retained_run_output_byte_cap": 5000000,
+    "extra_development_or_final_runs_by_reviewer": 0,
+    "real_network_or_model_calls_by_reviewer": 0,
+    "units": "Tick budgets count attempted core step calls, including replay. Run invocation wall/CPU fields are seconds; process peak RSS is bytes and includes the runtime, not a per-world allocation.",
+    "measurement_limits": "The five focused tests are a separate tiny fixture. Export/import integrity checks do not step the core. Local energy and total monetary cost remain unmeasured/null. The tick cap is not a provider billing or system-wide process quota."
+  },
+  "v1_preservation": {
+    "source_sha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01",
+    "results_sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464",
+    "unchanged": true,
+    "prior_outcome": "Rejected candidate under an unreachable fixed final threshold; no retroactive v1 success is claimed."
+  },
+  "remaining_implementation_blockers": [],
+  "limitations": [
+    "Only six fixed synthetic cases on one toy simulator; neither statistical nor physical generalization is established.",
+    "Observed development saturation is a material experiment-design limitation and must accompany any presentation of this result.",
+    "Final gate rows are generated by the trusted local engine. Hashes and single-writer recovery do not authenticate a hostile rewritten local store.",
+    "Controlled stop/resume and exact midpoint continuation were observed; no forced process crash, distributed execution or physical durability was qualified.",
+    "No more experiment executions or parameter changes are authorized by this review receipt."
+  ]
+}

@@ -1,0 +1,189 @@
+{
+  "schema": "merlin-model-license-review/1",
+  "scope": "Public publisher license/card bytes and immutable model archive pins only. No private data, new download, authentication, model execution or live cost measurement.",
+  "review_method": [
+    "Read all three saved publisher license files and corresponding model-card license declarations.",
+    "Recomputed each saved LICENSE and README SHA256, byte length and Git blob SHA1; each matches its pinned publisher metadata record.",
+    "Compared both Apache license byte streams; replacing only the appendix copyright year 2026 with 2025 makes them identical. Original CRLF bytes are preserved.",
+    "Recomputed intended archive counts and sizes from already saved manifests; weight hashes remain publisher LFS metadata evidence except the pilot previously transferred and verified."
+  ],
+  "free_commercial_definition": "The reviewed model license imposes no license fee, royalty, revenue/MAU threshold or additional commercial agreement for the granted rights. Compute, electricity, hosting, transfer and storage are separate and can cost money.",
+  "license_findings": {
+    "MIT": {
+      "commercial_use": true,
+      "license_fee_required_by_reviewed_text": false,
+      "grants": [
+        "Use, copy, modify, merge, publish, distribute, sublicense and sell copies."
+      ],
+      "obligations": [
+        "Include the copyright and permission notices in copies or substantial portions."
+      ],
+      "limits": [
+        "Provided as-is without warranty; liability disclaimer applies.",
+        "This review does not establish rights in third-party data, outputs, trademarks or services."
+      ]
+    },
+    "Apache-2.0": {
+      "commercial_use": true,
+      "license_fee_required_by_reviewed_text": false,
+      "grants": [
+        "Section 2 grants a no-charge, royalty-free copyright license to reproduce, make derivative works, display, perform, sublicense and distribute.",
+        "Section 3 grants a contributor patent license within its stated scope, subject to its patent-litigation termination condition."
+      ],
+      "obligations": [
+        "Section 4: supply a copy of the license when redistributing.",
+        "Section 4: prominently mark modified files and retain applicable copyright, patent, trademark and attribution notices.",
+        "Section 4: preserve applicable NOTICE attribution if supplied. No NOTICE path is present in the captured pinned inventories reviewed here."
+      ],
+      "limits": [
+        "Section 6 does not grant general permission to use the licensor trademarks.",
+        "Sections 7 and 8 disclaim warranty and limit liability.",
+        "This review does not establish rights in third-party data, outputs or services."
+      ]
+    }
+  },
+  "models": [
+    {
+      "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "spdx_license": "MIT",
+      "license_source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE",
+      "model_card_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md",
+      "source_manifest": {
+        "path": "../model_research/deepseek-v4_1-flash-1017_manifest.json",
+        "bytes": 33842,
+        "sha256": "29c4f113fe340dc099ef26798a8fbf2c07a0f7908c6974ec2f2846440f7784ff"
+      },
+      "license_evidence": {
+        "local_path": "../model_research/deepseek-v4_1-flash-1017_LICENSE",
+        "publisher_path": "LICENSE",
+        "bytes": 1084,
+        "sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+        "git_blob_sha1": "d62e3bef9f054f21b7fc616365850fbf879a99ff",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/LICENSE"
+      },
+      "card_evidence": {
+        "local_path": "../model_research/deepseek-v4_1-flash-1017_README.md",
+        "publisher_path": "README.md",
+        "bytes": 5231,
+        "sha256": "b72b796e4f4c739eca5d0ad360a7679b39118ca7eb64891f7151a527b292c42a",
+        "git_blob_sha1": "3b2d135a2f20a462d773716575d793dcb0c71e84",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/resolve/08c8657f02291e11b6f6b63e0e16014f8e748518/README.md"
+      },
+      "license_scope_evidence": "Pinned model card declares this license for the repository; DeepSeek additionally explicitly applies MIT to model weights.",
+      "notice_paths_in_captured_repository_inventory": [],
+      "permissive_commercial_license_policy": "pass_with_license_obligations",
+      "archive_scope": {
+        "file_count": 55,
+        "total_bytes": 510310573012,
+        "weight_file_count": 48,
+        "weight_bytes": 510296708312,
+        "description": "48 original weight shards plus seven inert documentation/configuration/tokenizer files. No inference or publisher code execution."
+      },
+      "runtime_qualified": false,
+      "runtime_cost_verified": false,
+      "archive_storage_quota_verified": false
+    },
+    {
+      "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "spdx_license": "Apache-2.0",
+      "license_source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/4d35041fcd017a5608bd83bb65388757919d029c/LICENSE",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/4d35041fcd017a5608bd83bb65388757919d029c/README.md",
+      "source_manifest": {
+        "path": "../model_research/qwen4-35b-a3b-fp8_manifest.json",
+        "bytes": 22155,
+        "sha256": "2495b7bcd8c3c67592a035a68e9d5b03b6975e727a0015218205687fd28bb569"
+      },
+      "license_evidence": {
+        "local_path": "../model_research/qwen4-35b-a3b-fp8_LICENSE",
+        "publisher_path": "LICENSE",
+        "bytes": 11544,
+        "sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+        "git_blob_sha1": "f938136e3adacfd92be087f6e113b5d6d97f678f",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/resolve/4d35041fcd017a5608bd83bb65388757919d029c/LICENSE"
+      },
+      "card_evidence": {
+        "local_path": "../model_research/qwen4-35b-a3b-fp8_README.md",
+        "publisher_path": "README.md",
+        "bytes": 16354,
+        "sha256": "7a4ed5c8ad13e436a5810869f8c093cbbc9df206b36ad4336f00bd07c1121b45",
+        "git_blob_sha1": "1d266c7d0c27ad5fa5e1fd89e409c05eec397fc7",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/resolve/4d35041fcd017a5608bd83bb65388757919d029c/README.md"
+      },
+      "license_scope_evidence": "Pinned publisher model card declares apache-2.0; the exact publisher license is the standard Apache License 2.0 with an Alibaba Cloud copyright appendix.",
+      "notice_paths_in_captured_repository_inventory": [],
+      "permissive_commercial_license_policy": "pass_with_license_obligations",
+      "archive_scope": {
+        "file_count": 37,
+        "total_bytes": 60170449768,
+        "weight_file_count": 33,
+        "weight_bytes": 60165780266,
+        "description": "Archive-only subset: 33 original weight shards, README.md, LICENSE, config.json and tiktoken.model. Not a complete runnable repository snapshot; unhashed extras and publisher Python code excluded."
+      },
+      "runtime_qualified": false,
+      "runtime_cost_verified": false,
+      "archive_storage_quota_verified": false
+    },
+    {
+      "model_id": "Qwen/Qwen3-0.6B-GGUF",
+      "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+      "spdx_license": "Apache-2.0",
+      "license_source_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE",
+      "model_card_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/README.md",
+      "source_manifest": {
+        "path": "../model_research/qwen3-0_6b-gguf_manifest.json",
+        "bytes": 2587,
+        "sha256": "5adb42d2bd097a911d516d4c82d0e0615a11d064fd07195a8fce62b3fee8a541"
+      },
+      "license_evidence": {
+        "local_path": "../model_research/qwen3_0_6b_q8/LICENSE",
+        "publisher_path": "LICENSE",
+        "bytes": 11544,
+        "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+        "git_blob_sha1": "6f9739bb281a3d2ade8fb5f6dd6dde597a739c80",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE"
+      },
+      "card_evidence": {
+        "local_path": "../model_research/qwen3_0_6b_q8/README.md",
+        "publisher_path": "README.md",
+        "bytes": 6236,
+        "sha256": "44adabae2153c3a7bb741b86fbffd48736bc95118831935fdfc4d3cc1854f2f5",
+        "git_blob_sha1": "249fd4077b71e5870ffd09f9627982065925ceef",
+        "publisher_git_blob_match": true,
+        "source_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/README.md"
+      },
+      "license_scope_evidence": "Pinned publisher model card declares apache-2.0; the exact publisher license is the standard Apache License 2.0 with an Alibaba Cloud copyright appendix.",
+      "notice_paths_in_captured_repository_inventory": [],
+      "permissive_commercial_license_policy": "pass_with_license_obligations",
+      "archive_scope": {
+        "file_count": 3,
+        "total_bytes": 639464468,
+        "weight_file_count": 1,
+        "weight_bytes": 639446688,
+        "description": "Exactly Qwen3-0.6B-Q8_0.gguf, README.md and LICENSE. Other files or quantizations are not included."
+      },
+      "runtime_qualified": false,
+      "runtime_cost_verified": false,
+      "archive_storage_quota_verified": false
+    }
+  ],
+  "policy_requirements": [
+    "Only these exact model IDs, immutable revisions, license hashes and bounded archive manifests may be allowed. A different model or revision needs a new review even if it claims MIT or Apache-2.0.",
+    "Reject custom, missing, unknown or altered licenses and unknown file hashes. Historical broader research catalogs are not allowlists.",
+    "Reject paid APIs and unknown monetary cost. A permissive model license alone does not authorize any inference path.",
+    "Keep local inference disabled until a separately trusted qualification binds the exact model artifact, local backend/version, resource limits and explicit cost budget. No such qualification exists in this reviewed evidence.",
+    "An archive permission does not certify a complete runtime snapshot or qualify a transfer endpoint, account quota, inference quality or production route."
+  ],
+  "claims_not_made": [
+    "Full open-source AI system or training-data completeness.",
+    "Zero-cost hardware, cloud storage, electricity or inference.",
+    "Legal clearance for every third-party input/output or business activity.",
+    "Model execution, production qualification, free account quota or frontier performance measured here."
+  ]
+}

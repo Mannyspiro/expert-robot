@@ -4,7 +4,7 @@ This notice applies only to new materials in `examples/merlin_modular_lab/`. It 
 
 | Material | License |
 |---|---|
-| `world_forge/build_world.py` | GPL-3.0-or-later; full text in `LICENSES/GPL-3.0-or-later.txt` |
+| `world_forge/build_world.py`, `embodied_world/avatar_source/build_avatar.py` | GPL-3.0-or-later; full text in `LICENSES/GPL-3.0-or-later.txt` |
 | Other original code, authored documentation, schemas, manifests and capability metadata in this example | MIT; full text in `LICENSE` |
 | Original generated World Forge `.blend`, `.glb` and PNG artwork, distributed in the companion asset package | MIT; the package includes this notice and the MIT text |
 | Linked standards, upstream tools, add-ons, models and third-party materials | Their respective terms; not covered by this example's license |

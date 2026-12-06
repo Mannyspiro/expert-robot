@@ -1,0 +1,49 @@
+{
+  "actual_costs": {
+    "cpu_ms": 270.60546899999997,
+    "financial_cost": null,
+    "host_energy_joules": null,
+    "peak_python_bytes": 320235,
+    "stored_bytes": 15685,
+    "wall_ms": 322.5308989995028
+  },
+  "artifact_sha256": "c8746e974adc4c40b151f816a7a0dc9af4519f22c385359ce3cccbb91906a968",
+  "benefits": [
+    {
+      "basis": "measured",
+      "claim": "Completed handoffs with exact readback and stage resume",
+      "unit": "handoffs",
+      "value": 3
+    },
+    {
+      "basis": "measured",
+      "claim": "Research state survives a round trip without being copied into the other profiles",
+      "unit": "round_trips",
+      "value": 1
+    },
+    {
+      "basis": "derived_from_fixture",
+      "claim": "One fixture copy versus three avoids two identical payload copies; metadata is counted separately and exceeds this tiny payload saving",
+      "unit": "logical_bytes",
+      "value": 656
+    },
+    {
+      "basis": "hypothesis",
+      "claim": "Higher task quality or lower live model RAM with specialized profiles",
+      "unit": "unmeasured",
+      "value": null
+    }
+  ],
+  "claim_id": "three-profile-resume",
+  "kind": "simulation",
+  "method": "Python 3.12.16, Linux; one local synthetic loop across 3 profiles with reopen between each stage. Wall/CPU include initialization, fsync writes, hash readback and result inspection, with tracemalloc enabled; excludes final report writes and temporary-directory cleanup. Peak memory is traced Python allocations, not RSS/GPU/model memory. One sample; no hardware or LLM performance comparison.",
+  "outcome": "passed",
+  "qualification": {
+    "assessor": null,
+    "receipt_sha256": null,
+    "scheme": null,
+    "status": "unqualified"
+  },
+  "schema": "merlin-profile-evidence/0.1",
+  "scope": "profile_simulation"
+}

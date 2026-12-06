@@ -1,0 +1,52 @@
+{
+  "schema": "merlin-research-log-verification/1",
+  "scope": "read-only projection of the same completed improvement_v2 goal",
+  "data_generation": "No experiment, world step, model, job or provider call executed",
+  "tests": {
+    "command": "python -B -m unittest -v test_build_data.py",
+    "passed": 4,
+    "failed": 0,
+    "scope": "exact v1 gate, pending-without-review, changed-source refusal and exact frozen-baseline v2 presentation"
+  },
+  "static_checks": {
+    "javascript_syntax": "passed",
+    "html_id_bindings": "passed",
+    "exact_bundle_marker": "passed",
+    "request_api_calls_in_app": 0
+  },
+  "browser_review": "parent_owned_not_claimed",
+  "raw_runtime_bytes": 39727,
+  "resource_scope": "Experiment resource values come from original receipts, not this projection; total monetary and local energy costs remain null",
+  "files": [
+    {
+      "path": "index.html",
+      "bytes": 12859,
+      "sha256": "52af0a5c3e8070e7f6be2d75ed650a42ca6e9bcfea695f9778af582f8581d6ee"
+    },
+    {
+      "path": "app.mjs",
+      "bytes": 8946,
+      "sha256": "f8c0b9b75b4bb3a1ef6a8f77646c3b0d0f94a4c9f0e000783abc63d77687f7f2"
+    },
+    {
+      "path": "data.mjs",
+      "bytes": 17922,
+      "sha256": "909aa805442fa41c65eb1154c86a5cbd9855db0aadcf74317a8f4e0503af1e49"
+    },
+    {
+      "path": "build_data.py",
+      "bytes": 11854,
+      "sha256": "d1aaf07e937047a1cfd238d4699e7c8d42a82b7c88c49e9e19de5f118d0addc3"
+    },
+    {
+      "path": "test_build_data.py",
+      "bytes": 2655,
+      "sha256": "48e6a63d03d061bb434d4cc6e873675b6cf24649f8b0f0f3a1d0d098ac05e8fc"
+    },
+    {
+      "path": "README.md",
+      "bytes": 2932,
+      "sha256": "c1dc60cb9421e84abb0d4eb200a1c5078d97d24422ab45d94b6e60e2782cd6c9"
+    }
+  ]
+}

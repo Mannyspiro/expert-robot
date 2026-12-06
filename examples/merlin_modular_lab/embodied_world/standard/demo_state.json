@@ -1,0 +1,153 @@
+{
+  "active_profile": "researcher",
+  "bundle_sha256": "c8b003265acbff02d36ad8cc61597c4b9775421bed1a0b9b89d89a0582a36e8e",
+  "committed_profile_writes": 3,
+  "completed_handoffs": 3,
+  "content_class": "synthetic",
+  "generation": 4,
+  "immutable_bundle_bytes": 4514,
+  "model_calls": 0,
+  "physical_tests_run": 0,
+  "production_instances_started": 0,
+  "profiles": [
+    "builder",
+    "researcher",
+    "verifier"
+  ],
+  "restored_research_state_equals_original": true,
+  "runtime_files": [
+    {
+      "path": "checkpoints/to-builder.json",
+      "sha256": "071f9a83d0cadf7b482a6cf4385337d344ec1b1cb73f18103c707835a9f22cf3",
+      "size_bytes": 1062
+    },
+    {
+      "path": "checkpoints/to-researcher.json",
+      "sha256": "38e593ba3704109f6e88efaefddb0f2ba47c6a23361ee3be81c983e32843d875",
+      "size_bytes": 1077
+    },
+    {
+      "path": "checkpoints/to-verifier.json",
+      "sha256": "51f34cb37059de03b1830c07d88743c21f382cac7737d348a4afeb0984ee861d",
+      "size_bytes": 1059
+    },
+    {
+      "path": "control.json",
+      "sha256": "56ceff6f285fd9b9fba662ded1fd5cc75a5860b0dc1271abcf428ef54d6ed9ef",
+      "size_bytes": 4288
+    },
+    {
+      "path": "profiles/builder/assembly-plan.json",
+      "sha256": "729b6f5b2e9a919580cc23bb5abbd13a39374294d5106dbf38da06acd0f4c88e",
+      "size_bytes": 656
+    },
+    {
+      "path": "profiles/builder/initial.json",
+      "sha256": "145b5a6daf5396f7aa3ff7bd46d3bd94cc4f16b487c546742e2d8524b0257725",
+      "size_bytes": 543
+    },
+    {
+      "path": "profiles/researcher/initial.json",
+      "sha256": "2561e49e7d0812349638016f594929959df07990e12128615034648a2965d891",
+      "size_bytes": 546
+    },
+    {
+      "path": "profiles/researcher/research-note.json",
+      "sha256": "3859f7b929b3ebdfde45b21fe2cfe34bb44563f87c445276db34567478342c1a",
+      "size_bytes": 670
+    },
+    {
+      "path": "profiles/verifier/initial.json",
+      "sha256": "53acc5316bfabdc4a52f66b5d40205bcf137ab80ee74586a43e34ce4170f36dc",
+      "size_bytes": 544
+    },
+    {
+      "path": "profiles/verifier/verification-note.json",
+      "sha256": "8e7d83831db7ffefb6fc493dffada22614bb59042ad1e703237c6a78b40cd882",
+      "size_bytes": 726
+    },
+    {
+      "path": "store.lock",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_bytes": 0
+    }
+  ],
+  "runtime_persisted_bytes": 11171,
+  "schema": "merlin-profile-demo-result/0.1",
+  "session_id": "profile-demo-v1",
+  "shared_fixture": {
+    "path": "shared/base_model_fixture.json",
+    "sha256": "288a99e86dcb6138052a6478bc3c6be51349b244ccb8a84c2c46347e67d288ee",
+    "size_bytes": 328
+  },
+  "source": "local_profile_simulation",
+  "source_sha256": "799a2bd959fd0377b764a0a4d7c06197f7092251defe4be3b6aae6101ea534de",
+  "stale_writer_rejected": true,
+  "target_state_initially_empty": {
+    "builder": true,
+    "verifier": true
+  },
+  "total_reference_data_bytes": 15685,
+  "transition_trace": [
+    {
+      "generation": 2,
+      "operation": "to-builder",
+      "phase": "frozen"
+    },
+    {
+      "generation": 2,
+      "operation": "to-builder",
+      "phase": "checkpointed"
+    },
+    {
+      "generation": 2,
+      "operation": "to-builder",
+      "phase": "verified"
+    },
+    {
+      "generation": 2,
+      "operation": "to-builder",
+      "phase": "complete"
+    },
+    {
+      "generation": 3,
+      "operation": "to-verifier",
+      "phase": "frozen"
+    },
+    {
+      "generation": 3,
+      "operation": "to-verifier",
+      "phase": "checkpointed"
+    },
+    {
+      "generation": 3,
+      "operation": "to-verifier",
+      "phase": "verified"
+    },
+    {
+      "generation": 3,
+      "operation": "to-verifier",
+      "phase": "complete"
+    },
+    {
+      "generation": 4,
+      "operation": "to-researcher",
+      "phase": "frozen"
+    },
+    {
+      "generation": 4,
+      "operation": "to-researcher",
+      "phase": "checkpointed"
+    },
+    {
+      "generation": 4,
+      "operation": "to-researcher",
+      "phase": "verified"
+    },
+    {
+      "generation": 4,
+      "operation": "to-researcher",
+      "phase": "complete"
+    }
+  ]
+}

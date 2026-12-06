@@ -1,0 +1,80 @@
+{
+  "schema": "merlin-embodied-demo-evidence/1",
+  "source": "local_simulation_measurement",
+  "contentClass": "synthetic",
+  "sessionId": "forge-demo-v1",
+  "external_sensor_count": 0,
+  "world_source_sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927",
+  "checkpoint_sha256": "b28a2ec4a6f3c486ed61f0d532bfd43abd53d4b0eab3f9b9f453f4dfce3b6438",
+  "envelope_file_sha256": "26497a74471dbb16fac3aa22a1c740143de2ffe54fd27f1c5e883d7ed029fcde",
+  "measured": {
+    "node_version": "v24.22.3",
+    "wall_ms": 93.095582,
+    "cpu_ms": 132.43,
+    "process_peak_rss_bytes": 56553472,
+    "memory_scope": "whole local Node process lifetime including runtime; no renderer or model",
+    "checkpoint_payload_bytes": 10482,
+    "checkpoint_file_bytes": 12185,
+    "model_calls": 0,
+    "gpu_memory_bytes": null,
+    "host_electricity_joules": null,
+    "financial_cost": null
+  },
+  "simulated": {
+    "elapsed_seconds": 93.39999999999897,
+    "bounded_ticks": 934,
+    "timestep_seconds": 0.1,
+    "terminal_status": "completed",
+    "counts": {
+      "bots": 3,
+      "surveyed_sites": 3,
+      "completed_stages": 3,
+      "active_modules": 1,
+      "artifacts": 1,
+      "receipts": 1,
+      "events": 10
+    },
+    "selected_site": "east_open",
+    "solar_area_m2": 0.8,
+    "energy_balance": {
+      "scope": "operational energy; thermal exchange is a separate toy model",
+      "availableJ": 46285.5,
+      "storedJ": 15476.849000000017,
+      "spentJ": 30808.65099999944,
+      "residualJ": 5.420588422566652e-10,
+      "conserved": true
+    },
+    "final_avatar": {
+      "position_m": {
+        "x": 0,
+        "z": 9
+      },
+      "energy_joules": 3812.79999999983,
+      "temperature_c": 37.69376887697759,
+      "fatigue": 0,
+      "goal": "idle"
+    },
+    "final_station_energy_joules": 11664.049000000186,
+    "checks": [
+      {
+        "name": "three_construction_stages",
+        "passed": true
+      },
+      {
+        "name": "placement_clearance",
+        "passed": true
+      },
+      {
+        "name": "operational_energy_balance",
+        "passed": true,
+        "residualJ": 5.420588422566652e-10
+      },
+      {
+        "name": "unique_project_output",
+        "passed": true
+      }
+    ]
+  },
+  "roundtrip_payload_identical": true,
+  "limits": "Synthetic toy model; no LLM research, biological validation, actual apparatus, production job, or authenticated history."
+}

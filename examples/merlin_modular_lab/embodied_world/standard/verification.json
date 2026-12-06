@@ -1,0 +1,45 @@
+{
+  "bundle_sha256": "c8b003265acbff02d36ad8cc61597c4b9775421bed1a0b9b89d89a0582a36e8e",
+  "errors": 0,
+  "evidence": {
+    "actual_costs": {
+      "cpu_ms": 270.43871399999995,
+      "financial_cost": null,
+      "host_energy_joules": null,
+      "peak_python_bytes": null,
+      "stored_bytes": null,
+      "wall_ms": 577.8144989999419
+    },
+    "artifact_sha256": "3228a237f77890651f4902a426b55f2726a7f8e644e239cf1716c43173303405",
+    "benefits": [
+      {
+        "basis": "measured",
+        "claim": "Executed bounded software contract cases",
+        "unit": "test_cases",
+        "value": 20
+      }
+    ],
+    "claim_id": "bounded-software-conformance",
+    "kind": "software_test",
+    "method": "Standard-library unittest suite; local synthetic fixtures and injected I/O failures. Includes a two-process competing-writer case. This is software behavior under the recorded tests, not physical power-loss, authentication or standards qualification.",
+    "outcome": "passed",
+    "qualification": {
+      "assessor": null,
+      "receipt_sha256": null,
+      "scheme": null,
+      "status": "unqualified"
+    },
+    "schema": "merlin-profile-evidence/0.1",
+    "scope": "software_contract"
+  },
+  "failures": 0,
+  "generic_json_schema_engine_run": false,
+  "json_schema_parses": true,
+  "module_concept_validated": true,
+  "passed": true,
+  "schema": "merlin-profile-verification/0.1",
+  "skipped": 0,
+  "source_sha256": "799a2bd959fd0377b764a0a4d7c06197f7092251defe4be3b6aae6101ea534de",
+  "test_source_sha256": "86ccfe0869db2d4b2c8737b9eaf93bbb722f58b4ff475396da505eaadae8a5aa",
+  "tests_run": 20
+}
