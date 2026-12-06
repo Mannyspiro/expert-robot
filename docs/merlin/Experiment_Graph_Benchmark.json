@@ -1,0 +1,178 @@
+{
+  "schema": "merlin-experiment-graph-demo/1",
+  "scope": "deterministic local synthetic qualification",
+  "python": "3.12.16",
+  "fixture_sha256": "e5bc7ed74c1064a072c807cf1cd11b029841890fe7d7a2846253619ef982dff7",
+  "fixture_count": 16,
+  "proposal_faults_injected": 4,
+  "proposal_only_correct": 12,
+  "direct_checked_correct": 16,
+  "durable_graph_correct": 16,
+  "matched_final_payloads": true,
+  "model_calls": 0,
+  "llm_quality_measured": false,
+  "provider_api_cost_microusd": 0,
+  "infrastructure_cost_measured": false,
+  "direct_propose_check_save": {
+    "wall_ms": 0.569399,
+    "process_cpu_ms": 0.54643,
+    "peak_python_allocated_bytes": 12349,
+    "stored_file_bytes": 475
+  },
+  "durable_propose_check_save": {
+    "wall_ms": 183.366833,
+    "process_cpu_ms": 74.37742,
+    "peak_python_allocated_bytes": 75648,
+    "stored_file_bytes": 126913,
+    "stage_wall_ms": [
+      {
+        "evidence_class": "proposal",
+        "wall_ms": 34.358238
+      },
+      {
+        "evidence_class": "verified_result",
+        "wall_ms": 35.839037
+      },
+      {
+        "evidence_class": "observation",
+        "wall_ms": 38.593759
+      }
+    ]
+  },
+  "measured_durability_overhead": {
+    "wall_ms": 182.797434,
+    "process_cpu_ms": 73.83099,
+    "stored_file_bytes": 126438
+  },
+  "checkpoint": {
+    "schema": "merlin-experiment-checkpoint/1",
+    "run_id": "070d93f354b04f9fb5ff66fa49ba286b",
+    "request_id": "synthetic-addition-demo",
+    "status": "completed",
+    "stop_reason": null,
+    "definition_ref": {
+      "logical_path": "experiments/070d93f354b04f9fb5ff66fa49ba286b/definition.json",
+      "project_id": "experiment-qualification",
+      "schema": "merlin-artifact-ref/1",
+      "sha256": "daa437c2dcf5f89979bdf5874b17afd701f947535a9e14f0752aa234f72327bc",
+      "version": 1
+    },
+    "content_class": "synthetic",
+    "nodes": [
+      {
+        "node_id": "check",
+        "role": "verifier",
+        "dependencies": [
+          "propose"
+        ],
+        "state": "acknowledged",
+        "attempts": 1,
+        "failure_category": null,
+        "artifact_ref": {
+          "logical_path": "experiments/070d93f354b04f9fb5ff66fa49ba286b/attempt-output/check-1.json",
+          "project_id": "experiment-qualification",
+          "schema": "merlin-artifact-ref/1",
+          "sha256": "a25f05c4b82ee39cf2c043266c4925333f2ff795f5d4ac6820d78a8034722edd",
+          "version": 1
+        },
+        "evidence_class": "verified_result",
+        "lease_expired": false,
+        "external_run": null
+      },
+      {
+        "node_id": "propose",
+        "role": "proposer",
+        "dependencies": [],
+        "state": "acknowledged",
+        "attempts": 1,
+        "failure_category": null,
+        "artifact_ref": {
+          "logical_path": "experiments/070d93f354b04f9fb5ff66fa49ba286b/attempt-output/propose-1.json",
+          "project_id": "experiment-qualification",
+          "schema": "merlin-artifact-ref/1",
+          "sha256": "a2873eb966d3516d6c171845f437f7adddd87eac1f8f68a1cea567c0253fcf70",
+          "version": 1
+        },
+        "evidence_class": "proposal",
+        "lease_expired": false,
+        "external_run": null
+      },
+      {
+        "node_id": "save",
+        "role": "synthesis",
+        "dependencies": [
+          "check"
+        ],
+        "state": "acknowledged",
+        "attempts": 1,
+        "failure_category": null,
+        "artifact_ref": {
+          "logical_path": "experiments/070d93f354b04f9fb5ff66fa49ba286b/attempt-output/save-1.json",
+          "project_id": "experiment-qualification",
+          "schema": "merlin-artifact-ref/1",
+          "sha256": "2ab1bb01fc38961787c5ca1eb50b4e0d5efdb4d7a5f06f7a8f64c34f03ae6c9a",
+          "version": 1
+        },
+        "evidence_class": "observation",
+        "lease_expired": false,
+        "external_run": null
+      }
+    ],
+    "elapsed_seconds": 0.12070965766906738,
+    "budget": {
+      "attempts_per_node": 3,
+      "cost_microusd": 0,
+      "elapsed_seconds": 60,
+      "result_bytes": 20000,
+      "tokens": 0
+    },
+    "accounting": {
+      "tokens_charged": 0,
+      "tokens_measured": 0,
+      "token_usage_unknown_attempts": 0,
+      "result_bytes_charged": 3003,
+      "cost_charged_microusd": 0,
+      "cost_measured_microusd": 0,
+      "cost_unknown_attempts": 0
+    },
+    "attempt_history": [
+      {
+        "event_id": "evt_7bec0c3371b6b0ace430be4a09459e42bfb5d71db0b503c96de4fafb231e69d2",
+        "attempt": 1,
+        "state": "completed",
+        "external_run": null,
+        "tokens_measured": 0,
+        "cost_measured_microusd": 0,
+        "result_bytes_measured": 1082
+      },
+      {
+        "event_id": "evt_a68d99f4052a79ce562733530ccac2daf5fdbc4d9b39078a6153704617e598a1",
+        "attempt": 1,
+        "state": "completed",
+        "external_run": null,
+        "tokens_measured": 0,
+        "cost_measured_microusd": 0,
+        "result_bytes_measured": 785
+      },
+      {
+        "event_id": "evt_b9822fa573bc2a53b6064f6366f13522353a9adc064a3dcf101cf49932eadda3",
+        "attempt": 1,
+        "state": "completed",
+        "external_run": null,
+        "tokens_measured": 0,
+        "cost_measured_microusd": 0,
+        "result_bytes_measured": 1136
+      }
+    ],
+    "production_qualified": false,
+    "automatic_background_execution": false
+  },
+  "interpretation": "The same deterministic checking repairs four injected faults in both modes. The graph adds durable restart, fencing and accounting; this run establishes no accuracy advantage from extra model calls.",
+  "limits": [
+    "Small fixture and one local timing run, not production capacity or LLM accuracy.",
+    "Python allocation peak excludes native allocations and does not measure full process RSS.",
+    "The durable variant retains definitions, intermediate evidence and SQLite metadata; the direct baseline retains only its final output.",
+    "Handlers must enforce request deadlines; the graph rejects late results but does not forcibly preempt arbitrary Python.",
+    "No live Drive transfer, protected content, model download, or automatic background execution was tested."
+  ]
+}

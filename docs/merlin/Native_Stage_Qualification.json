@@ -1,0 +1,40 @@
+{
+  "schema": "merlin-native-stage-qualification/1",
+  "date": "2026-12-05",
+  "timezone": "America/Phoenix",
+  "scope": "One invented invoice; no private operator files, credentials, or business records.",
+  "graph_run_id": "9b9358000fd54551b535e395a39205a5",
+  "provider_run_id": "a8e2aeae59514182ae669cc90b2a1932",
+  "provider_status": "failed",
+  "provider_created_at": "2026-12-06T02:31:33.829594+00:00",
+  "provider_updated_at": "2026-12-06T02:33:33.875723+00:00",
+  "provider_elapsed_seconds": 120.046,
+  "provider_error_detail_available": false,
+  "provider_answer_received": false,
+  "tool_calls_started": 1,
+  "automatic_retries": 0,
+  "controller_result_deadline_seconds": 120,
+  "cancellation_requested_after_deadline": true,
+  "controller_terminal_state": "cancelled",
+  "tokens_used": null,
+  "provider_cost_microusd": null,
+  "provider_cpu_ms": null,
+  "provider_peak_memory_bytes": null,
+  "verdict": "No accepted model result. Preserve failure and provider run identity; no accuracy claim.",
+  "cause": "Detailed provider failure reason is not returned by the native interface.",
+  "status_observation": {
+    "bridge": "connected",
+    "last_seen": "2026-12-06T02:31:00.528Z",
+    "studio_ready": true,
+    "model_configured": true,
+    "model_reachable_last_studio_probe": true,
+    "text_chat_available": true,
+    "core_protocol_healthy": false,
+    "literature_queue_ready": true
+  },
+  "limitations": [
+    "This native trial did not complete the propose/check/save chain.",
+    "No deployment or Titan qualification was established.",
+    "Drive transfer uses the connected account, not host-side OAuth."
+  ]
+}
