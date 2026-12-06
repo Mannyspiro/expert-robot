@@ -1,0 +1,765 @@
+{
+  "schema": "merlin-ranked-roadmap/1",
+  "purpose": "Next-action planning, not execution or production qualification",
+  "content_class": "public_synthetic",
+  "automatic_execution": false,
+  "ranking_method": {
+    "kind": "editorial ordinal judgment",
+    "measured_roi": false,
+    "score_formula": null,
+    "scale": "1 very low, 2 low, 3 moderate, 4 high, 5 very high; higher value/prerequisite/confidence preferred, lower burden preferred",
+    "confidence_meaning": "Confidence that the proposed action is useful and assessable, not probability that a model or experiment will pass",
+    "ordering_note": "Priority order reflects prerequisites, present blockers and inexpensive evidence. It is not a summed cardinal score or elapsed-time estimate; independent ready actions can proceed while blocked ones wait."
+  },
+  "constraints": {
+    "new_paid_models_or_apis_usd": 0,
+    "external_spend_cap_usd": 0,
+    "estimated_external_usd_default": null,
+    "unknown_cost_refused": true,
+    "zero_estimate_is_billing_enforcement": false,
+    "allowed_license_spdx": [
+      "MIT",
+      "Apache-2.0"
+    ],
+    "exact_allowlist_only": true,
+    "inference_currently_enabled": false,
+    "provider_quota_measured": false,
+    "no_automatic_download_or_install": true,
+    "physical_prototype_built_or_connected": false,
+    "user_hardware_inventory_known": false
+  },
+  "storage_context": {
+    "available_bytes": 5000000000000,
+    "available_basis": "user_reported_unverified",
+    "used_bytes_separate_context": 14000000000,
+    "used_basis": "user_reported_unverified_decimal_GB",
+    "subtract_used_from_available": false,
+    "measured_provider_free_bytes": null,
+    "all_approved_archive_bytes": 571120487248,
+    "already_verified_pilot_bytes": 639464468,
+    "additional_bytes_for_all_approved_sets": 570481022780,
+    "remaining_reported_available_if_all_added": 4429518977220,
+    "storage_is_inference_ram": false
+  },
+  "current_state": {
+    "working_local_software": [
+      "playable Sonoran workshop",
+      "original animated robotic-mage avatar",
+      "three deterministic survey/build/verify bots",
+      "three deterministic replay episodes",
+      "canonical Forge synthetic checkpoint import/internal PR/backup",
+      "isolated three-profile handoff",
+      "exact pilot archive restore"
+    ],
+    "pending": [
+      "current runtime health diagnosis",
+      "qualified local inference host/resource provider",
+      "useful-task model comparison",
+      "already-authorized first DeepSeek archive awaiting authenticated zero-cost worker and actual quota",
+      "physical electronics and sensor/actuator validation"
+    ],
+    "catalog": "Exactly 1,000 proposed capability outcomes; inert roadmap, not an installed set.",
+    "improvement_verdict": "Original bounded controller candidate rejected; baseline retained. No source self-rewrite, LLM training or recursive improvement trend demonstrated.",
+    "not_claimed": [
+      "autonomous civilization",
+      "biological brain or consciousness",
+      "qualified live frontier inference",
+      "physical safety or hardware ownership"
+    ],
+    "completed_preparation": [
+      "exact pinned DeepSeek 55-file manifest",
+      "self-contained policy-gated streaming notebook",
+      "pre-authentication and pre-request admission tests"
+    ]
+  },
+  "future_actual_resource_measurements": {
+    "wall_seconds": null,
+    "cpu_seconds": null,
+    "peak_ram_bytes": null,
+    "retained_bytes": null,
+    "energy_joules": null,
+    "total_cost_usd": null,
+    "note": "Collect per completed trial. Ordinal burdens are judgments, not these measurements."
+  },
+  "usefulness_contract": [
+    "objective task",
+    "unchanged baseline",
+    "versioned candidate",
+    "reviewable output artifact",
+    "exact restore/readback evidence",
+    "measured quality or effort benefit",
+    "measured time/space/compute cost and explicit unknowns",
+    "predeclared stop/rollback gate"
+  ],
+  "approved_model_snapshot": [
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "license_spdx": "MIT",
+      "license_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "archive_manifest_sha256": "b671da3a7d7f7298b835c8a3d45b5138a8f34144d9ea450ba3b0a66ca954f3b2",
+      "archive_bytes": 510310573012,
+      "known_verified_archived_bytes": 0,
+      "archive_status": "not_archived",
+      "inference_run": false,
+      "source_base_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518"
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "license_spdx": "Apache-2.0",
+      "license_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "archive_manifest_sha256": "3dc7227a7b6f5fba3d8a9a3a13ca35dce3ae06f6ad1ddac044901b3fad49687c",
+      "archive_bytes": 60170449768,
+      "known_verified_archived_bytes": 0,
+      "archive_status": "not_archived",
+      "inference_run": false,
+      "source_base_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/4d35041fcd017a5608bd83bb65388757919d029c"
+    },
+    {
+      "id": "Qwen/Qwen3-0.6B-GGUF",
+      "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+      "license_spdx": "Apache-2.0",
+      "license_sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+      "archive_manifest_sha256": "34756f8a9ac7f72b44e844100252ae5f35790ebe53802abf991a79f7402197f3",
+      "archive_bytes": 639464468,
+      "known_verified_archived_bytes": 639464468,
+      "archive_status": "full_pilot_roundtrip_verified",
+      "inference_run": false,
+      "source_base_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "world",
+      "path": "../core/README.md",
+      "sha256": "b7eac6798973119de75f2e467ca4913081ae9e348ea0c20f690755758c3bb470",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "browser",
+      "path": "../evidence/browser_review.json",
+      "sha256": "84f222aa67cf31fa087bb646713174a8d14ecbacd9cda502a19f24de99a869be",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "avatar",
+      "path": "../avatar_source/avatar_metrics.json",
+      "sha256": "468c68ffcfd66c3d101fbd39c8460286f46d9553148be578b1f31d0a076832bc",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "replays",
+      "path": "../replays/episode_results.json",
+      "sha256": "5c481628abfe1cb731bc3ed239961740f74a63b8f870e7caefcedc04b6d06f96",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "forge_discovery",
+      "scope": "private_delivery_historical_snapshot",
+      "delivery_relative_reference": "discovery/discovery_receipt.json",
+      "snapshot_sha256": "581c4dae1308e68e95ffeefe3a3a3438efc34894a36c91a0d4386fc45c59c2c0",
+      "public_link": null,
+      "historical": true,
+      "basis": "Owner-only delivery evidence from the earlier observed snapshot; not bundled public source and not a claim about current health, review state or publication. Updated private receipts may exist."
+    },
+    {
+      "id": "forge_checks",
+      "path": "../forge/VERIFICATION.json",
+      "sha256": "5266bfc3dd7635eb62200c8db961ae99f104d699a363accdc02faff78edbdb25",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "health_snapshot",
+      "scope": "private_delivery_historical_snapshot",
+      "delivery_relative_reference": "evidence/native_status_final.json",
+      "snapshot_sha256": "79437b08caac8fc2948dcf50a3b9d1bd6532b7bc1ac4a5df42274fe28d546b52",
+      "public_link": null,
+      "historical": true,
+      "basis": "Owner-only delivery evidence from the earlier observed snapshot; not bundled public source and not a claim about current health, review state or publication. Updated private receipts may exist."
+    },
+    {
+      "id": "pilot_weights",
+      "scope": "private_delivery_historical_snapshot",
+      "delivery_relative_reference": "model_store/whole_restore_receipt.json",
+      "snapshot_sha256": "681d8af385d9c2ceabc5858dcc3b7b096597984371fe13fdc41310f598d6f587",
+      "public_link": null,
+      "historical": true,
+      "basis": "Owner-only delivery evidence from the earlier observed snapshot; not bundled public source and not a claim about current health, review state or publication. Updated private receipts may exist."
+    },
+    {
+      "id": "pilot_documents",
+      "path": "../evidence/pilot_documents_drive_restore.json",
+      "sha256": "9fe0be510302099f0585aee3fb39cb233662ac7dfa5e5b3164861dcd9472d11e",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "model_policy",
+      "path": "../model_policy/policy.json",
+      "sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "stream_guard",
+      "path": "../model_stream/POLICY_INTEGRATION_VERIFICATION.json",
+      "sha256": "a3e8e69ffdcfe6a2ddb7ec21f598d44a2984e7e94807a0c03c5ebf373ee850db",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "improvement",
+      "path": "../improvement/VERIFICATION.json",
+      "sha256": "0ea45239fc2ffcd8ecefd6b357c3345531d358d8062192b64f10a6932a0c8bb6",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "capability_tree",
+      "path": "../../capabilities/validation.json",
+      "sha256": "b3cd352822a9a327b6d4be11f6628c96092d5bdda2f4bf59aa037a7d7d264d4f",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "design_recipes",
+      "path": "../../research/World_Forge_Research.md",
+      "sha256": "059d586779b2c2745fd30b4a126ef8b48efa1a5b0c5b0f2f4776d7cfdc4e0267",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "world_geometry",
+      "path": "../../world_forge/reproducibility.json",
+      "sha256": "19967ebd52e5b05bb03297766a58bcf2217088f2ada415a75f69e6f8e23990f3",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "storage_arithmetic",
+      "path": "../../storage/REPORT.md",
+      "sha256": "4585298b7f11773dab0876a1d0866e3a3e5e8a3a540df7bc53ed5082ecc74ea0",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "design_contract",
+      "path": "../../design_contract/VALIDATION.json",
+      "sha256": "7373d3d0ca6aa35e6a124ea60fb6202cb3ffc0aca57c5571129a8fb8a2d2f07f",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "profile_handoff",
+      "path": "../standard/verification.json",
+      "sha256": "da2bcd5ed251a4e197cf3bfcd541d0f9d49e0b0f89baa08396e2d7ccc5908012",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "film_roll",
+      "path": "../../../../python/merlin/biobrain.py",
+      "sha256": "ebaa4b2aa5cb8caba5044a9ef16f7275d40faf5c46a493b51997baf4a1a44cf5",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "execution_policy",
+      "path": "../web/execution-policy.mjs",
+      "sha256": "d82436d4c66e59fb056f664730bc1fa6482c3e5e1712a8ddc41a6cfc42bc4e77",
+      "basis": "Exact public-destination file snapshot; later source changes require revalidation, not an inferred current status.",
+      "scope": "public_repository_snapshot"
+    },
+    {
+      "id": "source_publication",
+      "scope": "private_delivery_historical_snapshot",
+      "delivery_relative_reference": "evidence/source_publication.json",
+      "snapshot_sha256": "7c12bc04494c97f08465df9c74e568f5a7c0eca6e0934c1e640c8104af23d089",
+      "public_link": null,
+      "historical": true,
+      "basis": "Owner-only delivery evidence from the earlier observed snapshot; not bundled public source and not a claim about current health, review state or publication. Updated private receipts may exist."
+    }
+  ],
+  "priorities": [
+    {
+      "rank": 1,
+      "id": "useful_task",
+      "title": "Freeze one useful task and its deterministic baseline",
+      "status": "ready_to_define",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 5,
+        "confidence": 5,
+        "time_burden": 1,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [],
+      "objective": "Use a public/synthetic repair or design-review brief that produces a usable artifact, for example a source-linked module comparison with explicit constraints.",
+      "baseline": "Current deterministic tools and a manual checklist; no model output is presumed necessary.",
+      "artifact": "Task contract, fixed input set, rubric, baseline artifact and baseline resource receipt.",
+      "acceptance_targets": [
+        "Declare correctness and utility checks before trying candidates; include exact source/artifact/restore checks.",
+        "Measure baseline completion, review corrections, wall time and retained bytes; keep unknown host energy and money null."
+      ],
+      "ranking_reason": "A concrete output and observed baseline gap make later model or tool additions testable.",
+      "resource_note": "Small local documents and existing Python/Node; no download.",
+      "evidence_ids": [
+        "world",
+        "capability_tree"
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "authorized_deepseek_archive",
+      "title": "Complete the already-authorized first pinned DeepSeek archive",
+      "status": "prepared_waiting_authenticated_zero_cost_worker_and_actual_quota",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 4,
+        "confidence": 4,
+        "time_burden": 5,
+        "space_burden": 5,
+        "compute_burden": 3
+      },
+      "depends_on": [],
+      "authorization": "Already explicitly requested by the user; this roadmap adds no renewed permission requirement.",
+      "inference_host_prerequisite": false,
+      "objective": "Use the completed exact-manifest stream preparation for the first DeepSeek Flash 1017 archive. The remaining operational blockers are an authenticated worker with a supported zero incremental external-cost declaration and sufficient actual provider quota.",
+      "baseline": "Exact 55-file manifest and policy-gated self-contained notebook are prepared; the full 510,310,573,012-byte archive is not yet verified complete.",
+      "artifact": "Worker/cost/quota preflight, per-file verified archive receipts and a final complete-set digest report; retain incomplete status until all checks pass.",
+      "acceptance_targets": [
+        "Unknown estimated cost remains None and refuses before authentication. Keep cap zero, then check actual quota and upload limits before writes.",
+        "Validate every approved file size/hash and keep partial names until verified. First archive-only transfer proceeds independently of inference-host qualification; no model execution is implied."
+      ],
+      "ranking_reason": "Preserves the user\u2019s authorized archive objective while keeping the existing real admission and integrity boundaries.",
+      "resource_note": "510,310,573,012 known archive bytes; 8 MiB payload buffer plus library overhead. Transfer duration, total host memory, energy and money remain unmeasured; no paid runtime is selected.",
+      "evidence_ids": [
+        "model_policy",
+        "stream_guard",
+        "pilot_documents"
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "runtime_diagnosis",
+      "title": "Resolve the recorded Merlin health/text-response failure",
+      "status": "diagnostic_access_required",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 5,
+        "confidence": 4,
+        "time_burden": 2,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [],
+      "objective": "Use permitted read-only status and host diagnostics to distinguish connector reachability, protocol health, loaded runtime and text completion.",
+      "baseline": "The saved snapshot reports a reachable/configured model but core_protocol_healthy=false; historical flags do not establish current health.",
+      "artifact": "Redacted diagnostic receipt with an identified failure boundary, owner/action and explicit unresolved checks.",
+      "acceptance_targets": [
+        "Do not issue new model calls while execution policy denies them; status/read/cancel remain separate.",
+        "After any repair, qualify the exact host before a bounded completion test; do not turn a green heartbeat into a generation-success claim."
+      ],
+      "ranking_reason": "This removes an existing blocker without buying a model or hiding failures behind simulated activity.",
+      "resource_note": "Read-only checks first; no model install and no paid API.",
+      "evidence_ids": [
+        "health_snapshot",
+        "execution_policy"
+      ]
+    },
+    {
+      "rank": 4,
+      "id": "pilot_host",
+      "title": "Qualify one existing host for the exact small pilot",
+      "status": "blocked_until_host_evidence",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 5,
+        "confidence": 3,
+        "time_burden": 3,
+        "space_burden": 1,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Establish a real host/resource qualification path for the archived Qwen3 0.6B Q8 pilot before enabling inference.",
+      "baseline": "639,464,468 archive bytes are verified; no inference host or model execution is qualified.",
+      "artifact": "Exact host/runtime/version/license, model hash, available RAM/storage, bounded execution budget and qualification receipt.",
+      "acceptance_targets": [
+        "Use an already available compatible runtime if present; absence is a blocked result, not permission for an automatic install.",
+        "Keep execution denied until validated host/resource evidence exists; a self-declared Boolean or Drive capacity is insufficient."
+      ],
+      "ranking_reason": "The smallest approved model can answer deployment questions cheaply before considering frontier-scale archives.",
+      "resource_note": "Reuse verified weights; RAM, throughput, energy and total execution cost remain unknown until measured.",
+      "evidence_ids": [
+        "model_policy",
+        "pilot_weights",
+        "pilot_documents",
+        "execution_policy"
+      ]
+    },
+    {
+      "rank": 5,
+      "id": "feasible_benchmark",
+      "title": "Preregister a separate feasible controller benchmark",
+      "status": "ready_to_preregister",
+      "ordinal_judgments": {
+        "value": 4,
+        "prerequisite_impact": 4,
+        "confidence": 5,
+        "time_burden": 2,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [],
+      "objective": "Design a new bounded synthetic experiment with fresh case identities and a mathematically attainable improvement rule.",
+      "baseline": "Prior held-out gain was 2.2333333333 s; the unchanged +5 s gate exceeded the 4.5666666667 s maximum remaining headroom, so baseline was retained.",
+      "artifact": "New experiment ID, hashed plan, candidate/search bounds, unseen held-out cases and rollback rule.",
+      "acceptance_targets": [
+        "Preserve the original failed verdict and data; do not relabel previously observed cases as unseen.",
+        "Preregister a bounded relative recovery target against baseline unready time; if that denominator is zero, stop as not assessable. Freeze the candidate before opening held-out results."
+      ],
+      "ranking_reason": "Corrects an experiment-design limitation without manufacturing a successful recursive-improvement claim.",
+      "resource_note": "Existing deterministic core; propose <=180,000 ticks and <=5 MB outputs, with actual wall/CPU/RSS measured.",
+      "evidence_ids": [
+        "improvement",
+        "world"
+      ]
+    },
+    {
+      "rank": 6,
+      "id": "pilot_comparison",
+      "title": "Compare the qualified pilot with the useful-task baseline",
+      "status": "blocked_until_qualified_runtime",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 4,
+        "confidence": 3,
+        "time_burden": 3,
+        "space_burden": 1,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task",
+        "pilot_host"
+      ],
+      "objective": "Run one bounded public/synthetic evaluation of the exact approved pilot on the frozen task.",
+      "baseline": "Use the unchanged deterministic/manual artifact and rubric from useful_task.",
+      "artifact": "Paired outputs, correctness/utility scores, accepted corrections, latency, peak memory and restore evidence.",
+      "acceptance_targets": [
+        "No paid API, no hidden remote fallback and no automatic promotion; enforce the exact model/resource budget.",
+        "Keep the model only for a measured benefit under the preregistered limits; a tie or failure retains the simpler baseline."
+      ],
+      "ranking_reason": "Determines whether a model actually improves a user outcome instead of treating an archive as a capability.",
+      "resource_note": "Small fixed evaluation set, existing approved pilot; token/energy/cost unknowns must stay labeled.",
+      "evidence_ids": [
+        "model_policy",
+        "execution_policy",
+        "pilot_weights"
+      ]
+    },
+    {
+      "rank": 7,
+      "id": "forge_review",
+      "title": "Complete canonical Forge review and qualify one bounded lab worker",
+      "status": "lab_work_only",
+      "ordinal_judgments": {
+        "value": 5,
+        "prerequisite_impact": 4,
+        "confidence": 4,
+        "time_burden": 3,
+        "space_burden": 1,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Reuse the discovered canonical VirtualRepository and existing review path for one real task artifact and one bounded synthetic job.",
+      "baseline": "Checkpoint import, internal PR, backup and protected-main behavior work locally; production executor is unconnected.",
+      "artifact": "Canonical branch/internal-PR/check receipt, readback/backup digest and bounded worker recovery evidence.",
+      "acceptance_targets": [
+        "Distinguish internal Forge PRs from GitHub PRs; refresh source-review state before any merge decision.",
+        "Prove one leased job survives interruption without duplicate output or stale-worker publication; do not fabricate check passes or bypass protected main."
+      ],
+      "ranking_reason": "Connects useful artifacts to the user\u2019s existing versioned system rather than building another repository or scheduler.",
+      "resource_note": "Existing local source and synthetic database; no production promotion.",
+      "evidence_ids": [
+        "forge_discovery",
+        "forge_checks",
+        "source_publication"
+      ]
+    },
+    {
+      "rank": 8,
+      "id": "roles_and_jobs",
+      "title": "Route one useful job through the three isolated profiles",
+      "status": "after_task_and_lab_boundary",
+      "ordinal_judgments": {
+        "value": 4,
+        "prerequisite_impact": 4,
+        "confidence": 4,
+        "time_burden": 3,
+        "space_burden": 1,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task",
+        "forge_review"
+      ],
+      "objective": "Use researcher, builder and verifier profiles with shared immutable references and separately restored state.",
+      "baseline": "The local profile-handoff simulator works; visible Scout/Mason/Gauge are deterministic bots, not three qualified LLM instances.",
+      "artifact": "One input, role-scoped intermediate artifacts, independent final checks and resumed handoff receipt.",
+      "acceptance_targets": [
+        "Bound job size, deadline and resources; progress must follow completed work, not elapsed waiting.",
+        "Compare correction rate, duplicate work and retained bytes with the direct baseline; skip extra roles when they add no measured benefit."
+      ],
+      "ranking_reason": "Tests modular specialization with a tangible task and an economical shared archive.",
+      "resource_note": "Existing Python/Node; use deterministic tools until pilot inference is separately qualified.",
+      "evidence_ids": [
+        "profile_handoff",
+        "world",
+        "forge_checks"
+      ]
+    },
+    {
+      "rank": 9,
+      "id": "memory_benchmark",
+      "title": "Benchmark accordion/film-roll memory on real demo artifacts",
+      "status": "ready_for_bounded_local_trial",
+      "ordinal_judgments": {
+        "value": 4,
+        "prerequisite_impact": 3,
+        "confidence": 4,
+        "time_burden": 2,
+        "space_burden": 1,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Store selected public/synthetic episodes and useful-task artifacts as exact independently compressed frames with indexed recall.",
+      "baseline": "Flat canonical files plus a simple index; include every retained original and pack in total-space accounting.",
+      "artifact": "Byte-accurate pack/recall/replay report, corruption fixture and restore receipt.",
+      "acceptance_targets": [
+        "Every exact recalled payload must match its digest; optional lossy summaries remain explicitly separate.",
+        "Measure total retained bytes, peak working memory and lookup/replay latency against the flat baseline; adopt only a useful tradeoff, with no assumed compression of model weights."
+      ],
+      "ranking_reason": "Directly tests the user\u2019s storage idea on the information this product actually creates.",
+      "resource_note": "Small deterministic corpus and existing implementation; no biological/consciousness or Titan-security claim.",
+      "evidence_ids": [
+        "film_roll",
+        "replays"
+      ]
+    },
+    {
+      "rank": 10,
+      "id": "world_workflow",
+      "title": "Make one world-to-evidence task easy to complete",
+      "status": "ready_for_user_task_trial",
+      "ordinal_judgments": {
+        "value": 4,
+        "prerequisite_impact": 2,
+        "confidence": 4,
+        "time_burden": 2,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Use the existing avatar, three-bot solar project and replay gallery to complete a defined inspect/export/restore task.",
+      "baseline": "The current playable workshop and three compact deterministic episodes already work within recorded browser scope.",
+      "artifact": "One walkthrough, exported artifact, reproducible checkpoint and observed usability record.",
+      "acceptance_targets": [
+        "Measure task completion, correction count and time-to-find evidence; inspect keyboard/touch paths on the actual target device.",
+        "Animation must follow real simulation state, with no invented live production work; GPU/mobile performance remains unmeasured until tested."
+      ],
+      "ranking_reason": "Turns attractive demonstrations into a useful interface without adding new models or assets.",
+      "resource_note": "Reuse the 1,444,948 bytes of original world/avatar GLBs; no stored video frames.",
+      "evidence_ids": [
+        "browser",
+        "avatar",
+        "replays",
+        "world"
+      ]
+    },
+    {
+      "rank": 11,
+      "id": "capability_slice",
+      "title": "Select only the capability leaves required by the chosen task",
+      "status": "ready_after_task_contract",
+      "ordinal_judgments": {
+        "value": 3,
+        "prerequisite_impact": 3,
+        "confidence": 5,
+        "time_burden": 1,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Map the task\u2019s observed gap to a dependency-closed subset of the existing 1,000-outcome tree.",
+      "baseline": "The tree is an inert roadmap with 12 starter candidates, not 1,000 installed or qualified capabilities.",
+      "artifact": "A small selected leaf list with prerequisite links, unmet acceptance targets and explicit defer reasons.",
+      "acceptance_targets": [
+        "Do not activate a capability from catalog membership or a source link alone.",
+        "Add a leaf only after its task-specific trial beats or materially complements the baseline inside resource limits."
+      ],
+      "ranking_reason": "Keeps expansion tied to demand and prevents a thousand-dependency installation project.",
+      "resource_note": "Metadata only; actual future download/RAM/CPU/cost fields remain null.",
+      "evidence_ids": [
+        "capability_tree"
+      ]
+    },
+    {
+      "rank": 12,
+      "id": "design_recipe",
+      "title": "Ship one additional reproducible design recipe with a purpose",
+      "status": "after_selected_capability",
+      "ordinal_judgments": {
+        "value": 3,
+        "prerequisite_impact": 2,
+        "confidence": 4,
+        "time_burden": 3,
+        "space_burden": 2,
+        "compute_burden": 2
+      },
+      "depends_on": [
+        "useful_task",
+        "capability_slice"
+      ],
+      "objective": "Choose one of the 12 design recipes, such as a traversable shelter layout, and generate a small original editable asset.",
+      "baseline": "Existing seeded Sonoran geometry, style variants, original avatar and shared render assets.",
+      "artifact": "Seed/config, generator, editable scene, portable GLB, inspected preview and module design manifest.",
+      "acceptance_targets": [
+        "Measure geometry/bounds/export sizes and check the task\u2019s declared layout acceptance target.",
+        "Keep generated geometry/render evidence separate from physics or physical engineering; add terrain/foliage packages only if a measured gap requires them."
+      ],
+      "ranking_reason": "Extends the design recipe book with one reusable, demonstrable building block.",
+      "resource_note": "Installed Blender and original procedural assets; avoid new add-ons, textures or model downloads.",
+      "evidence_ids": [
+        "design_recipes",
+        "world_geometry",
+        "design_contract"
+      ]
+    },
+    {
+      "rank": 13,
+      "id": "storage_topology",
+      "title": "Repair common failure domains in the modular storage concept",
+      "status": "software_concept_only",
+      "ordinal_judgments": {
+        "value": 3,
+        "prerequisite_impact": 2,
+        "confidence": 4,
+        "time_burden": 2,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [],
+      "objective": "Revise one declared replica topology so the intended failure-domain target is actually met in the arithmetic model.",
+      "baseline": "All four current six-drive scenarios fail their declared copy-domain independence target; throughput numbers are bounds, not measurements.",
+      "artifact": "Changed config, common-domain report, min-cut bounds and an explicit pass/fail explanation.",
+      "acceptance_targets": [
+        "Preserve capacity/reserve/replica accounting and include shared hosts, hubs and supplies in the failure model.",
+        "Do not claim backups, safe power, measured throughput or ownership of six drives; the legacy 4 TB copy scenario is separate from reported cloud availability."
+      ],
+      "ranking_reason": "Fixes a concrete weakness before anyone treats the electronics concept as redundant hardware.",
+      "resource_note": "Existing arithmetic simulator only; no hardware purchase or physical validation.",
+      "evidence_ids": [
+        "storage_arithmetic",
+        "design_contract"
+      ]
+    },
+    {
+      "rank": 14,
+      "id": "module_interfaces",
+      "title": "Check two independently authored modules against the same draft contract",
+      "status": "software_mock_only",
+      "ordinal_judgments": {
+        "value": 3,
+        "prerequisite_impact": 2,
+        "confidence": 3,
+        "time_burden": 3,
+        "space_burden": 1,
+        "compute_burden": 1
+      },
+      "depends_on": [
+        "storage_topology"
+      ],
+      "objective": "Use two small software mock module descriptions to exercise identity, typed data, power-budget and failure declarations.",
+      "baseline": "Existing modular interface draft and common design metadata contract; no recognized standard or built electronics.",
+      "artifact": "Two versioned manifests, compatibility/repair matrix and evidence for rejected mismatches.",
+      "acceptance_targets": [
+        "Demonstrate compatible exchange and explicit refusal of mismatched units/version/power assumptions in software.",
+        "Leave electrical, mechanical, thermal and safe-removal measurements null; physical tests require actual hardware and their own plan."
+      ],
+      "ranking_reason": "Tests whether the interfaces are reusable before expanding a hardware catalog.",
+      "resource_note": "Local metadata and mock adapters; no equipment assumed or bought.",
+      "evidence_ids": [
+        "design_contract",
+        "profile_handoff"
+      ]
+    },
+    {
+      "rank": 15,
+      "id": "conditional_scale",
+      "title": "Evaluate further bulk model expansion beyond the authorized first archive",
+      "status": "deferred_pending_separate_need_and_zero_cost_admission",
+      "ordinal_judgments": {
+        "value": 3,
+        "prerequisite_impact": 2,
+        "confidence": 2,
+        "time_burden": 5,
+        "space_burden": 5,
+        "compute_burden": 3
+      },
+      "depends_on": [
+        "useful_task"
+      ],
+      "objective": "Consider additional approved archive sets beyond the already-authorized first DeepSeek transfer only when a separate preservation or task need justifies the extra bulk.",
+      "baseline": "The first DeepSeek archive is already authorized and is not gated by this expansion decision. The pilot is verified; frozen large-model archive status is historical until fresh transfer receipts update it.",
+      "artifact": "A separate expansion go/no-go receipt with exact allowlisted file-set/license pins, actual quota, explicit cost/resource bounds and restore/restart plan.",
+      "acceptance_targets": [
+        "No automatic expansion or paid API. Unknown cost remains None; full manifest, zero cap and actual quota checks still apply.",
+        "Qwen4\u2019s 60,170,449,768-byte set is an inert archive subset. Archive-only storage does not require an inference host; any later model execution independently requires exact host/runtime/resource qualification."
+      ],
+      "ranking_reason": "Limits further bulk growth without withdrawing or delaying the user\u2019s already-authorized first pinned DeepSeek archive.",
+      "resource_note": "Additional exact archive bytes are known from the allowlist; transfer duration and total resource costs remain unknown. Host qualification is a model-execution gate, not an archive-only prerequisite.",
+      "evidence_ids": [
+        "model_policy",
+        "stream_guard",
+        "pilot_weights",
+        "pilot_documents"
+      ]
+    }
+  ],
+  "scope_and_authorization": {
+    "first_pinned_deepseek_archive": "already_authorized",
+    "archive_preparation": "completed",
+    "archive_remaining_blockers": [
+      "authenticated worker with a supported zero incremental external-cost declaration",
+      "actual provider quota and upload limits"
+    ],
+    "inference_qualification_required_for_archive": false,
+    "inference_qualification_required_for_model_execution": true,
+    "rank_15_scope": "further bulk model expansion only"
+  },
+  "publication_layout": {
+    "roadmap_directory": "examples/merlin_modular_lab/embodied_world/roadmap",
+    "public_evidence_paths_relative_to": "roadmap directory",
+    "private_evidence_reference_semantics": "Delivery-relative names only, no public href, no account IDs; snapshot hashes are historical and do not track current status.",
+    "public_destination_links_checked": true,
+    "private_receipts_bundled_in_public_source": false
+  },
+  "delivery_evidence_rule": "Every changed packaged delivery needs a new exact manifest and clean restore/readback receipt. Previous receipts remain historical; this cross-cutting requirement is not an additional archive permission gate."
+}

@@ -1,0 +1,171 @@
+{
+  "schema": "merlin-filesystem-route-retirement/1",
+  "status": "live_entrypoints_retired",
+  "paths_relative_to": "parent of this receipt's directory",
+  "current_supported_prepared_route": "model_stream/Stream_DeepSeek_to_Drive.ipynb",
+  "current_policy": "model_policy/policy.json",
+  "reason": "The older filesystem/mount route did not implement the current exact-model and declared-cost admission boundary. Its supported live entrypoints are now disabled.",
+  "changes": [
+    {
+      "path": "model_research/download_archive.py",
+      "before": {
+        "path": "model_research/download_archive.py",
+        "bytes": 19267,
+        "sha256": "4b9f6c0f4806b47eeea6ef5114d5c367d22f6c0a8c20cf0dc5a079b150700401"
+      },
+      "after": {
+        "bytes": 19126,
+        "sha256": "d1ef0240f00a614fcdd91528e3f470368e7c7df10d1634f4ccacc8757cefc44e"
+      }
+    },
+    {
+      "path": "model_research/Download_DeepSeek_Archive.ipynb",
+      "before": {
+        "path": "model_research/Download_DeepSeek_Archive.ipynb",
+        "bytes": 64926,
+        "sha256": "ae256298e6401c429d70692224dd1834e54664afa76b3a83ea5538892369df6c"
+      },
+      "after": {
+        "bytes": 62934,
+        "sha256": "762f893fe525c8b546a2224fc9f26300883e1b44604ad6f6e0f9c844e3cefc95"
+      }
+    },
+    {
+      "path": "model_research/DOWNLOAD_ARCHIVE_README.md",
+      "before": {
+        "path": "model_research/DOWNLOAD_ARCHIVE_README.md",
+        "bytes": 8326,
+        "sha256": "34d25ae55a6acbdec69d0b59133308aed30db7755de899e35c41cebe413f8d9a"
+      },
+      "after": {
+        "bytes": 3861,
+        "sha256": "2dbe7db2e89901f6c2660848cc8de5a7517cd43cff0d7f72cbb62654f3041c18"
+      }
+    },
+    {
+      "path": "model_policy/README.md",
+      "before": {
+        "path": "model_policy/README.md",
+        "bytes": 1528,
+        "sha256": "613c1a022f4842a4f3a3c78187e9b8a78afd323c85962c5883eee5a751fc2ec5"
+      },
+      "after": {
+        "bytes": 2224,
+        "sha256": "87f497cc60b7482022661b27257e117501c8aa68f5165bbcb07714bd2ec94364"
+      }
+    },
+    {
+      "path": "improvement/README.md",
+      "before": {
+        "path": "improvement/README.md",
+        "bytes": 3139,
+        "sha256": "f914eb6e381bd15779dd73ade0db5c8cf93b7d850b36258e6c1d504a66be9e34"
+      },
+      "after": {
+        "bytes": 4231,
+        "sha256": "e470a9c1319003a9869a0efda82bce60da4e39e6eb1cdbacb917e49a14f87f8c"
+      }
+    }
+  ],
+  "behavior": [
+    "archive(..., run=True) immediately raises the retirement error before manifest, destination, space-probe or transport access.",
+    "CLI --run raises the same error before reading the manifest or probing a local cache/destination.",
+    "The legacy notebook preflight and live execution cell both refuse a true RUN_DOWNLOAD flag; no authentication or mount branch remains.",
+    "Read-only planning and explicitly requested verification remain. A cloud-backed filesystem may perform its own remote reads; this is not a guarantee of offline or free service.",
+    "The current model_stream route is implemented with strict admission before authentication and requests; full authenticated frontier transfer remains unqualified.",
+    "A zero cost estimate/cap is a declaration, not provider billing enforcement.",
+    "The improvement README now states the actual rejected candidate, generation-2 ties, unreachable 5-second final gate and unchanged baseline acceptance."
+  ],
+  "verification": {
+    "targeted_check": "legacy_live_entrypoints_refuse_before_io",
+    "result": "passed",
+    "refused_entrypoints": [
+      "archive_run_true",
+      "cli_run_flag",
+      "notebook_preflight_live_flag",
+      "notebook_live_cell"
+    ],
+    "forbidden_boundary_calls": 0,
+    "embedded_source_matches_current_file": true,
+    "wall_seconds": 0.02106571800140955,
+    "full_suite_rerun": false,
+    "model_execution": false,
+    "network_calls": 0,
+    "authentication_calls": 0,
+    "destination_writes": 0
+  },
+  "protected_artifacts_unchanged": [
+    {
+      "path": "model_research/Merlin_Frontier_Archive_Research.zip",
+      "bytes": 2409631,
+      "sha256": "283bb7fa750e7c195ea74f167eb7552ae3ac61d003aababf3c7829b3b521db62"
+    },
+    {
+      "path": "model_research/DOWNLOADER_VERIFICATION.json",
+      "bytes": 2733,
+      "sha256": "20cb9660d212ee2fede48a683a468fc54640b6d61ddf5cc64899bf92b8d15353"
+    },
+    {
+      "path": "model_research/DOWNLOADER_TEST_RESULTS.txt",
+      "bytes": 2522,
+      "sha256": "cb76a6156d6d9a14eda55576161b5759d05ba6d86056fccb10b65a6985c9b2ba"
+    },
+    {
+      "path": "model_policy/LICENSE_REVIEW.json",
+      "bytes": 11214,
+      "sha256": "a5489b62093bcb4b6a0550e97d84ba2a30d62ee9c05511dd579862fa142cbd5c"
+    },
+    {
+      "path": "model_policy/INDEPENDENT_REVIEW.json",
+      "bytes": 7263,
+      "sha256": "7e4e452f3b854bfb6067807f56b146b082d384691b2c45759b3e8ecc7c80575d"
+    },
+    {
+      "path": "model_policy/policy.py",
+      "bytes": 1842,
+      "sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f"
+    },
+    {
+      "path": "model_policy/policy.json",
+      "bytes": 2284,
+      "sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987"
+    },
+    {
+      "path": "improvement/experiment.mjs",
+      "bytes": 18571,
+      "sha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01"
+    },
+    {
+      "path": "improvement/experiment.test.mjs",
+      "bytes": 4272,
+      "sha256": "97f7dd282f14d2372c4df5358b2e1bd495ff4c762ada3fb42f25d8261662b07a"
+    },
+    {
+      "path": "improvement/run/results.json",
+      "bytes": 33302,
+      "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464"
+    },
+    {
+      "path": "improvement/run/preregistration.json",
+      "bytes": 2704,
+      "sha256": "59cea860c7e1b95a82b4824c87232b23a982f5908d77cff04e91d3776137528a"
+    },
+    {
+      "path": "improvement/VERIFICATION.json",
+      "bytes": 4325,
+      "sha256": "0ea45239fc2ffcd8ecefd6b357c3345531d358d8062192b64f10a6932a0c8bb6"
+    },
+    {
+      "path": "improvement/INDEPENDENT_REVIEW.json",
+      "bytes": 8427,
+      "sha256": "0e6afbe3a0cef2dc0a0d1bad52433cc15ad7596cb40020a375de73a8b4457800"
+    }
+  ],
+  "historical_evidence_scope": [
+    "Merlin_Frontier_Archive_Research.zip remains byte-for-byte unchanged. Its older live instructions are superseded and unsupported for execution.",
+    "Earlier downloader test logs, policy reviews and experiment receipts retain their original snapshot hashes. They are not reissued as verification of changed current documents or retired live code.",
+    "Only the single targeted retirement refusal check was run; no full suite rerun, authentication, network/model call or weight download occurred.",
+    "Experiment source, test source, preregistration and results remain unchanged. The actual outcome stays rollback_to_baseline with no production promotion.",
+    "The release's final package manifest must bind current bytes; historical inventories remain evidence of their named snapshots."
+  ]
+}

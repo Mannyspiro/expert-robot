@@ -1,0 +1,29 @@
+{
+  "schema": "merlin-model-policy-verification/1",
+  "result": "pass_with_scope_limits",
+  "tests": {
+    "command": "python -B -m unittest -v test_policy.py",
+    "passed": 4,
+    "failed": 0,
+    "output": "TEST_RESULTS.txt"
+  },
+  "guard_sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f",
+  "registry_sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987",
+  "independent_review": "INDEPENDENT_REVIEW.json",
+  "independent_file_pin_records_checked": 95,
+  "independent_negative_cases_denied": 10,
+  "model_execution": false,
+  "live_provider_actions_performed_by_this_guard_task": false,
+  "pilot_archive_readback": {
+    "bytes": 639464468,
+    "status": "full_pilot_roundtrip_verified",
+    "evidence": "../evidence/pilot_documents_drive_restore.json",
+    "weight_evidence_scope": "Earlier root-owned actual 639446688-byte weight restore; not repeated by this policy task."
+  },
+  "limits": [
+    "Only three exact archival scopes are admitted; all inference/API operations are denied.",
+    "Numeric zero cost and zero external-spend cap are caller declarations, not billing receipts; adapters must enforce provider budgets.",
+    "Large untransferred weights have publisher pins, not independent full-byte verification.",
+    "Call-site integration is owned by root and is outside this standalone evidence."
+  ]
+}

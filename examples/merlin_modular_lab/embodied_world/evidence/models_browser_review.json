@@ -1,0 +1,50 @@
+{
+  "schema": "merlin-model-planner-browser-review/1",
+  "surface": "managed local preview; software-rendered world",
+  "date": "2026-12-05 America/Phoenix",
+  "checks": [
+    {
+      "check": "Initial pilot bytes",
+      "passed": true,
+      "total_bytes": 639464468,
+      "additional_bytes": 0
+    },
+    {
+      "check": "Select all three archives",
+      "passed": true,
+      "total_bytes": 571120487248,
+      "additional_bytes": 570481022780,
+      "available_bytes": 5000000000000
+    },
+    {
+      "check": "Insufficient 100-byte input",
+      "passed": true,
+      "over_by_bytes": 570481022680
+    },
+    {
+      "check": "Invalid 5TB text",
+      "passed": true,
+      "export_disabled": true
+    },
+    {
+      "check": "Reset restores exact 5 TB reported available",
+      "passed": true
+    },
+    {
+      "check": "Export download completed and visible no-job status",
+      "passed": true,
+      "file_content_verification": {
+        "passed": true,
+        "bytes": 2934,
+        "sha256": "6ab36cdceb57d274303b3b4f692d177ff61e793e865678b239f5377c0c63a604"
+      }
+    },
+    {
+      "check": "World model button disabled before request",
+      "passed": true,
+      "visible_policy": "Runtime pending; Paid API budget: $0. No model call running."
+    }
+  ],
+  "live_drive_quota_measured": false,
+  "inference_run": false
+}

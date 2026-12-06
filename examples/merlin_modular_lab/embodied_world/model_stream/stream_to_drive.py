@@ -8,6 +8,18 @@ import json
 import re
 from urllib.parse import urlsplit
 
+# BEGIN LOCAL_POLICY_IMPORT
+import importlib.util
+from pathlib import Path
+
+_policy_path = Path(__file__).resolve().parent.parent / "model_policy" / "policy.py"
+_policy_spec = importlib.util.spec_from_file_location("merlin_local_archive_policy", _policy_path)
+_policy_module = importlib.util.module_from_spec(_policy_spec)
+_policy_spec.loader.exec_module(_policy_module)
+validate_model = _policy_module.validate_model
+PolicyDenied = _policy_module.PolicyDenied
+# END LOCAL_POLICY_IMPORT
+
 CHUNK = 8 * 1024 * 1024
 RESERVE = 1024 * 1024 * 1024
 API = "https://www.googleapis.com/drive/v3"
@@ -58,7 +70,9 @@ def validate(manifest):
 
 
 class Runner:
-    def __init__(self, manifest, parent_id, *, drive=None, source=None):
+    def __init__(self, manifest, parent_id, *, drive=None, source=None,
+                 manifest_bytes=None, license_spdx=None, license_sha256=None,
+                 estimated_external_usd=None, external_budget_usd=0):
         self.manifest = json.loads(canonical(manifest))
         self.files = validate(self.manifest)
         check(isinstance(parent_id, str) and re.fullmatch(r"[A-Za-z0-9_-]{10,100}", parent_id), "explicit destination folder ID required")
@@ -67,14 +81,44 @@ class Runner:
               and not getattr(source, "headers", {}).get("Authorization")), "HF session must be anonymous")
         self.parent, self.drive, self.source = parent_id, drive, source
         self.pin = hashlib.sha256(canonical(self.manifest)).hexdigest()
+        self.manifest_bytes = manifest_bytes
+        self.license_spdx, self.license_sha256 = license_spdx, license_sha256
+        self.estimated_external_usd, self.external_budget_usd = estimated_external_usd, external_budget_usd
         self._sessions = {}  # Bearer session URLs are NEVER serialized or logged.
+
+    def admit_live(self):
+        """Offline admission, also called before notebook authentication and every live run."""
+        check(type(self.manifest_bytes) is bytes, "exact raw manifest bytes required for live admission")
+        try:
+            bound = json.loads(self.manifest_bytes)
+        except (ValueError, UnicodeError):
+            raise StreamError("raw manifest is not valid JSON") from None
+        check(canonical(bound) == canonical(self.manifest), "runner manifest differs from exact admitted bytes")
+        check(self.files == validate(self.manifest)
+              and self.pin == hashlib.sha256(canonical(self.manifest)).hexdigest(),
+              "runner files or manifest identity changed after construction")
+        license_file = next((item for item in self.files if item["path"] == "LICENSE"), None)
+        check(license_file is not None and license_file["sha256"] == self.license_sha256,
+              "archive LICENSE hash differs from the admission license pin")
+        try:
+            return validate_model(self.manifest["model_id"], self.manifest["revision"],
+                                  self.license_sha256, "archive", self.manifest["total_bytes"],
+                                  license_spdx=self.license_spdx, manifest_bytes=self.manifest_bytes,
+                                  estimated_external_usd=self.estimated_external_usd,
+                                  external_budget_usd=self.external_budget_usd)
+        except PolicyDenied as error:
+            raise StreamError("live admission denied: " + str(error)) from None
 
     def plan(self):
         return {"dry_run": True, "model": MODEL, "revision": REVISION, "folder_id": self.parent,
                 "file_count": len(self.files), "total_bytes": sum(x["size_bytes"] for x in self.files),
                 "payload_buffer_bytes": CHUNK, "local_weight_spool_bytes": 0,
                 "resume": "active-kernel byte offsets; after kernel loss verified completed files skip, incomplete files restart in place",
-                "archive_only": True, "inference_run": False}
+                "archive_only": True, "inference_run": False,
+                "live_admission": "required before authentication and requests; dry run is not admitted",
+                "estimated_external_usd": self.estimated_external_usd,
+                "external_spend_cap_usd": self.external_budget_usd,
+                "billing_enforced": False, "actual_external_usd": None}
 
     def _request(self, method, url, **kwargs):
         parsed = urlsplit(url)
@@ -268,6 +312,7 @@ class Runner:
     def run(self, *, live=False):
         if not live:
             return self.plan()
+        admission = self.admit_live()  # No provider request is reachable before this check.
         check(self.drive is not None and self.source is not None, "explicit user-authorized and anonymous sessions required")
         self._quota(0)  # First authorized call; no listing until quota is known.
         folder = self._json("GET", API + "/files/" + self.parent, params={"fields": "id,mimeType,trashed,capabilities(canAddChildren)"})
@@ -304,4 +349,5 @@ class Runner:
             check(final["name"] == item["path"] and self._complete(final, item), "post-publication verification failed")
             self._sessions.pop(file_id, None)
             results.append({"name": item["path"], "status": "verified_published", "file_id": file_id})
-        return {"dry_run": False, "verified_files": results, "model_executed": False}
+        return {"dry_run": False, "verified_files": results, "model_executed": False,
+                "admission": admission, "billing_enforced": False, "actual_external_usd": None}

@@ -1,0 +1,103 @@
+{
+  "identity": {
+    "planSha256": "4bdf8fde07c6189ab3ecd043d3d77d2da10b2d5fa76362a354eea01cbe3867fa",
+    "sourceSha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01",
+    "coreSha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+  },
+  "plan": {
+    "schema": "merlin-bounded-parameter-plan/1",
+    "source": "simulation",
+    "contentClass": "synthetic",
+    "dtSeconds": 0.1,
+    "horizonTicks": 5000,
+    "replayTicks": 64,
+    "maxTicks": 180000,
+    "maxOutputBytes": 5000000,
+    "minimumMeanGainSeconds": 5,
+    "objective": "Seconds with avatar energy >= 20% capacity, temperature <= 38.4 C, fatigue <= 0.55; higher is better.",
+    "safety": "No increase in depleted ticks (<=1 J), hot ticks (>40 C), high-fatigue ticks (>0.8), or project completion tick; conserved energy and exact checkpoint replay required.",
+    "search": [
+      {
+        "id": "s_sunny",
+        "sun": 0.85,
+        "ambientC": 32,
+        "avatarEnergyFraction": 0.38,
+        "stationEnergyFraction": 0.3
+      },
+      {
+        "id": "s_low",
+        "sun": 0.5,
+        "ambientC": 29,
+        "avatarEnergyFraction": 0.16,
+        "stationEnergyFraction": 0.08
+      },
+      {
+        "id": "s_hot",
+        "sun": 1,
+        "ambientC": 34,
+        "avatarEnergyFraction": 0.48,
+        "stationEnergyFraction": 0.15
+      }
+    ],
+    "heldout": [
+      {
+        "id": "h_morning",
+        "sun": 0.65,
+        "ambientC": 30,
+        "avatarEnergyFraction": 0.27,
+        "stationEnergyFraction": 0.12
+      },
+      {
+        "id": "h_hot",
+        "sun": 0.9,
+        "ambientC": 33,
+        "avatarEnergyFraction": 0.34,
+        "stationEnergyFraction": 0.2
+      },
+      {
+        "id": "h_dim",
+        "sun": 0.3,
+        "ambientC": 28,
+        "avatarEnergyFraction": 0.2,
+        "stationEnergyFraction": 0.04
+      }
+    ],
+    "expectedEvaluations": 33,
+    "expectedTicks": 167112,
+    "limitation": "One synthetic toy world and six hand-authored scenarios; no statistical generalization, physical safety or frontier-model self-improvement claim."
+  },
+  "generation1": [
+    {
+      "id": "g1_early",
+      "parameters": {
+        "chargeOn": 0.4,
+        "chargeOff": 0.7,
+        "shadeOn": 38.4
+      }
+    },
+    {
+      "id": "g1_short",
+      "parameters": {
+        "chargeOn": 0.3,
+        "chargeOff": 0.55,
+        "shadeOn": 38.4
+      }
+    },
+    {
+      "id": "g1_shade",
+      "parameters": {
+        "chargeOn": 0.35,
+        "chargeOff": 0.7,
+        "shadeOn": 37.9
+      }
+    },
+    {
+      "id": "g1_balanced",
+      "parameters": {
+        "chargeOn": 0.4,
+        "chargeOff": 0.6,
+        "shadeOn": 38
+      }
+    }
+  ]
+}

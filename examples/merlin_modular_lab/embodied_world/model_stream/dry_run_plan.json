@@ -9,5 +9,10 @@
   "local_weight_spool_bytes": 0,
   "resume": "active-kernel byte offsets; after kernel loss verified completed files skip, incomplete files restart in place",
   "archive_only": true,
-  "inference_run": false
+  "inference_run": false,
+  "live_admission": "required before authentication and requests; dry run is not admitted",
+  "estimated_external_usd": null,
+  "external_spend_cap_usd": 0,
+  "billing_enforced": false,
+  "actual_external_usd": null
 }

@@ -1,0 +1,9 @@
+test_exact_three_approved_archives (test_policy.Tests.test_exact_three_approved_archives) ... ok
+test_inference_and_apis_cannot_self_qualify (test_policy.Tests.test_inference_and_apis_cannot_self_qualify) ... ok
+test_mismatched_pins_and_bytes (test_policy.Tests.test_mismatched_pins_and_bytes) ... ok
+test_paid_unknown_nonfinite_and_boolean_costs_denied (test_policy.Tests.test_paid_unknown_nonfinite_and_boolean_costs_denied) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.001s
+
+OK

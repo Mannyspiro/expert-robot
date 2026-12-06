@@ -2,7 +2,17 @@
 
 This module turns the original Sonoran World Forge scene into a playable research workshop. Merlin has an original 1.6 m robotic-mage body, a third-person player controller, and structured observations of simulated motion, contact, light, energy and temperature. Three visible bots carry out one bounded project: survey candidate sites, assemble a solar module and verify the result.
 
-The world is deliberately small. The local controller and experiment run without an LLM. Production Merlin can propose a bounded next action when requested; the world does not block on its reply. No model weights, framework runtime, external textures or asset libraries are downloaded.
+The world is deliberately small. The local controller and experiment run without an LLM. New model inference is currently blocked by the commercial-use and cost policy in both the browser and the Site relay before queue insertion. The world remains playable locally. Its assets and renderer require no model weights or external asset libraries; the separate model archive pilot is described below.
+
+## Current status and policy
+
+The existing owner-only Production Site is **published at v22**, from commit `c2b10e6fcefb71c2fad0b734dbc18e7514b51aad`, with its MCP capability present. Publication is separate from native model health or inference qualification. The earlier native text run failed after about 120 seconds; its root cause remains unknown. Current inference refusal is an intentional policy decision, not a diagnosis of that earlier failure.
+
+Only the exact pinned MIT/Apache-2.0 archives in `model_policy/policy.json` are eligible: DeepSeek-V4.1-Flash-1017, Qwen4-35B-A3B-FP8 and the Qwen3-0.6B Q8 pilot. Custom-license models and unreviewed releases are excluded, even if a historical benchmark comparison ranks them highly. All inference is disabled until a separately trusted host, model identity, resource budget and cost qualification exist. A caller-supplied Boolean cannot provide that qualification.
+
+The cap on **new external spend is $0**. Unknown or nonzero cost estimates are refused. An explicitly declared zero estimate is an admission condition, not a provider billing receipt or independent billing enforcement. Permissive model licenses do not make storage, electricity or compute free. [Current model policy](model_research/CURRENT_POLICY.md) distinguishes the active rules from the earlier research snapshots.
+
+The user reports **5,000,000,000,000 bytes available** and, separately, **14 GB used**. These are user-reported planning inputs, not verified provider quota. Do not subtract the used figure from an amount already reported as available. Live archival still requires the authenticated provider's quota check before writes.
 
 ## Run the portable world
 
@@ -46,9 +56,9 @@ Simulation time can run at 1×, 4× or 12×. Slower work is supported through ex
 
 SHA-256 detects changed bytes; it does not authenticate the author. A self-consistent imported simulation is still a simulation claim. Do not use it as proof of physical construction, qualified performance or permission to promote production source.
 
-The hosted **Ask for a next action** button sends only the synthetic body observation to the existing owner-authenticated Production Merlin relay. One run is retained by its exact ID through reload. Only supported action names and durations of 1–30 simulated seconds can be offered, and applying a proposal requires a click. Invalid replies and unavailable models leave the local world usable. Unresolved operations retain their IDs, use bounded polling/cancellation, and are not automatically resubmitted.
+The hosted **Ask for a next action** control is disabled under the current policy. The Site `callTool` boundary independently refuses new inference requests before inserting work into the native queue, so bypassing the browser control does not enable inference. Status, read and cancellation routes remain available. The existing adapter retains exact run IDs through reload, bounds polling/cancellation and accepts only supported action names with 1–30 simulated-second durations; those mechanisms do not override the policy.
 
-On a standalone static server, the native relay is absent; the button reports unavailability. The actual live text test during this build failed after about 120 seconds. A separate Production Merlin literature retrieval completed, and both retained provider responses passed hash recomputation. Successful model-controlled movement is therefore not claimed.
+A standalone static server has no native relay. The earlier live text test failed after about 120 seconds, with the cause still unknown. A separate historical Production Merlin literature retrieval completed, and retained provider responses passed hash recomputation. These historical responses do not establish model/license/cost qualification or successful model-controlled movement.
 
 ## Reuse Merlin Forge
 
@@ -82,19 +92,29 @@ The deterministic Node demo completed 93.4 simulated seconds, three surveyed sit
 Run the focused code checks:
 
 ```sh
-node --test core/world.test.mjs tests/renderer-model.test.mjs
+node --test core/world.test.mjs tests/renderer-model.test.mjs replays/replay.test.mjs
 python -B -m unittest discover -s forge -p 'test_*.py'
 ```
 
-The core suite has 21 tests; the renderer/model boundary suite has seven; the actual canonical Forge adapter suite has 13. Cases cover collision and diagonal movement, thermal inertia, zero-source power, capacity/overflow, source labels, invalid model proposals, sensor quarantine, checkpoint integrity, identical continuation after a mid-build restore, inconsistent imported construction, actual Forge readback, idempotence and protected-main blocking.
+The current core suite has 21 tests, the renderer/model boundary suite has eight and replay has 14: **43 tests** across those three suites. The canonical Forge adapter has 13 separate tests. Cases cover collision and diagonal movement, thermal inertia, zero-source power, capacity/overflow, source labels, invalid model proposals, sensor quarantine, checkpoint integrity, identical continuation after a mid-build restore, inconsistent imported construction, actual Forge readback, idempotence and protected-main blocking.
 
-The hosted wrapper passed 31 tests including three new route/asset/gallery checks, and its built Worker passed validation. Browser checks exercised movement, the full bot project, charging, pause, export, reload/restore and visible model-unavailable handling. The exact browser export and local Forge receipts are retained with the private delivery evidence.
+The Site wrapper passed **32 tests**, including the inference-policy boundary, and its built Worker passed validation. Browser checks exercised movement, the full bot project, charging, pause, export and reload/restore. The v22 checks also exercised the Models & Cost planner with all selections, the 5 TB available input, invalid and insufficient input, reset and an actual downloaded JSON plan whose totals were checked. The world's model control was visibly disabled. These are scoped UI/source checks, not inference-host qualification; see `evidence/models_browser_review.json` and the retained test receipts.
 
 ## Grow one useful branch at a time
 
 This module builds on the existing 1,000-capability planning tree; it does not install those capabilities. `capability_progress.json` relates current scoped evidence to existing IDs without silently changing catalog rankings or production qualification.
 
-The next practical gains are instrumenting the text-model timeout on the actual host, qualifying a bounded Forge worker, and adding another small module recipe with a failing baseline and measurable benefit. Dedicated terrain/foliage packages, new model weights, networking, physical electronics and physical-sensor feedback should enter only when their use case and resource budget justify them. The earlier USB/shared-bus storage simulator and Drive restore tests remain separate reusable modules.
+The next practical gains are completing a permitted archive within verified quota, diagnosing the historical text failure through an authorized status-only route, and separately qualifying a bounded local host or Forge worker before inference or production work is enabled. Dedicated terrain/foliage packages, additional model weights, networking, physical electronics and physical-sensor feedback should enter only when their use case, license and resource budget justify them. The earlier USB/shared-bus storage simulator and Drive restore tests remain separate reusable modules.
+
+## One bounded improvement experiment
+
+`improvement/` runs the actual core unchanged. Four first-generation threshold controllers and four bounded second-generation mutations use three search scenarios; one candidate is then frozen before three held-out scenarios. The objective is ready seconds under explicit energy, toy temperature and fatigue thresholds, subject to energy conservation, checkpoint replay and project-completion constraints.
+
+The search winner improved the mean from 488.5000 to 494.4667 ready seconds per 500-second scenario. Every second-generation mutation tied that winner. Held-out means were 495.4333 for the baseline and 497.6667 for the candidate: **+2.2333 seconds**, below the preregistered 5-second requirement. The accepted controller remains the baseline and no production promotion occurred.
+
+The held-out baseline left only 4.5667 seconds of mean headroom, making that 5-second gate infeasible on this set. The experiment records this limitation and leaves the gate unchanged. It demonstrates bounded parameter search and honest rejection; it does not demonstrate recursive frontier-model improvement or generalization beyond the authored scenarios.
+
+The run completed 33 evaluations and 167,112 counted ticks within a 180,000-tick cap, including replay work. All 33 energy and checkpoint checks passed. Measured local totals were 1.1679 seconds wall time, 1.6998 seconds CPU and 124,448,768 bytes process peak RSS; retained run output was 109,480 bytes. Four focused tests and independent review passed. Local electricity and total monetary cost remain unknown. See `improvement/VERIFICATION.json` and `improvement/INDEPENDENT_REVIEW.json`.
 
 ## Research anchors and license scope
 
@@ -102,7 +122,7 @@ The next practical gains are instrumenting the text-model timeout on the actual 
 - ORNL's 2024 wireless-transfer demonstration: https://www.ornl.gov/news/charging-commute . Demonstrates powered transfer between engineered coils; it does not establish room-wide or source-free energy.
 - WebGL implementation background: https://developer.mozilla.org/en-US/docs/Web/API/WebGL_API . Rendering support depends on the browser/device; the fallback is separate original code.
 
-Original web/core/adapter/checker code and generated assets are MIT under the enclosing example's license. `avatar_source/build_avatar.py` and the earlier world generator are GPL-3.0-or-later. See `LICENSE_SCOPE.md` and the enclosing `LICENSES/GPL-3.0-or-later.txt`. The adapter reuses pre-existing canonical Merlin code under that repository's existing terms; this example does not relicense it. No third-party model, mesh, texture or foliage library was incorporated.
+Original web/core/adapter/checker code and generated assets are MIT under the enclosing example's license. `avatar_source/build_avatar.py` and the earlier world generator are GPL-3.0-or-later. See `LICENSE_SCOPE.md` and the enclosing `LICENSES/GPL-3.0-or-later.txt`. The adapter reuses pre-existing canonical Merlin code under that repository's existing terms; this example does not relicense it. No third-party mesh, texture or foliage library was incorporated into the world or avatar. Separately archived model files retain their pinned publisher licenses and are not relicensed as Merlin code.
 
 
 ## Merlin Originals: small, reproducible demonstrations
@@ -111,7 +131,7 @@ Open `replays/index.html` from the same HTTP server. Three episodes reconstruct 
 
 The raw recipes contain 1,171, 1,198 and 1,529 bytes. They reuse 1,444,948 bytes of original GLB assets. Fourteen deterministic replay tests passed. Root browser checks exercised all three outcomes using the software renderer; GPU and mobile performance remain unmeasured. `evidence/replay_browser_review.json` records a corrected stale playback badge and the actual recheck. Agent review/resource receipts remain bound to their original measured snapshots; the delivery archive manifest binds final bytes.
 
-`build_standalone.mjs` bundles the world and gallery into separate offline HTML files using esbuild. Pass `--esbuild=/absolute/path/to/esbuild/lib/main.js` when esbuild is not installed beside the source and `--out=/absolute/destination` to choose output. The gallery HTML is about 2.02 MB and contains both original models; each additional authored episode can reuse those same models. No MP4/video frames are stored. The standalone world supports local simulation; a signed-in hosted route is required for native model access.
+`build_standalone.mjs` bundles **three standalone HTML files** using esbuild: `Merlin_World_Forge.html`, `Merlin_Originals.html` and `Merlin_Models_and_Cost.html`. Pass `--esbuild=/absolute/path/to/esbuild/lib/main.js` when esbuild is not installed beside the source and `--out=/absolute/destination` to choose output. The world and gallery embed the original GLBs; episodes reuse those assets without storing MP4/video frames. Models & Cost embeds the approved registry and archive evidence links. Standalone simulation and planning remain local; model inference stays disabled under the current policy.
 
 ## Merlin Modular Interface Draft 0.1
 
@@ -123,12 +143,22 @@ Evidence explicitly distinguishes software tests, simulations, physical measurem
 
 ## Model storage and business use
 
-`model_store/restore_model.py` is the small standard-library archive-restoration tool. Eighteen tiny-fixture tests cover corruption, ordering, path safety, publication failures and idempotence. The separate private Drive delivery includes ten 64 MiB-or-smaller parts of an official pinned 639,446,688-byte Qwen3-0.6B Q8_0 pilot. Root downloaded every part back from Drive, matched provider and local SHA-256 values and reconstructed the exact publisher digest. Model execution was not attempted; this is storage evidence only.
+`model_store/restore_model.py` is the small standard-library archive-restoration tool. Eighteen tiny-fixture tests cover corruption, ordering, path safety, publication failures and idempotence. The official pinned Qwen3-0.6B Q8_0 weight file is 639,446,688 bytes. Every stored part was read back from Drive and reconstructed to its exact publisher digest. README and LICENSE were also read back and verified, bringing the **fully restored three-file pilot to 639,464,468 bytes**. This is storage evidence; no model was executed. See `evidence/pilot_documents_drive_restore.json` and the weight-restoration evidence.
 
-The frontier selection is a separate decision. The current pinned MIT DeepSeek-V4.1-Flash-1017 weighs 510,296,708,312 bytes across 48 official weight shards. Its license provides a simpler commercial-use starting point than the newest custom-license flagships. Kimi K3.1 Pro has stronger current external aggregate capability evidence but custom business conditions. The connector used here accepts at most 100 MiB per uploaded file; the full frontier archive is not represented as complete or runnable.
+The current policy permits these exact archive scopes only:
 
-`model_stream/Stream_DeepSeek_to_Drive.ipynb` is the prepared direct-API transfer route. It embeds the pinned manifest and original client, defaults to dry run, and requires the user's own Google authorization for live execution. It streams bounded 8 MiB payloads without a local weight file, keeps partial files marked incomplete, and verifies Drive's size and SHA-256 before final naming. Active-kernel retries preserve acknowledged byte offsets. After a lost kernel, completed files are verified and skipped while the incomplete file restarts in place. This route has mock failure tests and a bounded public-source compatibility probe; it has not performed an authenticated full Drive transfer. The older filesystem/Drive-mount runner in `model_research/` is a conditional reference requiring at least 112.28 GB of local free space for its largest shard and reserve.
+| Pinned model | License | Selected archive bytes | Current evidence |
+|---|---|---:|---|
+| DeepSeek-V4.1-Flash-1017 | MIT | 510,310,573,012 | 48 original weight shards plus seven inert files; full archive pending |
+| Qwen4-35B-A3B-FP8 | Apache-2.0 | 60,170,449,768 | 37-file inert archive subset; not archived or qualified for inference |
+| Qwen3-0.6B-GGUF, Q8_0 pilot | Apache-2.0 | 639,464,468 | Weights, README and LICENSE restored and verified; not executed |
 
-Drive supplies persistent storage, not model RAM or inference compute. The next model milestone is qualifying a host and comparing one useful task against the deterministic baseline with actual latency, memory, output quality and cost measurements.
+`models/` is the original **Models & Cost** planning UI. It reads the approved registry, separates selected bytes from already verified archive bytes and treats the user-reported 5 TB as available space. Its plan download is inspectable JSON. It cannot authorize inference, install a model or spend money.
+
+`model_stream/Stream_DeepSeek_to_Drive.ipynb` is the prepared direct-API archive route. **Dry run is the default and performs no authentication.** The exact manifest/license/cost guard runs before live authorization or transfer. The notebook requires the user's official Google authorization and an exact destination folder for live execution, then checks provider quota. Unknown quota or cost stops the operation.
+
+The client streams payload chunks bounded at 8 MiB without a giant local weight file, keeps partial files marked incomplete, and verifies Drive size and SHA-256 before final naming. This is a payload-buffer bound, not a whole-kernel RAM bound. Active-kernel retries preserve acknowledged byte offsets. After a lost kernel, completed files are verified and skipped while the incomplete file restarts in place. **23 mock/guard tests** and a bounded public-source compatibility probe passed; an authenticated full frontier transfer is still pending. The older filesystem/Drive-mount runner's live execution route is retired. Its earlier 112.28 GB local-space requirement and executable archive remain historical evidence, not a supported alternative; see `model_research/FILESYSTEM_ROUTE_RETIREMENT.json`.
+
+Drive supplies persistent storage, not inference RAM, GPU memory or model compute. A future inference milestone requires separately trusted host/model/resource/cost qualification before a bounded task comparison can be enabled. Historical research and custom-license comparisons remain available for context but do not broaden the active three-model allowlist.
 
 Herdr.org is the intended inspiration. Its public landing page describes task routing, workflow memory, human gates and observability, but the inspected page exposes no source repository or license. No Herdr code was copied or installed. The local project uses original implementation and the existing canonical Merlin Forge.

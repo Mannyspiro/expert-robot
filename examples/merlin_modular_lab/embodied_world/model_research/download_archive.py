@@ -1,8 +1,8 @@
-"""Archive pinned public model bytes; never load a model or publisher code.
+"""Legacy read-only archive planner/verifier; filesystem live downloads retired.
 
-Standard library only. Default: read-only, no network. Live mode requires an
-explicit flag, a payload budget, and user-confirmed free Drive capacity. Use
-one writer on one POSIX host; a Drive mount is not a distributed lock service.
+Live API, CLI and notebook entry points refuse before I/O. Use the current
+model_stream/Stream_DeepSeek_to_Drive.ipynb with strict model/cost admission.
+That route's complete authenticated frontier transfer remains unqualified.
 """
 from __future__ import annotations
 
@@ -31,6 +31,11 @@ SPOOL_RESERVE_BYTES = 10 * 1024 * 1024 * 1024
 SAFE_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,159}\Z")
 SHA256 = re.compile(r"[a-f0-9]{64}\Z")
 CONTENT_RANGE = re.compile(r"bytes ([0-9]+)-([0-9]+)/([0-9]+)\Z")
+LIVE_RETIRED_MESSAGE = (
+    "The legacy filesystem/mount live route is retired. Use "
+    "model_stream/Stream_DeepSeek_to_Drive.ipynb with its strict model/cost "
+    "admission; the full live archive remains unqualified."
+)
 DOCUMENTS = {"LICENSE", "README.md", "chat_template.jinja", "config.json",
              "model.safetensors.index.json", "tokenizer.json", "tokenizer_config.json"}
 
@@ -227,12 +232,13 @@ def archive(manifest, destination, *, run=False, offline=False,
             filesystem_reserve_bytes=2_000_000_000, chunk_bytes=CHUNK_BYTES,
             spool_reserve_bytes=SPOOL_RESERVE_BYTES,
             open_url=None, free_bytes=_reported_free, progress=print):
-    """Dry-run by default. Offline rehashes existing final files without writes.
+    """Plan or rehash existing files read-only. Live execution always refuses.
 
-    A live run streams ranges to .part, rereads mounted bytes for SHA-256, then
-    uses os.replace in that directory. Cloud durability/atomicity is not proven
-    by a mounted-filesystem readback. No credentials or model code are loaded.
+    The refusal precedes manifest, destination, transport and space checks.
+    Historical transfer helpers below are not a supported execution route.
     """
+    if run:
+        raise ArchiveError(LIVE_RETIRED_MESSAGE)
     require(not (run and offline), "live and offline modes are mutually exclusive")
     integer(max_new_bytes)
     integer(drive_reserve_bytes)
@@ -333,23 +339,18 @@ def main():
     parser.add_argument("manifest", type=Path)
     parser.add_argument("destination", type=Path)
     modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--run", action="store_true", help="explicitly allow network transfer")
+    modes.add_argument("--run", action="store_true", help="retired: always refuses; use model_stream")
     modes.add_argument("--offline", action="store_true", help="rehash existing final files only")
     parser.add_argument("--max-total-bytes", type=int, default=DEFAULT_MAX_BYTES)
     parser.add_argument("--max-new-bytes", type=int, default=DEFAULT_MAX_BYTES)
     parser.add_argument("--confirmed-drive-free-bytes", type=int)
     parser.add_argument("--drive-reserve-bytes", type=int, default=50_000_000_000)
     parser.add_argument("--local-cache-path", type=Path,
-                        help="actual local filesystem/cache directory; required for a live CLI run")
+                        help="historical planning option; does not enable live execution")
     args = parser.parse_args()
     if args.run:
-        require(args.local_cache_path is not None, "a live run requires --local-cache-path for the actual host filesystem")
-        cache = safe_destination(args.local_cache_path)
-        require(cache.is_dir(), "local cache/filesystem directory must already exist")
-        def available(path):
-            return min(_reported_free(path), shutil.disk_usage(cache).free)
-    else:
-        available = _reported_free
+        raise ArchiveError(LIVE_RETIRED_MESSAGE)
+    available = _reported_free
     require(args.manifest.stat().st_size <= 1_000_000, "manifest exceeds 1MB")
     manifest = json.loads(args.manifest.read_text(encoding="utf-8"))
     result = archive(manifest, args.destination, run=args.run, offline=args.offline,

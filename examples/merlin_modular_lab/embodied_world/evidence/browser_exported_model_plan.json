@@ -1,0 +1,71 @@
+{
+  "schema": "merlin-model-cost-plan/1",
+  "purpose": "planning_only_no_execution",
+  "models": [
+    {
+      "id": "Qwen/Qwen3-0.6B-GGUF",
+      "title": "Qwen3 0.6B Q8 pilot",
+      "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+      "license_spdx": "Apache-2.0",
+      "license_sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd",
+      "source_base_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a",
+      "archive_manifest": "pilot_archive.json",
+      "archive_manifest_sha256": "34756f8a9ac7f72b44e844100252ae5f35790ebe53802abf991a79f7402197f3",
+      "archive_bytes": 639464468,
+      "known_verified_archived_bytes": 639464468,
+      "archive_status": "full_pilot_roundtrip_verified",
+      "inference_run": false
+    },
+    {
+      "id": "Qwen/Qwen4-35B-A3B-FP8",
+      "title": "Qwen4 35B A3B FP8",
+      "revision": "4d35041fcd017a5608bd83bb65388757919d029c",
+      "license_spdx": "Apache-2.0",
+      "license_sha256": "bbedc3fda3305820b977265f01b8619d87570a6739de3a5582c3464840f1e57a",
+      "source_base_url": "https://huggingface.co/Qwen/Qwen4-35B-A3B-FP8/blob/4d35041fcd017a5608bd83bb65388757919d029c",
+      "archive_manifest": "qwen4_archive.json",
+      "archive_manifest_sha256": "3dc7227a7b6f5fba3d8a9a3a13ca35dce3ae06f6ad1ddac044901b3fad49687c",
+      "archive_bytes": 60170449768,
+      "known_verified_archived_bytes": 0,
+      "archive_status": "not_archived",
+      "inference_run": false
+    },
+    {
+      "id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+      "title": "DeepSeek Flash 1017",
+      "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "license_spdx": "MIT",
+      "license_sha256": "f2c6c602815669d292889e5be8c802f2ed950653b77999b1584e8e6aed25d040",
+      "source_base_url": "https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017/blob/08c8657f02291e11b6f6b63e0e16014f8e748518",
+      "archive_manifest": "../model_research/deepseek_archive_manifest.json",
+      "archive_manifest_sha256": "b671da3a7d7f7298b835c8a3d45b5138a8f34144d9ea450ba3b0a66ca954f3b2",
+      "archive_bytes": 510310573012,
+      "known_verified_archived_bytes": 0,
+      "archive_status": "not_archived",
+      "inference_run": false
+    }
+  ],
+  "allocation": {
+    "selectedBytes": 571120487248,
+    "alreadyArchivedBytes": 639464468,
+    "additionalBytes": 570481022780,
+    "planningBytes": 5000000000000,
+    "remainingScenarioBytes": 4429518977220,
+    "fitsScenario": true,
+    "fraction": 0.114096204556
+  },
+  "allocation_basis": "user_reported_5tb_available",
+  "external_spend_cap_usd": 0,
+  "inference_enabled": false,
+  "jobs_submitted": 0,
+  "model_calls": 0,
+  "actual_cost_usd": null,
+  "measured_drive_free_bytes": null,
+  "user_reported_used_bytes": 14000000000,
+  "reported_used_bytes_subtracted": false,
+  "feedback": {
+    "category": "none",
+    "note": "",
+    "delivery": "local_export_only"
+  }
+}

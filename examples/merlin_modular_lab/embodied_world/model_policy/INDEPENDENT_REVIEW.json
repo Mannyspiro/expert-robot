@@ -1,0 +1,145 @@
+{
+  "schema": "merlin-model-policy-independent-review/1",
+  "scope": "Read-only review of the standalone archive admission guard, immutable allowlist, bounded archive manifests and saved publisher license evidence. Only this receipt and LICENSE_REVIEW.json were authored by the reviewer.",
+  "result": "pass_with_scope_limits",
+  "guard_source_sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f",
+  "registry_sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987",
+  "reviewed_files": [
+    {
+      "path": "policy.py",
+      "sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f"
+    },
+    {
+      "path": "policy.json",
+      "sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987"
+    },
+    {
+      "path": "qwen4_archive.json",
+      "sha256": "3dc7227a7b6f5fba3d8a9a3a13ca35dce3ae06f6ad1ddac044901b3fad49687c"
+    },
+    {
+      "path": "pilot_archive.json",
+      "sha256": "34756f8a9ac7f72b44e844100252ae5f35790ebe53802abf991a79f7402197f3"
+    },
+    {
+      "path": "test_policy.py",
+      "sha256": "f4717a89b8457d135d760914627b858c7792fb988c7f7c095ea32b7dcb4b9f3c"
+    },
+    {
+      "path": "README.md",
+      "sha256": "613c1a022f4842a4f3a3c78187e9b8a78afd323c85962c5883eee5a751fc2ec5"
+    },
+    {
+      "path": "LICENSE_REVIEW.json",
+      "sha256": "a5489b62093bcb4b6a0550e97d84ba2a30d62ee9c05511dd579862fa142cbd5c"
+    }
+  ],
+  "license_review": "LICENSE_REVIEW.json",
+  "verification": {
+    "unit_test_command": "python -B -m unittest -v test_policy.py",
+    "unit_test_cwd": "model_policy",
+    "unit_tests_passed": 4,
+    "unit_tests_failed": 0,
+    "process_wall_seconds": 0.04345736799950828,
+    "unit_test_output": "test_exact_three_approved_archives (test_policy.Tests.test_exact_three_approved_archives) ... ok\ntest_inference_and_apis_cannot_self_qualify (test_policy.Tests.test_inference_and_apis_cannot_self_qualify) ... ok\ntest_mismatched_pins_and_bytes (test_policy.Tests.test_mismatched_pins_and_bytes) ... ok\ntest_paid_unknown_nonfinite_and_boolean_costs_denied (test_policy.Tests.test_paid_unknown_nonfinite_and_boolean_costs_denied) ... ok\n\n----------------------------------------------------------------------\nRan 4 tests in 0.001s\n\nOK\n",
+    "independent_negative_probes": [
+      {
+        "name": "unreviewed_same_license_model",
+        "result": "denied"
+      },
+      {
+        "name": "mutable_branch",
+        "result": "denied"
+      },
+      {
+        "name": "different_approved_license_digest",
+        "result": "denied"
+      },
+      {
+        "name": "custom_license",
+        "result": "denied"
+      },
+      {
+        "name": "same_semantics_different_bytes",
+        "result": "denied"
+      },
+      {
+        "name": "unknown_artifact_sha",
+        "result": "denied"
+      },
+      {
+        "name": "paid_api",
+        "result": "denied"
+      },
+      {
+        "name": "unknown_archive_cost",
+        "result": "denied"
+      },
+      {
+        "name": "local_inference_zero_budget",
+        "result": "denied"
+      },
+      {
+        "name": "bool_archive_bytes",
+        "result": "denied"
+      }
+    ],
+    "archive_pin_checks": [
+      {
+        "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+        "files": 55,
+        "bytes": 510310573012,
+        "manifest_sha256": "b671da3a7d7f7298b835c8a3d45b5138a8f34144d9ea450ba3b0a66ca954f3b2"
+      },
+      {
+        "model_id": "Qwen/Qwen4-35B-A3B-FP8",
+        "files": 37,
+        "bytes": 60170449768,
+        "manifest_sha256": "3dc7227a7b6f5fba3d8a9a3a13ca35dce3ae06f6ad1ddac044901b3fad49687c"
+      },
+      {
+        "model_id": "Qwen/Qwen3-0.6B-GGUF",
+        "files": 3,
+        "bytes": 639464468,
+        "manifest_sha256": "34756f8a9ac7f72b44e844100252ae5f35790ebe53802abf991a79f7402197f3"
+      }
+    ],
+    "archive_file_records_checked": 95,
+    "checks_performed": [
+      "Exact registry model ID, immutable revision, license digest and selected manifest digest matched independently audited license and publisher evidence.",
+      "Every selected archive path, size and SHA256 matched saved publisher LFS metadata or already downloaded inert documentation bytes. Documentation bytes were matched to publisher Git blob hashes where used.",
+      "Archive paths were relative without parent traversal; names were unique; file sizes summed exactly to each registry total.",
+      "Manifest LICENSE digests matched both registry pins and the independently read publisher license files.",
+      "Source and registry hashes were unchanged before and after verification."
+    ],
+    "source_unchanged": true,
+    "post_test_metadata_refresh": {
+      "registry_previous_sha256": "8272095f2981fc6a1b6e7873f570d1b9fd96494486032069741a6e59699c9951",
+      "registry_current_sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987",
+      "changes": [
+        "Pilot known_verified_archived_bytes: 639446688 to 639464468.",
+        "Pilot archive_status: weights_roundtrip_verified_docs_not_verified to full_pilot_roundtrip_verified.",
+        "README pilot evidence sentence now records weights plus README and LICENSE readback."
+      ],
+      "verification": "Reversing only these metadata/sentence changes reproduces the exact previously tested registry and README hashes. Guard source, archive scopes and license evidence are unchanged.",
+      "readback_scope": "Actual provider readback belongs to the separate archive task; this independent policy review did not access Drive or repeat it."
+    }
+  },
+  "findings": [],
+  "observed_behavior": [
+    "Only the three exact approved archival sets are admitted.",
+    "Unknown models or revisions remain denied even when another model from the same publisher has an approved permissive license.",
+    "Custom or mismatched license labels/hashes and any changed manifest bytes are denied.",
+    "Unknown, nonzero, Boolean or nonfinite cost/cap values are denied; zero must be an explicitly supplied numeric value.",
+    "Every operation other than archive is denied, including local inference, API calls and paid execution. No caller-supplied Boolean can qualify a host.",
+    "Approved manifest admission does not execute publisher code, perform a download, authenticate an account or enable inference."
+  ],
+  "scope_limits": [
+    "This is a local admission-policy review, not a qualification of Production Merlin, an inference host or a provider account.",
+    "The zero incremental external cost is a caller declaration and spending cap, not a measured billing receipt. A live adapter must independently enforce its provider/account budget.",
+    "Notebook and transfer-runner call-site integration is not covered by this source receipt. The guard must run before authentication and live transfer to enforce the policy there.",
+    "All inference is currently disabled. Future local inference needs a separately trusted model/backend/resource/cost qualification; no such capability is claimed.",
+    "No new network, credentials, model-weight access, downloads, uploads, model execution or live billing checks occurred in this review.",
+    "Large untransferred model file hashes are publisher metadata evidence, not independent full-weight rehashes."
+  ]
+}

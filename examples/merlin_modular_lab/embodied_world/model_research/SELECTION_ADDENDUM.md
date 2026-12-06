@@ -1,4 +1,30 @@
-# Final model-selection audit
+# Model-selection audit: current policy supersedes eligibility
+
+## Current policy supersession
+
+The active rules are in [CURRENT_POLICY.md](CURRENT_POLICY.md) and the exact
+`../model_policy/policy.json` allowlist. Only pinned DeepSeek-V4.1-Flash-1017
+(MIT), Qwen4-35B-A3B-FP8 (Apache-2.0) and the Qwen3-0.6B Q8 pilot (Apache-2.0)
+are eligible for their explicit archive scopes. Custom-license models and other
+unreviewed releases are excluded regardless of historical benchmark rank.
+
+All new inference is blocked in the browser and Site `callTool` before queue
+insertion. The cap on new external spend is $0; unknown costs are denied.
+Declared zero cost is not provider billing enforcement. The user now reports
+5,000,000,000,000 bytes **available**, separately from 14 GB used; provider quota
+still requires verification. The full 639,464,468-byte pilot, including README
+and LICENSE, has been restored and verified. The policy-gated direct streaming
+route has 23 mock/guard tests and defaults to dry run without authentication;
+full frontier transfer remains pending. Legacy filesystem live execution is
+retired; old execution instructions and immutable research archives are
+historical snapshots, not supported releases.
+
+## Historical selection review
+
+The comparison below is the dated review as originally recorded. Its uses of
+“current,” “remains” and commercial alternatives refer to that snapshot, not
+current eligibility. Exact model/license/manifest pins, not these rankings,
+control the active policy.
 
 Reviewed December 5, 2026, America/Phoenix. Public sources only. This addendum records a second review after the original research archive was frozen; it does not alter that archive's historical hashes.
 

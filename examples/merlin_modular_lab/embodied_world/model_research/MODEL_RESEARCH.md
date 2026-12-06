@@ -1,4 +1,47 @@
-# Merlin model archive recommendation
+# Historical model archive research and current-policy supersession
+
+## Current status — read before the historical snapshot
+
+[CURRENT_POLICY.md](CURRENT_POLICY.md) supersedes the eligibility and execution
+recommendations below. The exact allowlist permits only DeepSeek-V4.1-Flash-1017
+(MIT), Qwen4-35B-A3B-FP8 (Apache-2.0) and the Qwen3-0.6B Q8 pilot (Apache-2.0),
+with immutable revision, license and explicit archive-manifest pins. The custom-
+license comparisons below do not authorize those models; another model with an
+MIT label is also not automatically approved.
+
+The current browser and Site `callTool` refuse all new inference before queue
+insertion. New external spend is capped at $0 and unknown costs are denied;
+zero cost declarations are not billing receipts or provider billing enforcement.
+The owner-only Site is now published at v22, source
+`c2b10e6fcefb71c2fad0b734dbc18e7514b51aad`. Native host qualification is separate;
+the earlier approximately 120-second text failure still has an unknown cause.
+
+The latest storage input is **5,000,000,000,000 bytes available**, with **14 GB
+used** reported separately. Both are user reports, not verified provider quota;
+the used amount must not be deducted again from available space. Earlier 4 TB
+assumptions below and in the capability catalogue remain historical.
+
+The three-file pilot now has **639,464,468 verified restored bytes**, including
+README and LICENSE. The direct Drive resumable client in `../model_stream/` is
+implemented with 23 mock/guard tests; it is dry-run by default with no
+authentication, and checks the exact model/license/manifest/cost policy before
+live authorization. Full authenticated frontier transfer remains pending.
+Statements below that this route was unimplemented describe the old snapshot.
+The filesystem runner's live route is retired; its old execution instructions,
+notebook snapshots and immutable research archive are not supported executable
+releases. See `FILESYSTEM_ROUTE_RETIREMENT.json` for the current refusal evidence.
+
+The bounded two-generation simulation search did not pass its held-out adoption
+gate: +2.2333 ready seconds against a fixed 5-second requirement. The held-out
+baseline left only 4.5667 seconds of possible headroom, making the gate infeasible
+on that set; it was not retuned afterward. The baseline remains accepted. This
+is not a demonstration of recursive frontier-model self-improvement.
+
+## Historical snapshot — 5 December 2026
+
+The following research is retained as a historical comparison. “Current” and
+“recommendation” in this section refer to its review date; live authorization
+comes only from the current policy and implementation.
 
 Reviewed 5 December 2026, America/Phoenix. This is public-source research and a prepared transfer workflow. No flagship weights, inference service, or production-model runtime was installed or activated.
 

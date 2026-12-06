@@ -1,0 +1,85 @@
+{
+  "schema": "merlin-bounded-improvement-handoff/1",
+  "status": "frozen_baseline_retained",
+  "source": "simulation",
+  "content_class": "synthetic",
+  "files": [
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 8427,
+      "sha256": "0e6afbe3a0cef2dc0a0d1bad52433cc15ad7596cb40020a375de73a8b4457800"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3139,
+      "sha256": "f914eb6e381bd15779dd73ade0db5c8cf93b7d850b36258e6c1d504a66be9e34"
+    },
+    {
+      "path": "TEST_RESULTS.tap",
+      "bytes": 549,
+      "sha256": "29567af19284517fe09b0d27bb669ae6a5f81a2644bb8d6af133d2ee89131124"
+    },
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 4325,
+      "sha256": "0ea45239fc2ffcd8ecefd6b357c3345531d358d8062192b64f10a6932a0c8bb6"
+    },
+    {
+      "path": "experiment.mjs",
+      "bytes": 18571,
+      "sha256": "2c007c36ad1e4c763a6e7ef0dab2f9c04b3201c52131d0681e019a5aaff9cf01"
+    },
+    {
+      "path": "experiment.test.mjs",
+      "bytes": 4272,
+      "sha256": "97f7dd282f14d2372c4df5358b2e1bd495ff4c762ada3fb42f25d8261662b07a"
+    },
+    {
+      "path": "run/checkpoint.json",
+      "bytes": 44948,
+      "sha256": "8d16c7a42e65611cf41378dcc8eb40452409a3a1be51b949ecac5ce3d89233b7"
+    },
+    {
+      "path": "run/final_world.json",
+      "bytes": 15588,
+      "sha256": "f11cb9f72a376bf9d74eb5823184232b74bcd893dbee091716ade8f006d5bbb0"
+    },
+    {
+      "path": "run/preregistration.json",
+      "bytes": 2704,
+      "sha256": "59cea860c7e1b95a82b4824c87232b23a982f5908d77cff04e91d3776137528a"
+    },
+    {
+      "path": "run/results.json",
+      "bytes": 33302,
+      "sha256": "cd43e923c4d935ed7864facbcd35e151237ab5b3e46821c10efa871e4201c464"
+    },
+    {
+      "path": "run/resume_fixture.json",
+      "bytes": 12938,
+      "sha256": "be1b906077ffc12b251ee947dd643b11d851b77a2099acb0463c8ba3bc9f48ad"
+    }
+  ],
+  "total_listed_bytes": 148763,
+  "manifest_excludes_itself": true,
+  "known_local_work_ticks": {
+    "bounded_experiment": 167112,
+    "author_focused_tests_two_invocations": 226,
+    "independent_review": 118,
+    "sum": 167456,
+    "scope": "Only the author/reviewer work recorded for this subtask; later reproductions require separate accounting."
+  },
+  "entrypoints": {
+    "test": "node --test embodied_forge_work/improvement/experiment.test.mjs",
+    "inspect": "run/results.json",
+    "reproduce_new_directory": "node embodied_forge_work/improvement/experiment.mjs NEW_EMPTY_OUTPUT_DIRECTORY"
+  },
+  "decision": "Candidate failed the predefined held-out mean-gain threshold. Accepted policy remains the existing baseline; productionPromoted is false. No further automatic search.",
+  "limitations": [
+    "Parameter search in a synthetic toy world, not recursive frontier-model improvement.",
+    "Held-out baseline left only 4.5667 mean seconds of headroom versus a 5-second acceptance threshold; threshold stayed unchanged.",
+    "All generation 2 variants tied the first winner.",
+    "No model/network/paid-service/hardware execution; actual local energy and total monetary cost unknown.",
+    "Last-world checkpoint is candidate evidence, not a promoted live state."
+  ]
+}

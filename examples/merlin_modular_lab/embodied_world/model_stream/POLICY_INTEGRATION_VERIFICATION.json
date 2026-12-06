@@ -1,0 +1,136 @@
+{
+  "schema": "merlin-model-stream-policy-integration-verification/1",
+  "verified_at_utc": "2026-12-06T04:11:10.241002+00:00",
+  "scope": "Offline exact-policy integration and mocked provider/auth boundaries; no live transfer qualification",
+  "tests": {
+    "command": "python -B -m unittest -v test_stream_to_drive.py test_policy_integration.py",
+    "passed": 23,
+    "failed": 0,
+    "protocol_tests_with_guard_patched": 16,
+    "independent_integration_tests_real_guard": 7,
+    "output": "POLICY_INTEGRATION_TEST_RESULTS.txt"
+  },
+  "public_notebook": {
+    "default_code_cells_executed_offline": 4,
+    "dry_run_default": true,
+    "estimated_external_usd_default": null,
+    "external_spend_cap_usd": 0,
+    "private_destination_embedded": false,
+    "exact_manifest_and_registry_bytes_match": true
+  },
+  "admission": {
+    "raw_manifest_sha256_required": true,
+    "raw_manifest_bound_to_transferred_entries": true,
+    "complete_approved_bytes_required": true,
+    "model_revision_license_pins_required": true,
+    "before_notebook_authentication": true,
+    "before_runner_provider_requests": true,
+    "no_callback_bypass": true,
+    "unknown_cost_refused": true,
+    "zero_estimate_is_declaration_only": true,
+    "provider_billing_enforced": false,
+    "actual_external_usd": null
+  },
+  "real_auth_performed": false,
+  "real_drive_hf_requests_performed": false,
+  "model_downloaded": false,
+  "inference_run": false,
+  "live_frontier_archive_completed": false,
+  "source_references": [
+    "https://developers.google.com/workspace/drive/api/guides/quotas",
+    "https://research.google.com/colaboratory/faq.html"
+  ],
+  "historical_receipts_unchanged": [
+    {
+      "path": "VERIFICATION.json",
+      "bytes": 442,
+      "sha256": "7516e9562bac112eb97d370b62ad3d682f237123db06546394d0f3924268c4c6"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW.json",
+      "bytes": 2595,
+      "sha256": "2d724ddad466fe626b687dc44c9e16c11014495f3d3f38d8803b488736eec0dd"
+    },
+    {
+      "path": "HANDOFF.json",
+      "bytes": 1968,
+      "sha256": "d71642ccf10376e4c7355dff5a91cfef6f6871a412b5daa396482190b7d477b4"
+    },
+    {
+      "path": "TEST_RESULTS.txt",
+      "bytes": 2377,
+      "sha256": "24cf265e82167360cac2287f3efa6e533b719cd3869aaf43ffef7951dcac177d"
+    }
+  ],
+  "files": [
+    {
+      "path": "stream_to_drive.py",
+      "bytes": 20178,
+      "sha256": "b6c785a42d6e9c39765d7abbbf5870c81465bed9a4e9f9850ac59c015580dbb1"
+    },
+    {
+      "path": "build_notebook.py",
+      "bytes": 8372,
+      "sha256": "8c536bfc9ea88b034a4c2ea272cb884cb3af4c8dee100f686bc5ada4bcff645c"
+    },
+    {
+      "path": "test_stream_to_drive.py",
+      "bytes": 12870,
+      "sha256": "06acb7a8d06c08c142102fa2304dc2d7131ff135c91a230ce0a6072129b89a6c"
+    },
+    {
+      "path": "test_policy_integration.py",
+      "bytes": 7397,
+      "sha256": "2a45fc936902a94c9917e920247818b19df1d4043b8216788ef9943417a44553"
+    },
+    {
+      "path": "Stream_DeepSeek_to_Drive.ipynb",
+      "bytes": 63169,
+      "sha256": "81b813424fef3d8f7de34b852882956eebdcb76df1972826075fa1fa4c616da2"
+    },
+    {
+      "path": "deepseek_manifest.json",
+      "bytes": 24881,
+      "sha256": "b671da3a7d7f7298b835c8a3d45b5138a8f34144d9ea450ba3b0a66ca954f3b2"
+    },
+    {
+      "path": "dry_run_plan.json",
+      "bytes": 682,
+      "sha256": "f66eb1cd453607d911e1606488a0ddf7ed058c0592af801d255969d4e4590ea3"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5388,
+      "sha256": "35af346ff96fc7c5f76b20083fec59337d4e51765389724cde65a1215d0756aa"
+    },
+    {
+      "path": "POLICY_INTEGRATION_TEST_RESULTS.txt",
+      "bytes": 3592,
+      "sha256": "55b5a4baf652a216b3b976e0bf73599a9a151202ae6f3c6e4fb14a4ffc4a1ea6"
+    },
+    {
+      "path": "../model_policy/policy.py",
+      "bytes": 1842,
+      "sha256": "0f2f520d4e590730aefd2929e6c441a54c723172b0d9b8d6ced6a62f1afb915f"
+    },
+    {
+      "path": "../model_policy/policy.json",
+      "bytes": 2284,
+      "sha256": "7c3b10c8f715141a0953566b54c27b0f5ffbfdd8ea1e1913da86b94c820c9987"
+    }
+  ],
+  "verification_wall_seconds": 0.249726,
+  "independent_review": {
+    "reviewer": "storage_research",
+    "mode": "read-only code review plus offline execution",
+    "status": "passed_no_scoped_blocker",
+    "tests_passed": 23,
+    "process_wall_seconds": 0.25155,
+    "saved_notebook_equals_fresh_builder": true,
+    "saved_default_code_cells_executed": 4,
+    "extra_probe": "cached-runner license mutation refused before provider calls",
+    "extra_probe_provider_calls": 0,
+    "source_unchanged": true,
+    "limitations": "No real authentication, Drive transfer, billing enforcement or full archive qualification."
+  }
+}

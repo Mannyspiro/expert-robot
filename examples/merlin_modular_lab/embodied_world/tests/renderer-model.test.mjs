@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {identity,multiply,compose,lookAt,perspective,transformPoint,parseGLB,nodeMatrices,sampleAnimation,createTerrainSampler} from '../web/render.mjs';
-import {parseModelProposal,observationPrompt} from '../web/model.mjs';
+import {parseModelProposal,observationPrompt,callMerlin} from '../web/model.mjs';
 import {createWorld,observe,ingestSensorSample} from '../core/world.mjs';
 const load=async name=>{const b=await readFile(new URL('../web/assets/'+name,import.meta.url));return parseGLB(b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength));};
 const near=(a,b,eps=1e-5)=>assert.ok(Math.abs(a-b)<eps,`${a} differs from ${b}`);
@@ -13,3 +13,4 @@ test('world ground sampler follows actual exported height vertices',async()=>{co
 test('corrupt and unsupported GLB containers are rejected',async()=>{assert.throws(()=>parseGLB(new ArrayBuffer(10)));const b=await readFile(new URL('../web/assets/Merlin_Avatar.glb',import.meta.url));const copy=b.buffer.slice(b.byteOffset,b.byteOffset+b.byteLength);new DataView(copy).setUint32(8,32,true);assert.throws(()=>parseGLB(copy),/complete/);});
 test('model proposals cannot become arbitrary commands or unbounded actions',()=>{assert.deepEqual(parseModelProposal('{"action":"charge","durationSeconds":10,"reason":"Battery is low."}'),{action:'charge',durationSeconds:10,reason:'Battery is low.'});for(const s of ['delete everything','{"action":"exec","durationSeconds":1,"reason":"x"}','{"action":"charge","durationSeconds":1000,"reason":"x"}','{"action":"charge","durationSeconds":0,"reason":"x"}'])assert.throws(()=>parseModelProposal(s));});
 test('simulated observations fit a bounded prompt; unverified physical samples are withheld',()=>{const s=createWorld();assert.ok(observationPrompt(observe(s)).length<6000);ingestSensorSample(s,{schema:'merlin-sensor-sample/1',source:'hardware_unverified',deviceId:'test-device',kind:'ambient_temperature',value:25,unit:'C',sequence:1});assert.throws(()=>observationPrompt(observe(s)),/External sensor/);assert.throws(()=>observationPrompt({source:'private'}));});
+test('unqualified model execution is rejected before any network request',async()=>{const original=globalThis.fetch;let calls=0;globalThis.fetch=async()=>{calls++;throw Error('network must not be reached');};try{await assert.rejects(callMerlin('merlin_chat_start',{message:'Synthetic test'}),/exact free-commercial model license/);assert.equal(calls,0);}finally{globalThis.fetch=original;}});

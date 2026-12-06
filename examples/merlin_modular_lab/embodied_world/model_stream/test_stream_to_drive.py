@@ -119,6 +119,13 @@ class Drive:
 
 
 class Tests(unittest.TestCase):
+    def setUp(self):
+        # These pre-existing tiny fixtures test transfer protocol only. Real guard
+        # integration is exercised independently in test_policy_integration.py.
+        self.admission = patch.object(Runner, "admit_live", return_value={"protocol_test_only": True})
+        self.admission.start()
+        self.addCleanup(self.admission.stop)
+
     def runner(self, mode=None, source_mode=None, data=b"public synthetic fixture"):
         drive, source = Drive(mode), Source(data, source_mode)
         return Runner(manifest(data), PARENT, drive=drive, source=source), drive, source

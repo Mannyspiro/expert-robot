@@ -10,13 +10,18 @@ const output=resolve(args.out??resolve(root,'dist'));
 const assets={};
 for(const [id,name] of [['world','Merlin_World_Forge.glb'],['avatar','Merlin_Avatar.glb']])assets[id]='data:model/gltf-binary;base64,'+(await readFile(resolve(root,'web/assets',name))).toString('base64');
 const records=[];
-for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin_Originals.html']]){
+const policy=JSON.parse(await readFile(resolve(root,'model_policy/policy.json'),'utf8'));
+const jsonData=value=>'data:application/json;base64,'+Buffer.from(typeof value==='string'?value:JSON.stringify(value,null,2)).toString('base64');
+const policyLinks={policy:jsonData(policy),manifests:{}};
+for(const model of policy.models)policyLinks.manifests[model.id]=jsonData(await readFile(resolve(root,'model_policy',model.archive_manifest),'utf8'));
+const inline=value=>JSON.stringify(value).replaceAll('<','\\u003c');
+for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin_Originals.html'],['models','Merlin_Models_and_Cost.html']]){
   let source=await readFile(resolve(root,folder,'app.mjs'),'utf8');
   if(folder==='replays'){
     const marker=/const assetURLs=Object\.freeze\(\{world:new URL\([^\n]+\}\);/;
     if(!marker.test(source))throw Error('Replay asset marker changed');
     source=source.replace(marker,'const assetURLs=Object.freeze('+JSON.stringify(assets)+');');
-  }else{
+  }else if(folder==='web'){
     const marker="const paths=[assetRoot+'Merlin_World_Forge.glb',assetRoot+'Merlin_Avatar.glb'];";
     if(!source.includes(marker))throw Error('World asset marker changed');
     source=source.replace(marker,'const paths='+JSON.stringify([assets.world,assets.avatar])+';');
@@ -28,9 +33,14 @@ for(const [folder,name] of [['web','Merlin_World_Forge.html'],['replays','Merlin
   const marker='<script type="module" src="./app.mjs"></script>';
   if(!html.includes(marker))throw Error('HTML script marker changed');
   html=html.replace(marker,'<script>'+script+'</script>');
-  if(folder==='web')html=html.replace('href="/workspace"','href="https://merlin-production.wilborn-asso-2808.chatgpt.site/workspace"').replace('href="/world-forge/replays"','href="Merlin_Originals.html"');
+  html=html.replaceAll('href="/workspace"','href="https://merlin-production.wilborn-asso-2808.chatgpt.site/workspace"')
+    .replaceAll('href="/world-forge/replays"','href="Merlin_Originals.html"')
+    .replaceAll('href="/world-forge/models"','href="Merlin_Models_and_Cost.html"')
+    .replaceAll('href="/world-forge"','href="Merlin_World_Forge.html"');
+  if(folder==='models')html=html.replace('<script type="application/json" id="model-policy-data"></script>','<script type="application/json" id="model-policy-data">'+inline(policy)+'</script>')
+    .replace('<script type="application/json" id="model-policy-links"></script>','<script type="application/json" id="model-policy-links">'+inline(policyLinks)+'</script>');
   await mkdir(output,{recursive:true});await writeFile(resolve(output,name),html);
-  records.push({file:name,size_bytes:Buffer.byteLength(html),embedded_original_assets:2,external_scripts:0});
+  records.push({file:name,size_bytes:Buffer.byteLength(html),embedded_original_assets:folder==='models'?0:2,external_scripts:0});
 }
 await writeFile(resolve(output,'standalone_build.json'),JSON.stringify({schema:'merlin-standalone-build/1',records},null,2)+'\n');
 console.log(JSON.stringify(records));

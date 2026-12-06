@@ -1,0 +1,12 @@
+✔ held-out gate rolls back actual parameters on missing gain, safety, task or checkpoint regressions (2.634305ms)
+✔ search cannot consume held-out rows; generation 2 is a deterministic bounded mutation (1.167963ms)
+✔ write-ahead reservation cannot reclaim interrupted work or exceed its fixed cap (0.512764ms)
+✔ actual unchanged core executes, counts replay work, resumes exact checkpoint and rejects corruption (32.547135ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 134.600511

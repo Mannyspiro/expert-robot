@@ -1,0 +1,19 @@
+{
+  "scope": "actual raw Drive document readback",
+  "verified_documents": [
+    {
+      "name": "README.md",
+      "bytes": 6236,
+      "sha256": "44adabae2153c3a7bb741b86fbffd48736bc95118831935fdfc4d3cc1854f2f5"
+    },
+    {
+      "name": "LICENSE",
+      "bytes": 11544,
+      "sha256": "5de36594c10839788a8c589443a8ef9d8b8d17c65a1b5807206ae037fc36c6bd"
+    }
+  ],
+  "all_match": true,
+  "total_document_bytes": 17780,
+  "pilot_weight_bytes_previously_verified": 639446688,
+  "complete_pilot_archive_bytes_verified": 639464468
+}
