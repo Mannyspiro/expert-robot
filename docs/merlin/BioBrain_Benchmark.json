@@ -1,0 +1,292 @@
+{
+  "schema": "merlin-biobrain-benchmark/1",
+  "scope": "local synthetic qualification only",
+  "seed": 20261205,
+  "python": "3.12.16",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "zlib_version": "1.3.2",
+  "production_deployment": false,
+  "drive_roundtrip_tested": false,
+  "titan_protection_tested": false,
+  "llm_inference_tested": false,
+  "biological_fidelity_claimed": false,
+  "method": "Matched exact episodes and metadata; serialized representation bytes include all indexes; canonical originals retained and accounted separately.",
+  "acceptance": {
+    "byte_exact_recovery": "all episodes",
+    "corrupt_pack": "must reject",
+    "working_set": "must remain <=16384 bytes",
+    "storage": "report advantages and regressions versus every baseline; no blanket compression win"
+  },
+  "cases": [
+    {
+      "case": "repeated_json",
+      "fixture_episodes": 128,
+      "unique_payloads": 16,
+      "logical_payload_bytes": 500144,
+      "representations": {
+        "raw_plus_complete_index_bytes": 548260,
+        "independent_compression_plus_complete_index_bytes": 77097,
+        "monolithic_zlib_entire_raw_representation_bytes": 6448,
+        "film_roll_complete_bytes": 36241,
+        "film_roll_index_and_envelope_bytes": 32600,
+        "film_roll_stored_frame_bytes": 3641,
+        "film_roll_vs_raw_total_ratio": 0.06610184948746944,
+        "film_roll_vs_independent_total_ratio": 0.4700701713425944,
+        "film_roll_vs_monolithic_total_ratio": 5.620502481389578
+      },
+      "actual_persisted_storage": {
+        "canonical_originals_retained_bytes": 62518,
+        "archive_bytes": 36241,
+        "sqlite_bytes": 90112,
+        "all_file_bytes": 188871,
+        "accounting_reconciles": true,
+        "filesystem_allocated_blocks_measured": false,
+        "encryption_overhead_bytes": 0,
+        "encryption_applied": false,
+        "net_local_disk_saving_claimed": false
+      },
+      "timing": {
+        "consolidate_with_registry_ms": 148.77175,
+        "peak_tracemalloc_python_bytes_during_consolidation": 363438,
+        "full_open_and_hash_ms": 0.592604,
+        "random_retrieval_p50_ms": 0.011863,
+        "random_retrieval_p95_ms": 0.013901,
+        "full_replay_ms": 1.763391,
+        "retrieval_observations": 128,
+        "cache_conditions": "local filesystem, warm OS cache; no cloud, no LRU for random-read measurement"
+      },
+      "io": {
+        "full_open_verification_bytes": 36241,
+        "random_reads_total_stored_frame_bytes": 29128,
+        "monolithic_has_independently_decodable_frames": false,
+        "monolithic_access_note": "Later byte ranges require sequential prefix decoding; a full-stream decode is not required for every range. Monolithic access latency was not benchmarked."
+      },
+      "checks": {
+        "all_episodes_byte_exact": true,
+        "reopen_and_replay_exact": true,
+        "corrupt_pack_rejected": true,
+        "working_set_within_budget": true
+      },
+      "artifact_ref": {
+        "schema": "merlin-artifact-ref/1",
+        "project_id": "biobrain-qualification",
+        "logical_path": "biobrain/rolls/0001.mbr",
+        "version": 1,
+        "sha256": "44b2abd71cabc056c3c0efe475d90cddfcc3355f92f47fdca03c5fba84121c13"
+      }
+    },
+    {
+      "case": "revised_json",
+      "fixture_episodes": 128,
+      "unique_payloads": 128,
+      "logical_payload_bytes": 501634,
+      "representations": {
+        "raw_plus_complete_index_bytes": 549946,
+        "independent_compression_plus_complete_index_bytes": 77803,
+        "monolithic_zlib_entire_raw_representation_bytes": 12331,
+        "film_roll_complete_bytes": 87830,
+        "film_roll_index_and_envelope_bytes": 58192,
+        "film_roll_stored_frame_bytes": 29638,
+        "film_roll_vs_raw_total_ratio": 0.15970658937422946,
+        "film_roll_vs_independent_total_ratio": 1.1288767785303908,
+        "film_roll_vs_monolithic_total_ratio": 7.122698888978996
+      },
+      "actual_persisted_storage": {
+        "canonical_originals_retained_bytes": 501634,
+        "archive_bytes": 87830,
+        "sqlite_bytes": 233472,
+        "all_file_bytes": 822936,
+        "accounting_reconciles": true,
+        "filesystem_allocated_blocks_measured": false,
+        "encryption_overhead_bytes": 0,
+        "encryption_applied": false,
+        "net_local_disk_saving_claimed": false
+      },
+      "timing": {
+        "consolidate_with_registry_ms": 548.203603,
+        "peak_tracemalloc_python_bytes_during_consolidation": 459075,
+        "full_open_and_hash_ms": 0.828621,
+        "random_retrieval_p50_ms": 0.012369,
+        "random_retrieval_p95_ms": 0.014452,
+        "full_replay_ms": 1.685584,
+        "retrieval_observations": 128,
+        "cache_conditions": "local filesystem, warm OS cache; no cloud, no LRU for random-read measurement"
+      },
+      "io": {
+        "full_open_verification_bytes": 87830,
+        "random_reads_total_stored_frame_bytes": 29638,
+        "monolithic_has_independently_decodable_frames": false,
+        "monolithic_access_note": "Later byte ranges require sequential prefix decoding; a full-stream decode is not required for every range. Monolithic access latency was not benchmarked."
+      },
+      "checks": {
+        "all_episodes_byte_exact": true,
+        "reopen_and_replay_exact": true,
+        "corrupt_pack_rejected": true,
+        "working_set_within_budget": true
+      },
+      "artifact_ref": {
+        "schema": "merlin-artifact-ref/1",
+        "project_id": "biobrain-qualification",
+        "logical_path": "biobrain/rolls/0001.mbr",
+        "version": 1,
+        "sha256": "fa3ff31a247267439d804251e1d9c82a8ef56751c3c0f5358d9e7d6e0ff51259"
+      }
+    },
+    {
+      "case": "incompressible_control",
+      "fixture_episodes": 64,
+      "unique_payloads": 64,
+      "logical_payload_bytes": 524288,
+      "representations": {
+        "raw_plus_complete_index_bytes": 544866,
+        "independent_compression_plus_complete_index_bytes": 544866,
+        "monolithic_zlib_entire_raw_representation_bytes": 529313,
+        "film_roll_complete_bytes": 549901,
+        "film_roll_index_and_envelope_bytes": 25613,
+        "film_roll_stored_frame_bytes": 524288,
+        "film_roll_vs_raw_total_ratio": 1.009240804161023,
+        "film_roll_vs_independent_total_ratio": 1.009240804161023,
+        "film_roll_vs_monolithic_total_ratio": 1.0388957006534887
+      },
+      "actual_persisted_storage": {
+        "canonical_originals_retained_bytes": 524288,
+        "archive_bytes": 549901,
+        "sqlite_bytes": 167936,
+        "all_file_bytes": 1242125,
+        "accounting_reconciles": true,
+        "filesystem_allocated_blocks_measured": false,
+        "encryption_overhead_bytes": 0,
+        "encryption_applied": false,
+        "net_local_disk_saving_claimed": false
+      },
+      "timing": {
+        "consolidate_with_registry_ms": 291.482455,
+        "peak_tracemalloc_python_bytes_during_consolidation": 1180667,
+        "full_open_and_hash_ms": 0.767398,
+        "random_retrieval_p50_ms": 0.014882,
+        "random_retrieval_p95_ms": 0.015583,
+        "full_replay_ms": 1.088442,
+        "retrieval_observations": 64,
+        "cache_conditions": "local filesystem, warm OS cache; no cloud, no LRU for random-read measurement"
+      },
+      "io": {
+        "full_open_verification_bytes": 549901,
+        "random_reads_total_stored_frame_bytes": 524288,
+        "monolithic_has_independently_decodable_frames": false,
+        "monolithic_access_note": "Later byte ranges require sequential prefix decoding; a full-stream decode is not required for every range. Monolithic access latency was not benchmarked."
+      },
+      "checks": {
+        "all_episodes_byte_exact": true,
+        "reopen_and_replay_exact": true,
+        "corrupt_pack_rejected": true,
+        "working_set_within_budget": true
+      },
+      "artifact_ref": {
+        "schema": "merlin-artifact-ref/1",
+        "project_id": "biobrain-qualification",
+        "logical_path": "biobrain/rolls/0001.mbr",
+        "version": 1,
+        "sha256": "5476c93465eccdf796503be8b3aa2dd3f22b8ea3a957aa70960d731baeb82446"
+      }
+    }
+  ],
+  "sparse_recall_experiment": {
+    "scope": "optional algorithmic motif, not a connectome simulation",
+    "motif_references": [
+      "https://doi.org/10.1126/science.aam9868",
+      "https://doi.org/10.1371/journal.pcbi.1004683"
+    ],
+    "projection_seed": 17,
+    "input_bins": 64,
+    "expanded_units": 256,
+    "fan_in": 6,
+    "active_units": 12,
+    "queries": 12,
+    "lexical_top1_correct": 12,
+    "sparse_top1_correct": 9,
+    "default_remains_lexical": true,
+    "decision": "no general quality gain established; retain as opt-in experiment",
+    "observations": [
+      {
+        "query": "flow",
+        "expected": "topic-00",
+        "lexical_top1": "topic-00",
+        "sparse_top1": "topic-00"
+      },
+      {
+        "query": "temperature",
+        "expected": "topic-01",
+        "lexical_top1": "topic-01",
+        "sparse_top1": "topic-01"
+      },
+      {
+        "query": "spectrum",
+        "expected": "topic-02",
+        "lexical_top1": "topic-02",
+        "sparse_top1": "topic-02"
+      },
+      {
+        "query": "vibration",
+        "expected": "topic-03",
+        "lexical_top1": "topic-03",
+        "sparse_top1": "topic-05"
+      },
+      {
+        "query": "nutrient",
+        "expected": "topic-04",
+        "lexical_top1": "topic-04",
+        "sparse_top1": "topic-04"
+      },
+      {
+        "query": "speed",
+        "expected": "topic-05",
+        "lexical_top1": "topic-05",
+        "sparse_top1": "topic-11"
+      },
+      {
+        "query": "valve",
+        "expected": "topic-06",
+        "lexical_top1": "topic-06",
+        "sparse_top1": "topic-06"
+      },
+      {
+        "query": "voltage",
+        "expected": "topic-07",
+        "lexical_top1": "topic-07",
+        "sparse_top1": "topic-05"
+      },
+      {
+        "query": "reaction",
+        "expected": "topic-08",
+        "lexical_top1": "topic-08",
+        "sparse_top1": "topic-08"
+      },
+      {
+        "query": "field",
+        "expected": "topic-09",
+        "lexical_top1": "topic-09",
+        "sparse_top1": "topic-09"
+      },
+      {
+        "query": "mass",
+        "expected": "topic-10",
+        "lexical_top1": "topic-10",
+        "sparse_top1": "topic-10"
+      },
+      {
+        "query": "energy",
+        "expected": "topic-11",
+        "lexical_top1": "topic-11",
+        "sparse_top1": "topic-11"
+      }
+    ],
+    "limits": "Small synthetic exact-label queries; not semantic recall, unseen workloads, ant navigation, or full fly wiring."
+  },
+  "limits": [
+    "Small deterministic fixtures are not a model-weight or real-workload benchmark.",
+    "Monolithic compression can be substantially smaller but lacks independent frame access.",
+    "No authenticated/encrypted envelope, network behavior, or 4-TB-scale performance measured.",
+    "Timings are one local run with warm filesystem cache, not latency guarantees.",
+    "Originals and archive coexist; deduplication in archive is not net local disk reclamation."
+  ]
+}
