@@ -1,0 +1,286 @@
+{
+  "schema": "merlin-avatar-evidence/1",
+  "blender_version": "4.3.2",
+  "recipe": {
+    "schema": "merlin-avatar-recipe/1",
+    "revision": "1.0.0",
+    "identity": "Merlin Scout",
+    "target_height_m": 1.6,
+    "triangle_budget": 20000,
+    "units": {
+      "length": "m",
+      "time": "s",
+      "angles": "rad"
+    },
+    "coordinates": {
+      "blender_up": "+Z",
+      "blender_front": "-Y",
+      "glb_up": "+Y",
+      "glb_front": "+Z",
+      "origin": "Ground between the neutral feet"
+    },
+    "selected_look": "sage_ceramic",
+    "looks": {
+      "deep_metal": {
+        "body_color": [
+          0.025,
+          0.13,
+          0.105
+        ],
+        "body_metallic": 0.75,
+        "body_roughness": 0.3,
+        "hood_color": [
+          0.018,
+          0.09,
+          0.075
+        ]
+      },
+      "sage_ceramic": {
+        "body_color": [
+          0.1,
+          0.34,
+          0.27
+        ],
+        "body_metallic": 0.28,
+        "body_roughness": 0.32,
+        "hood_color": [
+          0.035,
+          0.19,
+          0.15
+        ]
+      }
+    },
+    "render": {
+      "engine": "CYCLES",
+      "device": "CPU",
+      "threads": 4,
+      "samples": 64,
+      "denoising": false,
+      "width": 640,
+      "height": 640
+    },
+    "animation": {
+      "fps": 24,
+      "walk_frames": 24,
+      "wave_frames": 48,
+      "root_motion": false
+    },
+    "scope": "Original player-avatar geometry and authored kinematic animation. No real-person likeness, feelings, autonomous behavior, physics simulation or hardware functionality is claimed."
+  },
+  "generation_and_animation_seconds": 0.6478188010005397,
+  "neutral_bounds_metres_blender": {
+    "min": [
+      -0.3883068859577179,
+      -0.32199999690055847,
+      1.862645149230957e-09
+    ],
+    "max": [
+      0.3883068859577179,
+      0.32199999690055847,
+      1.600000023841858
+    ]
+  },
+  "sampled_clip_bounds_metres_blender": {
+    "Walk": {
+      "min": [
+        -0.3883923292160034,
+        -0.3361591398715973,
+        -2.537854015827179e-08
+      ],
+      "max": [
+        0.3883923292160034,
+        0.3361591398715973,
+        1.6010671854019165
+      ]
+    },
+    "Wave": {
+      "min": [
+        -0.3890663683414459,
+        -0.3330704867839813,
+        1.862645149230957e-09
+      ],
+      "max": [
+        0.8223574161529541,
+        0.3525109887123108,
+        1.600000023841858
+      ]
+    }
+  },
+  "mesh_objects": 63,
+  "mesh_vertices": 6148,
+  "instantiated_triangles": 12066,
+  "neutral_geometry_sha256": "f07b32f7271fdcdffee91224d8cca48021ed389606c1566fc440d7e19462ab17",
+  "root_name": "MerlinAvatar",
+  "rigid_pivot_nodes": [
+    "Pelvis",
+    "Torso",
+    "Head",
+    "UpperArm_L",
+    "LowerArm_L",
+    "Hand_L",
+    "Thigh_L",
+    "Shin_L",
+    "Foot_L",
+    "UpperArm_R",
+    "LowerArm_R",
+    "Hand_R",
+    "Thigh_R",
+    "Shin_R",
+    "Foot_R"
+  ],
+  "hierarchy": {
+    "MerlinAvatar": null,
+    "Pelvis": "MerlinAvatar",
+    "Torso": "Pelvis",
+    "Head": "Torso",
+    "UpperArm_L": "Torso",
+    "LowerArm_L": "UpperArm_L",
+    "Hand_L": "LowerArm_L",
+    "Thigh_L": "Pelvis",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "UpperArm_R": "Torso",
+    "LowerArm_R": "UpperArm_R",
+    "Hand_R": "LowerArm_R",
+    "Thigh_R": "Pelvis",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R",
+    "Torso_CeramicShell": "Torso",
+    "Torso_FrontPlate": "Torso",
+    "Pelvis_Armor": "Pelvis",
+    "Belt_Bronze": "Torso",
+    "Belt_CenterClasp": "Torso",
+    "Neck_Coupling": "Torso",
+    "Shoulder_Mantle": "Torso",
+    "Mantle_BronzeEdge": "Torso",
+    "Rigid_BackMantle": "Torso",
+    "Core_BronzeSocket": "Torso",
+    "Core_MintCrystal": "Torso",
+    "Chest_Channel_-1": "Torso",
+    "Chest_Channel_1": "Torso",
+    "Head_CeramicCase": "Head",
+    "Visor_BronzeFrame": "Head",
+    "Visor_DarkInset": "Head",
+    "Eye_L": "Head",
+    "Temple_Hinge_L": "Head",
+    "Eye_R": "Head",
+    "Temple_Hinge_R": "Head",
+    "Visor_CenterMark": "Head",
+    "Hat_Brim": "Head",
+    "Hat_BronzeBand": "Head",
+    "Hat_BentCrown": "Head",
+    "Hat_BronzeDiamond": "Head",
+    "Shoulder_Joint_L": "UpperArm_L",
+    "UpperArm_Shell_L": "UpperArm_L",
+    "Elbow_Joint_L": "LowerArm_L",
+    "Forearm_Shell_L": "LowerArm_L",
+    "Wrist_Cuff_L": "LowerArm_L",
+    "Palm_L": "Hand_L",
+    "Finger_L_0": "Hand_L",
+    "Finger_L_1": "Hand_L",
+    "Finger_L_2": "Hand_L",
+    "Thumb_L": "Hand_L",
+    "Hip_Joint_L": "Thigh_L",
+    "Thigh_Shell_L": "Thigh_L",
+    "Knee_Joint_L": "Shin_L",
+    "Knee_Plate_L": "Shin_L",
+    "Shin_Shell_L": "Shin_L",
+    "Ankle_Joint_L": "Foot_L",
+    "Boot_Sole_L": "Foot_L",
+    "Boot_Upper_L": "Foot_L",
+    "Boot_ToeCap_L": "Foot_L",
+    "Shoulder_Joint_R": "UpperArm_R",
+    "UpperArm_Shell_R": "UpperArm_R",
+    "Elbow_Joint_R": "LowerArm_R",
+    "Forearm_Shell_R": "LowerArm_R",
+    "Wrist_Cuff_R": "LowerArm_R",
+    "Palm_R": "Hand_R",
+    "Finger_R_0": "Hand_R",
+    "Finger_R_1": "Hand_R",
+    "Finger_R_2": "Hand_R",
+    "Thumb_R": "Hand_R",
+    "Hip_Joint_R": "Thigh_R",
+    "Thigh_Shell_R": "Thigh_R",
+    "Knee_Joint_R": "Shin_R",
+    "Knee_Plate_R": "Shin_R",
+    "Shin_Shell_R": "Shin_R",
+    "Ankle_Joint_R": "Foot_R",
+    "Boot_Sole_R": "Foot_R",
+    "Boot_Upper_R": "Foot_R",
+    "Boot_ToeCap_R": "Foot_R"
+  },
+  "physics_solver_run": false,
+  "skinning_used": false,
+  "external_assets": [],
+  "renders": [
+    {
+      "file": "Look_A_Deep_Metal.png",
+      "look": "deep_metal",
+      "clip": null,
+      "frame": 0,
+      "seconds": 5.608329396000045
+    },
+    {
+      "file": "Merlin_Avatar_Preview.png",
+      "look": "sage_ceramic",
+      "clip": null,
+      "frame": 0,
+      "seconds": 5.437827768999341
+    },
+    {
+      "file": "Merlin_Avatar_Walk_Pose.png",
+      "look": "sage_ceramic",
+      "clip": "Walk",
+      "frame": 6,
+      "seconds": 5.514956388999963
+    },
+    {
+      "file": "Merlin_Avatar_Wave_Pose.png",
+      "look": "sage_ceramic",
+      "clip": "Wave",
+      "frame": 24,
+      "seconds": 5.398728920000394
+    }
+  ],
+  "files": {
+    "build_avatar.py": {
+      "bytes": 22247,
+      "sha256": "7afeb00271231284beaa1ba9784819daedfeabc97711c45b4efa623793c93e61"
+    },
+    "avatar_recipe.json": {
+      "bytes": 1086,
+      "sha256": "8b73e00318666bf8e4b6cbb04b3cfc33851d2937f68b9af668a5416ddca1926e"
+    },
+    "scene_brief.json": {
+      "bytes": 3126,
+      "sha256": "74dd7b7ef2b6ee19583458c461a501a20567ece4d78ede9cd2aaf7a975c62849"
+    },
+    "Merlin_Avatar.blend": {
+      "bytes": 2160672,
+      "sha256": "1bc3ee5e0a1627584bb2e174fbc2a3cbfea1296300c7d81bb80c487b35b0a0ea"
+    },
+    "Merlin_Avatar.glb": {
+      "bytes": 535736,
+      "sha256": "0f5b6dfb04bf4be2eae44794e3ed477152162960e238963c94eb5ee58f42ecc8"
+    },
+    "Look_A_Deep_Metal.png": {
+      "bytes": 515148,
+      "sha256": "70b8fd6484808bd1fbde056b3fda67451e444c75859e95ff361d27a153d59c4b"
+    },
+    "Merlin_Avatar_Preview.png": {
+      "bytes": 525626,
+      "sha256": "947bd1ea345e146069f47bfea842ba56f829c35a5c3ba78f533463b16d2ff11a"
+    },
+    "Merlin_Avatar_Walk_Pose.png": {
+      "bytes": 529826,
+      "sha256": "9658733c31192b93ab6e166dc38c76cf5dddf2e24b8c4e59124be44fdaf4d59f"
+    },
+    "Merlin_Avatar_Wave_Pose.png": {
+      "bytes": 527037,
+      "sha256": "5478adae8289fba2e0fb6a41c91ebc0230540e7699ef9ff3653ca442da922737"
+    }
+  },
+  "save_seconds": 0.0065545309998924495,
+  "export_seconds": 0.5883517710008164,
+  "total_inside_generator_seconds": 23.22962546600047
+}

@@ -1,0 +1,44 @@
+{
+  "schema": "merlin-replay-review/1",
+  "scope": "One bounded, independent read-only inspection of authored replay recipe ordering, seek reconstruction and evidence accumulation.",
+  "reviewer": "biobrain_core collaborative agent",
+  "reviewedFiles": [
+    {
+      "path": "replays/runner.mjs",
+      "bytes": 13409,
+      "sha256": "183536500fbd2b024f32eb75e0d7453211f602d1c36cd25154d033a0ba36b3f1"
+    },
+    {
+      "path": "replays/episodes.mjs",
+      "bytes": 3670,
+      "sha256": "e271a6a087069006677be940ee54b371837a3851cae857221c476d26a9cb60fe"
+    }
+  ],
+  "concreteBlockers": [],
+  "findings": [
+    "Command-at-n ordering matches the declared n-to-n+1 step convention.",
+    "Backward seek clears and reconstructs derived state; forward seek uses the same fixed core steps.",
+    "Observed samples, events and checks accumulate only through the current replay cursor.",
+    "The no-work claim is restricted to zero delivered aggregate load power."
+  ],
+  "limitations": "This was code inspection, not an additional test run, browser test, animation review or physical qualification.",
+  "executionEvidence": {
+    "path": "replays/TEST_RESULTS.tap",
+    "bytes": 3429,
+    "sha256": "e87766310c9987893f524b5e419343f99f6f0605d5a49f1519a42dc2ba6708d6"
+  },
+  "executionSummary": {
+    "tests": 14,
+    "passed": 14,
+    "failed": 0,
+    "command": "node --test --test-reporter=tap replays/replay.test.mjs"
+  },
+  "staticDOMCheck": {
+    "literalReferences": 41,
+    "uniqueHTMLIds": 47,
+    "missingReferences": 0,
+    "duplicateIds": 0,
+    "scope": "Static HTML/app ID consistency only."
+  },
+  "browserAcceptance": "Owned by the parent product; no browser interaction performed by this subtask."
+}

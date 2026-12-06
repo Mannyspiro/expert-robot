@@ -1,0 +1,15 @@
+{
+  "schema":"merlin-capability-evidence-supplement/1",
+  "parent_catalog_sha256":"19e1cccb4c933d57660d7eb7d8db8bfb8ca3a69961db1019d4bdd5627fd175d1",
+  "scope":"Scoped supporting evidence for existing planning IDs; this supplement does not promote a whole catalog capability, install a provider, or change rankings.",
+  "production_qualified":false,
+  "enabled_by_supplement":false,
+  "entries":[
+    {"id":"geometry.interchange.gltf_roundtrip","evidence":["avatar_source/glb_validation.json","avatar_source/godot_import_check.json","tests/renderer-model.test.mjs"],"result":"Original rigid avatar exported and imported with dimensions, named pivots and two animation clips checked."},
+    {"id":"worlds.spatial_rules.grounded_walk","evidence":["core/world.test.mjs","tests/renderer-model.test.mjs","evidence/browser_review.json"],"result":"Scoped horizontal collision plus terrain/platform/paver foot-height proxies; not a complete physics controller."},
+    {"id":"systems.resource_contracts.power_allocation","evidence":["core/world.test.mjs","core/demo_results.json"],"result":"Toy electrical allocation conserves sources, storage, loads and losses; assumptions are explicit."},
+    {"id":"simulation.thermal.lumped_heat","evidence":["core/world.mjs","core/world.test.mjs"],"result":"Declared lumped body-temperature model and baseline controller; no physical calibration."},
+    {"id":"execution.checkpoints.external_run_binding","evidence":["web/app.mjs","web/model.mjs"],"result":"One exact model run ID is retained with bounded polling; live text completion remains unverified."},
+    {"id":"worlds.playtesting.checkpoint_seek","evidence":["core/world.test.mjs","evidence/browser_review.json","forge/VERIFICATION.json"],"result":"Checkpoint export/restore and resumed construction checked; no general input-trace seeking claim."}
+  ]
+}

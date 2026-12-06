@@ -1,0 +1,136 @@
+TAP version 13
+# Subtest: factories reject unsupported content and invalid scenario inputs
+ok 1 - factories reject unsupported content and invalid scenario inputs
+  ---
+  duration_ms: 4.254591
+  type: 'test'
+  ...
+# Subtest: movement normalizes diagonals and records user control
+ok 2 - movement normalizes diagonals and records user control
+  ---
+  duration_ms: 2.837983
+  type: 'test'
+  ...
+# Subtest: circle collisions and world bounds prevent crossing and report contacts
+ok 3 - circle collisions and world bounds prevent crossing and report contacts
+  ---
+  duration_ms: 1.98799
+  type: 'test'
+  ...
+# Subtest: invalid steps reject before changing the state
+ok 4 - invalid steps reject before changing the state
+  ---
+  duration_ms: 1.249035
+  type: 'test'
+  ...
+# Subtest: no source and no initial reserve means no power, motion, or project work
+ok 5 - no source and no initial reserve means no power, motion, or project work
+  ---
+  duration_ms: 7.865551
+  type: 'test'
+  ...
+# Subtest: wireless transfer debits the station, records losses, and obeys its ceiling
+ok 6 - wireless transfer debits the station, records losses, and obeys its ceiling
+  ---
+  duration_ms: 0.385092
+  type: 'test'
+  ...
+# Subtest: full stores spill energy honestly and cannot overcharge
+ok 7 - full stores spill energy honestly and cannot overcharge
+  ---
+  duration_ms: 8.859141
+  type: 'test'
+  ...
+# Subtest: temperature has inertia and shade affects heat without creating electrical energy
+ok 8 - temperature has inertia and shade affects heat without creating electrical energy
+  ---
+  duration_ms: 0.998787
+  type: 'test'
+  ...
+# Subtest: homeostasis chooses charge, shade, and rest from declared state
+ok 9 - homeostasis chooses charge, shade, and rest from declared state
+  ---
+  duration_ms: 2.606063
+  type: 'test'
+  ...
+# Subtest: manual and model actions have distinct provenance and cannot inject energy
+ok 10 - manual and model actions have distinct provenance and cannot inject energy
+  ---
+  duration_ms: 1.342015
+  type: 'test'
+  ...
+# Subtest: model overrides expire in simulated time and pause does not consume the lease
+ok 11 - model overrides expire in simulated time and pause does not consume the lease
+  ---
+  duration_ms: 3.359971
+  type: 'test'
+  ...
+# Subtest: sensor ingestion is bounded, range-checked observation only
+ok 12 - sensor ingestion is bounded, range-checked observation only
+  ---
+  duration_ms: 3.099577
+  type: 'test'
+  ...
+# Subtest: bots travel, survey three sites, build three stages, and verify one idempotent artifact
+ok 13 - bots travel, survey three sites, build three stages, and verify one idempotent artifact
+  ---
+  duration_ms: 22.198573
+  type: 'test'
+  ...
+# Subtest: constructed panel contributes only after verification and according to current sunlight
+ok 14 - constructed panel contributes only after verification and according to current sunlight
+  ---
+  duration_ms: 13.297017
+  type: 'test'
+  ...
+# Subtest: paused project keeps its exact work and energy, then resumes
+ok 15 - paused project keeps its exact work and energy, then resumes
+  ---
+  duration_ms: 11.42979
+  type: 'test'
+  ...
+# Subtest: mid-project checkpoint resumes to byte-identical output
+ok 16 - mid-project checkpoint resumes to byte-identical output
+  ---
+  duration_ms: 38.660166
+  type: 'test'
+  ...
+# Subtest: checksum mismatch, oversized payload, and rehashed invalid provenance fail import
+ok 17 - checksum mismatch, oversized payload, and rehashed invalid provenance fail import
+  ---
+  duration_ms: 6.380149
+  type: 'test'
+  ...
+# Subtest: rehashed orphan active module cannot create a solar source
+ok 18 - rehashed orphan active module cannot create a solar source
+  ---
+  duration_ms: 1.003214
+  type: 'test'
+  ...
+# Subtest: checkpoint rejects enlarged pad, negative flow, and nonnumeric solar area
+ok 19 - checkpoint rejects enlarged pad, negative flow, and nonnumeric solar area
+  ---
+  duration_ms: 4.635246
+  type: 'test'
+  ...
+# Subtest: build and verify checkpoints require their reciprocal construction
+ok 20 - build and verify checkpoints require their reciprocal construction
+  ---
+  duration_ms: 14.616531
+  type: 'test'
+  ...
+# Subtest: bounded event ring preserves validated monotonic identities and source labels
+ok 21 - bounded event ring preserves validated monotonic identities and source labels
+  ---
+  duration_ms: 3.877993
+  type: 'test'
+  ...
+1..21
+# tests 21
+# suites 0
+# pass 21
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 259.28059

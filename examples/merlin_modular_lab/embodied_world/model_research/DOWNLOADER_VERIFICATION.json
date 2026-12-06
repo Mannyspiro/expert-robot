@@ -1,0 +1,76 @@
+{
+  "schema": "merlin-archive-runner-verification/1",
+  "unit_tests_passed": 15,
+  "unit_test_exit_code": 0,
+  "unit_tests_wall_seconds": 0.13156523799989372,
+  "notebook_default_cells_executed": 4,
+  "notebook_default_wall_seconds": 0.020325039999988803,
+  "notebook_network_calls": 0,
+  "notebook_authentication_requested": false,
+  "notebook_destination_created": false,
+  "notebook_low_space_branch": "rejected before Google import at synthetic 18GB free",
+  "minimum_reported_local_free_bytes": 112275344880,
+  "full_drive_transfer_status": "not_run",
+  "frontier_weight_bytes_downloaded": 0,
+  "inference_run": false,
+  "publisher_code_executed": false,
+  "independent_filesystem_review_status": "not_completed; no independent approval claimed",
+  "validation_scope": "15 synthetic HTTP/filesystem tests, default notebook dry-run and low-space-before-auth check; no mounted Drive qualification",
+  "files": [
+    {
+      "path": "download_archive.py",
+      "size_bytes": 19267,
+      "sha256": "4b9f6c0f4806b47eeea6ef5114d5c367d22f6c0a8c20cf0dc5a079b150700401"
+    },
+    {
+      "path": "test_download_archive.py",
+      "size_bytes": 9617,
+      "sha256": "61e1b2ee7fe3fd2d0580a39a3e4fbfc1a177981fff2d4bb1f8f989731849a339"
+    },
+    {
+      "path": "Download_DeepSeek_Archive.ipynb",
+      "size_bytes": 64926,
+      "sha256": "ae256298e6401c429d70692224dd1834e54664afa76b3a83ea5538892369df6c"
+    },
+    {
+      "path": "deepseek_archive_manifest.json",
+      "size_bytes": 24881,
+      "sha256": "b671da3a7d7f7298b835c8a3d45b5138a8f34144d9ea450ba3b0a66ca954f3b2"
+    },
+    {
+      "path": "DEEPSEEK_MANIFEST_CHECK.json",
+      "size_bytes": 523,
+      "sha256": "5b3a836c1f332eb0280f98fddfb5f4afd3da9ee55ff77d25ccf78ff57cd8e629"
+    },
+    {
+      "path": "DOWNLOAD_ARCHIVE_README.md",
+      "size_bytes": 8326,
+      "sha256": "34d25ae55a6acbdec69d0b59133308aed30db7755de899e35c41cebe413f8d9a"
+    },
+    {
+      "path": "ARCHIVE_RUNNER_LICENSE.txt",
+      "size_bytes": 1076,
+      "sha256": "4aedd7dc7f637773fa04a6ae1e298d6cf26bedf913276866ada9ed14c9a71c72"
+    },
+    {
+      "path": "MODEL_RESEARCH.md",
+      "size_bytes": 13820,
+      "sha256": "06702a1521c8af5751b6b6d1d3868b2b26c4f62011029b9dcaab34a5b9d667dd"
+    },
+    {
+      "path": "frontier_catalog.json",
+      "size_bytes": 10122,
+      "sha256": "d6d9275f66de119ca05467cd5f0f655df877c2a534c9d9c025e2aee2dc318517"
+    },
+    {
+      "path": "DOWNLOADER_TEST_RESULTS.txt",
+      "size_bytes": 2522,
+      "sha256": "cb76a6156d6d9a14eda55576161b5759d05ba6d86056fccb10b65a6985c9b2ba"
+    },
+    {
+      "path": "NOTEBOOK_DRY_RUN.txt",
+      "size_bytes": 1027,
+      "sha256": "7ae8293e5bae02bb69dbc98a38f96a2b0a15aeca4d01ec705f25946d882d52da"
+    }
+  ]
+}

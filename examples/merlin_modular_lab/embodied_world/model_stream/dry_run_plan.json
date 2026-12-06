@@ -1,0 +1,13 @@
+{
+  "dry_run": true,
+  "model": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "folder_id": "YOUR_DRIVE_FOLDER_ID",
+  "file_count": 55,
+  "total_bytes": 510310573012,
+  "payload_buffer_bytes": 8388608,
+  "local_weight_spool_bytes": 0,
+  "resume": "active-kernel byte offsets; after kernel loss verified completed files skip, incomplete files restart in place",
+  "archive_only": true,
+  "inference_run": false
+}

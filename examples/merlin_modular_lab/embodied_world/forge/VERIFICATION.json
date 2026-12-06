@@ -1,0 +1,87 @@
+{
+  "schema": "merlin-local-forge-validation/1",
+  "scope": "synthetic software only; canonical Forge import and bounded world import rejection",
+  "runtimes": {
+    "python": "3.12.16",
+    "node": "v24.22.3"
+  },
+  "test_command": "python -B -m unittest discover -s forge -p test_import_checkpoint.py -v",
+  "test_exit_code": 0,
+  "tests_run": 13,
+  "test_wall_seconds": 1.0867202079998606,
+  "independent_rehashed_import_probes": [
+    {
+      "name": "orphan_active_solar_module",
+      "rejected": true,
+      "reason": "orphan construction has no project"
+    },
+    {
+      "name": "oversized_charging_pad",
+      "rejected": true,
+      "reason": "fixed pad radius changed"
+    },
+    {
+      "name": "negative_wireless_flow",
+      "rejected": true,
+      "reason": "wirelessDeliveredW must be finite in [0, 10000]"
+    },
+    {
+      "name": "build_missing_construction",
+      "rejected": true,
+      "reason": "project phase requires its construction"
+    },
+    {
+      "name": "string_solar_area",
+      "rejected": true,
+      "reason": "total solar area must be finite in [0, 10]"
+    },
+    {
+      "name": "missing_solar_area",
+      "rejected": true,
+      "reason": "total solar area must be finite in [0, 10]"
+    }
+  ],
+  "review_wall_seconds": 0.07381855499988887,
+  "files": [
+    {
+      "path": "forge/import_checkpoint.py",
+      "bytes": 20514,
+      "sha256": "3434732f7fbe1c04a76f26d79978333b427ac5a55f7e9310093da8bfaaedc513"
+    },
+    {
+      "path": "forge/validate_checkpoint.mjs",
+      "bytes": 939,
+      "sha256": "94aef78adfbfe2902c13bf2dade423296eb14af6dca3b81324a433a4c8436f44"
+    },
+    {
+      "path": "forge/test_import_checkpoint.py",
+      "bytes": 10327,
+      "sha256": "2d602723526143e701d77f55b22ed465363b87bff17122d6dd1b7e5d62a8d277"
+    },
+    {
+      "path": "forge/README.md",
+      "bytes": 6946,
+      "sha256": "5220947e6b9b37010abc077e048fd54d075286e7ed18b8ae696b4c6b04da5203"
+    },
+    {
+      "path": "core/world.mjs",
+      "bytes": 51905,
+      "sha256": "c1c84f562bead6d60cc8886732cb8028e5845dc3252b5c0bdbd9a28ca8a83927"
+    },
+    {
+      "path": "canonical-repository/python/merlin/virtual_repository.py",
+      "bytes": 67831,
+      "sha256": "d664e392a81ad7b50b73acc4f29cc74987f97f532efe45ca6f93ff5efebe1b53"
+    }
+  ],
+  "production_calls": 0,
+  "network_calls": 0,
+  "production_executor_connected": false,
+  "cace_verified": false,
+  "hardware_validated": false,
+  "limitations": [
+    "Integrity and cross-field consistency are not authentication of simulation history.",
+    "No deployment, production worker, biological or hardware qualification.",
+    "Tests use temporary importer-owned SQLite databases and synthetic Node-generated checkpoints."
+  ]
+}

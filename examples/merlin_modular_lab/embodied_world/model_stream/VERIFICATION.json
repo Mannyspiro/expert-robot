@@ -1,0 +1,12 @@
+{
+  "schema": "merlin-model-stream-verification/1",
+  "tests_passed": 16,
+  "tests_failed": 0,
+  "offline_notebook_cells_executed": true,
+  "notebook_default_dry_run": true,
+  "private_destination_embedded": false,
+  "drive_auth_or_calls_performed": false,
+  "live_frontier_archive_completed": false,
+  "source_probe": "source_probe.json",
+  "scope": "mock protocol tests plus bounded public source probes; no Drive or OAuth qualification"
+}

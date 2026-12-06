@@ -1,0 +1,9 @@
+{
+  "content_class": "synthetic",
+  "contract": "0.1",
+  "execution": "none",
+  "fixture": "One immutable public test payload shared by three profile declarations. This is not an LLM, bootable image or operating system.",
+  "model_weights": false,
+  "schema": "merlin-shared-base-fixture/0.1",
+  "source": "synthetic_fixture"
+}

@@ -1,0 +1,143 @@
+{
+  "schema": "merlin-avatar-glb-check/1",
+  "checks_passed": true,
+  "file": "Merlin_Avatar.glb",
+  "sha256": "0f5b6dfb04bf4be2eae44794e3ed477152162960e238963c94eb5ee58f42ecc8",
+  "bytes": 535736,
+  "node_count": 79,
+  "mesh_nodes": 63,
+  "instantiated_triangles": 12066,
+  "skins": 0,
+  "external_resources": false,
+  "studio_excluded": true,
+  "root_name": "MerlinAvatar",
+  "pivot_parent_map": {
+    "MerlinAvatar": null,
+    "Pelvis": "MerlinAvatar",
+    "Torso": "Pelvis",
+    "Head": "Torso",
+    "UpperArm_L": "Torso",
+    "LowerArm_L": "UpperArm_L",
+    "Hand_L": "LowerArm_L",
+    "Thigh_L": "Pelvis",
+    "Shin_L": "Thigh_L",
+    "Foot_L": "Shin_L",
+    "UpperArm_R": "Torso",
+    "LowerArm_R": "UpperArm_R",
+    "Hand_R": "LowerArm_R",
+    "Thigh_R": "Pelvis",
+    "Shin_R": "Thigh_R",
+    "Foot_R": "Shin_R"
+  },
+  "neutral_actual_vertex_bounds_y_up_metres": {
+    "min": [
+      -0.38489523920954527,
+      1.862645149230957e-09,
+      -0.32199999690055847
+    ],
+    "max": [
+      0.38489523920954527,
+      1.600000023841858,
+      0.32199999690055847
+    ]
+  },
+  "neutral_actual_vertex_bounds_blender_metres": {
+    "min": [
+      -0.38489523920954527,
+      -0.32199999690055847,
+      1.862645149230957e-09
+    ],
+    "max": [
+      0.38489523920954527,
+      0.32199999690055847,
+      1.600000023841858
+    ]
+  },
+  "height_metres": 1.6000000219792128,
+  "animations": {
+    "Walk": {
+      "duration_seconds": 1.0,
+      "channels": 13,
+      "animated_nodes": [
+        "Foot_L",
+        "Foot_R",
+        "Head",
+        "LowerArm_L",
+        "LowerArm_R",
+        "Pelvis",
+        "Shin_L",
+        "Shin_R",
+        "Thigh_L",
+        "Thigh_R",
+        "Torso",
+        "UpperArm_L",
+        "UpperArm_R"
+      ],
+      "nonconstant_nodes": [
+        "Foot_L",
+        "Foot_R",
+        "Head",
+        "LowerArm_L",
+        "LowerArm_R",
+        "Pelvis",
+        "Shin_L",
+        "Shin_R",
+        "Thigh_L",
+        "Thigh_R",
+        "Torso",
+        "UpperArm_L",
+        "UpperArm_R"
+      ],
+      "root_motion": false,
+      "endpoint_transform_max_difference": 1.8320439609809114e-09,
+      "sampled_bounds_y_up_metres": {
+        "min": [
+          -0.38489523920954527,
+          1.862645149230957e-09,
+          -0.32199999690055847
+        ],
+        "max": [
+          0.38489523920954527,
+          1.6010671853701126,
+          0.32199999690055847
+        ]
+      }
+    },
+    "Wave": {
+      "duration_seconds": 2.0,
+      "channels": 5,
+      "animated_nodes": [
+        "Hand_R",
+        "Head",
+        "LowerArm_R",
+        "Torso",
+        "UpperArm_R"
+      ],
+      "nonconstant_nodes": [
+        "Hand_R",
+        "Head",
+        "LowerArm_R",
+        "Torso",
+        "UpperArm_R"
+      ],
+      "root_motion": false,
+      "endpoint_transform_max_difference": 0,
+      "sampled_bounds_y_up_metres": {
+        "min": [
+          -0.385236897046422,
+          1.862645149230957e-09,
+          -0.32199999690055847
+        ],
+        "max": [
+          0.8178965402479195,
+          1.600000023841858,
+          0.32199999690055847
+        ]
+      }
+    }
+  },
+  "extensions_used": [
+    "KHR_materials_emissive_strength"
+  ],
+  "scope": "Bounded standard-library checks of scene, actual transformed vertex bounds, named rigid hierarchy and linear/slerp-sampled authored clips. Not a full glTF conformance certification, continuous collision test or physics validation."
+}

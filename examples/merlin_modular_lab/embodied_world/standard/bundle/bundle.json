@@ -1,0 +1,26 @@
+{
+  "profiles": {
+    "builder": {
+      "path": "profiles/builder.json",
+      "sha256": "9ad4b479599d73ce7dcb1d1f2da3f64911ab70ac8912bacca534427108fd1580",
+      "size_bytes": 1107
+    },
+    "researcher": {
+      "path": "profiles/researcher.json",
+      "sha256": "06723bd8e782ba29aeb9c297a917999226c96139b9833161efb6d5e6899ac37b",
+      "size_bytes": 1148
+    },
+    "verifier": {
+      "path": "profiles/verifier.json",
+      "sha256": "1459a7a7f5cb960c44999dde42d37f21a845b60165b38bd4c23757eac6c0a7d0",
+      "size_bytes": 1138
+    }
+  },
+  "schema": "merlin-profile-bundle/0.1",
+  "shared_base": {
+    "path": "shared/base_model_fixture.json",
+    "sha256": "288a99e86dcb6138052a6478bc3c6be51349b244ccb8a84c2c46347e67d288ee",
+    "size_bytes": 328
+  },
+  "status": "draft_reference"
+}

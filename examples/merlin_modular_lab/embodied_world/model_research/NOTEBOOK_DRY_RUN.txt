@@ -1,0 +1,22 @@
+{
+  "schema": "merlin-archive-preflight/1",
+  "model_id": "deepseek-ai/DeepSeek-V4.1-Flash-1017",
+  "revision": "08c8657f02291e11b6f6b63e0e16014f8e748518",
+  "file_count": 55,
+  "payload_bytes": 510310573012,
+  "payload_gb_decimal": 510.310573012,
+  "largest_file_bytes": 101537926640,
+  "max_total_payload_bytes": 520000000000,
+  "existing_payload_bytes": 0,
+  "remaining_payload_bytes": 510310573012,
+  "filesystem_reported_free_bytes": 5224480768,
+  "provider_drive_quota_bytes": null,
+  "quota_note": "Filesystem free space is not authenticated Google account quota; check Drive storage separately.",
+  "existing_hashes_verified_by_preflight": false,
+  "network_requests": 0,
+  "inference_run": false,
+  "publisher_code_executed": false
+}
+Default dry-run: no authentication, destination creation, or model transfer.
+Conservative local-space gate for a new live transfer: 112,275,344,880 bytes. DriveFUSE is unqualified.
+Dry-run finished. RUN_DOWNLOAD remains False; no Drive authentication or model download was requested.

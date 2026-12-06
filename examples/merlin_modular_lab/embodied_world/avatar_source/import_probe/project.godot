@@ -1,0 +1,8 @@
+; Original bounded import check, not the embodied world project.
+config_version=5
+
+[application]
+config/name="Merlin Avatar Import Check"
+
+[rendering]
+renderer/rendering_method="gl_compatibility"

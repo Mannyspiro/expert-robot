@@ -1,0 +1,65 @@
+{
+  "schema": "merlin-module-concept/0.1",
+  "module_id": "storage-node-six",
+  "version": "0.1",
+  "status": "unbuilt_concept",
+  "content_class": "synthetic",
+  "mechanical": {
+    "unit": "mm",
+    "envelope_xyz": null,
+    "mounting_points": null,
+    "mass_kg": null
+  },
+  "electrical": {
+    "design_intent": "separately_powered_low_voltage_candidate",
+    "connector": null,
+    "nominal_voltage_v": null,
+    "peak_current_a": null,
+    "supply_capacity_w": null,
+    "negotiation": null,
+    "protection_test": null
+  },
+  "data": {
+    "interface_families": ["USB", "Ethernet"],
+    "storage_slots_design": 6,
+    "usb_role_design": "host_to_storage_candidate",
+    "ethernet_role_design": "network_peer_candidate",
+    "selected_versions": null,
+    "measured_payload_bps": null,
+    "physical_connector": null
+  },
+  "thermal": {
+    "ambient_min_c": null,
+    "ambient_max_c": null,
+    "case_limit_c": null,
+    "measured_heat_w": null
+  },
+  "identity_repair": {
+    "serial": null,
+    "replaceable_parts": ["storage_drive", "data_hub", "compute_host", "power_supply"],
+    "service_procedure": null,
+    "power_isolation_procedure": null
+  },
+  "evidence": {
+    "physical_verified": false,
+    "qualified": false,
+    "eligible_for_physical_use": false,
+    "production_enabled": false,
+    "physical_receipt": null,
+    "qualification_receipt": null
+  },
+  "sources": [
+    "https://www.usb.org/compliance",
+    "https://compliance.usb.org/index.asp?UpdateFile=Policies",
+    "https://www.ieee802.org/3/",
+    "https://docs.kernel.org/usb/gadget_configfs.html"
+  ],
+  "acceptance_targets": {
+    "mechanical": "Choose a real envelope and mounting tolerance, then measure every mating point and clearance against that versioned drawing; no dimensions have been selected.",
+    "power": "Declare real supply, hub and device ratings, negotiation and protection; measure simultaneous startup/transfer demand and confirm it stays inside all declared limits. No electrical result exists.",
+    "data": "Select actual USB/Ethernet roles and versions; enumerate all six intended drives and verify exact public-file hashes after simultaneous transfers and controlled restart. No throughput result exists.",
+    "thermal": "Choose component-rated ambient/case limits, measure steady simultaneous-load temperatures at the declared environment, and check every reading against its limit. No thermal result exists.",
+    "repair": "Define a power-isolated service procedure; replace one storage module and restore a public test artifact from an independent copy with the same SHA-256. No hot-unplug result is implied.",
+    "evidence": "Bind every physical measurement and any independent assessment to an exact build manifest, method, equipment and artifact hash; software tests alone never mark this module physically verified or qualified."
+  }
+}

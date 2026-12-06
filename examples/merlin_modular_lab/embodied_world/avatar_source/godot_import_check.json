@@ -1,0 +1,78 @@
+{
+  "animation_player_path": "AnimationPlayer",
+  "checks_passed": true,
+  "controller_tested": false,
+  "engine": {
+    "build": "official",
+    "hash": "ed1daf0bf001b61586d9930840f2f1394092c079",
+    "hex": 263938,
+    "major": 4,
+    "minor": 7,
+    "patch": 2,
+    "status": "stable",
+    "string": "4.7.2-stable (official)",
+    "timestamp": 0
+  },
+  "errors": [],
+  "glb_sha256": "0f5b6dfb04bf4be2eae44794e3ed477152162960e238963c94eb5ee58f42ecc8",
+  "imported_animations": [
+    "Walk",
+    "Wave"
+  ],
+  "imported_pivot_names": [
+    "Pelvis",
+    "Thigh_L",
+    "Shin_L",
+    "Foot_L",
+    "Thigh_R",
+    "Shin_R",
+    "Foot_R",
+    "Torso",
+    "Head",
+    "UpperArm_L",
+    "LowerArm_L",
+    "Hand_L",
+    "UpperArm_R",
+    "LowerArm_R",
+    "Hand_R"
+  ],
+  "mesh_instances": 63,
+  "physics_solver_tested": false,
+  "probe_script_sha256": "4d12017ec1a7531c28cdc21444fb70addc2f1abbfaab614230db8daf742a492f",
+  "sampled_clips": {
+    "Walk": {
+      "changed_pivots": [
+        "Pelvis",
+        "Thigh_L",
+        "Foot_L",
+        "Thigh_R",
+        "Shin_R",
+        "Foot_R",
+        "Torso",
+        "Head",
+        "UpperArm_L",
+        "LowerArm_L",
+        "UpperArm_R"
+      ],
+      "comparison": "Each clip sampled at time zero, then at the stated time",
+      "duration_seconds": 1.0,
+      "imported_track_count": 14,
+      "sampled_at_seconds": 0.25
+    },
+    "Wave": {
+      "changed_pivots": [
+        "Torso",
+        "Head",
+        "UpperArm_R",
+        "LowerArm_R",
+        "Hand_R"
+      ],
+      "comparison": "Each clip sampled at time zero, then at the stated time",
+      "duration_seconds": 2.0,
+      "imported_track_count": 14,
+      "sampled_at_seconds": 0.85
+    }
+  },
+  "schema": "merlin-avatar-godot-import/1",
+  "scope": "Headless GLB import and explicit animation sampling only; no gameplay, collision physics, rendering or player-controller qualification."
+}

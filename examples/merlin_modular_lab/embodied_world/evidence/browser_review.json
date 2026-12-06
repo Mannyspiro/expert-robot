@@ -1,0 +1,10 @@
+{
+ "schema":"merlin-embodied-browser-review/1",
+ "environment":"Managed preview cloud Chrome, 2026-12-05 America/Phoenix",
+ "runtime":"Canvas2D software 3D fallback; WebGL2 was unavailable",
+ "verified":["Original 3D scene and avatar render","W key changes player position at declared speed","Camera overview/follow toggles","Charge control travels to pad and raises stored body energy","Three bots complete survey/build/verify","Solar generation rises after module activation","Pause freezes authoritative simulation","Save and export create a checkpoint","Reload and Restore saved recover time, body state, position and completed project","Model-unavailable result is visible and local world remains usable"],
+ "browser_checkpoint":{"bytes":13709,"sha256":"9c05a2763863b1d54589c2a227e0708abd3f8aa0b06ccda7f954b8cd0a98cd7b","tick":6964,"artifacts":1,"paused":true,"physical_sensor_samples":0,"canonical_forge_import_and_replay":"passed"},
+ "render_cpu_ms":{"active_observed_range":[28.6,37.1],"scope":"rolling in-page CPU timing; descriptive observations, not a controlled frame-rate benchmark","gpu_timing_measured":false},
+ "not_verified":["WebGL2 GPU rendering on this browser","mobile device hardware","successful live text-model proposal","production Forge executor","physical electronics or sensors"],
+ "data_scope":"Synthetic only; no private Drive contents or personal photos in world or model prompts"
+}

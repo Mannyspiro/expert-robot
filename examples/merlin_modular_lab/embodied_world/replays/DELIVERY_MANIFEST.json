@@ -1,0 +1,72 @@
+{
+  "schema": "merlin-replay-delivery/1",
+  "scope": "Original compact replay gallery plus local evidence. Shared core/renderer/assets are hash-referenced by RESOURCE_REPORT.json.",
+  "entry": "index.html",
+  "moduleEntry": "app.mjs",
+  "files": [
+    {
+      "path": "replays/LICENSE",
+      "bytes": 1088,
+      "sha256": "f8566094c3d96b64c4e1671fcd70fca66836e8d7a4543ac878813642c19b9403"
+    },
+    {
+      "path": "replays/README.md",
+      "bytes": 6178,
+      "sha256": "af3e56580025cbc7aec63586d8e717e96f0980961ab2acaaac77afee339a5c84"
+    },
+    {
+      "path": "replays/RESOURCE_REPORT.json",
+      "bytes": 3982,
+      "sha256": "7b3383f31a080b220d55c633eda2f85638db6b2e2cd57e0ffff323e7e1906c08"
+    },
+    {
+      "path": "replays/REVIEW.json",
+      "bytes": 1714,
+      "sha256": "38ba5dfff6a68e44e355222757cb1f6f93d94bf9f5aa63aed3b3cb6f4774e646"
+    },
+    {
+      "path": "replays/TEST_RESULTS.tap",
+      "bytes": 3429,
+      "sha256": "e87766310c9987893f524b5e419343f99f6f0605d5a49f1519a42dc2ba6708d6"
+    },
+    {
+      "path": "replays/app.mjs",
+      "bytes": 17728,
+      "sha256": "61d76481552e4ea3cf563a2ad18d8c08288e6fe947c663f80925fb9d35ded178"
+    },
+    {
+      "path": "replays/episode_results.json",
+      "bytes": 25858,
+      "sha256": "5c481628abfe1cb731bc3ed239961740f74a63b8f870e7caefcedc04b6d06f96"
+    },
+    {
+      "path": "replays/episodes.mjs",
+      "bytes": 3670,
+      "sha256": "e271a6a087069006677be940ee54b371837a3851cae857221c476d26a9cb60fe"
+    },
+    {
+      "path": "replays/index.html",
+      "bytes": 21721,
+      "sha256": "7a2af1599046fcb31debd6ec885f08114baa23eb6d489e9bdc9130f6c34bb49c"
+    },
+    {
+      "path": "replays/measure.mjs",
+      "bytes": 3104,
+      "sha256": "831a503178987a7b251d0f484d8e28d463c9b6b11b98d9022f6fc9173a8ac77b"
+    },
+    {
+      "path": "replays/replay.test.mjs",
+      "bytes": 8802,
+      "sha256": "9247063ffe119dc5a37570766e22debf57d871380f9debe90abda14feb192ea7"
+    },
+    {
+      "path": "replays/runner.mjs",
+      "bytes": 13409,
+      "sha256": "183536500fbd2b024f32eb75e0d7453211f602d1c36cd25154d033a0ba36b3f1"
+    }
+  ],
+  "fileCount": 12,
+  "totalBytesExcludingManifest": 110683,
+  "writeScope": "Only embodied_forge_work/replays/ was created or modified by this replay subtask.",
+  "publication": "Parent owns bundle, Site, exact browser review and persistence."
+}

@@ -1,0 +1,17 @@
+{
+  "schema": "merlin-avatar-recipe/1",
+  "revision": "1.0.0",
+  "identity": "Merlin Scout",
+  "target_height_m": 1.6,
+  "triangle_budget": 20000,
+  "units": {"length": "m", "time": "s", "angles": "rad"},
+  "coordinates": {"blender_up": "+Z", "blender_front": "-Y", "glb_up": "+Y", "glb_front": "+Z", "origin": "Ground between the neutral feet"},
+  "selected_look": "sage_ceramic",
+  "looks": {
+    "deep_metal": {"body_color": [0.025, 0.13, 0.105], "body_metallic": 0.75, "body_roughness": 0.3, "hood_color": [0.018, 0.09, 0.075]},
+    "sage_ceramic": {"body_color": [0.10, 0.34, 0.27], "body_metallic": 0.28, "body_roughness": 0.32, "hood_color": [0.035, 0.19, 0.15]}
+  },
+  "render": {"engine": "CYCLES", "device": "CPU", "threads": 4, "samples": 64, "denoising": false, "width": 640, "height": 640},
+  "animation": {"fps": 24, "walk_frames": 24, "wave_frames": 48, "root_motion": false},
+  "scope": "Original player-avatar geometry and authored kinematic animation. No real-person likeness, feelings, autonomous behavior, physics simulation or hardware functionality is claimed."
+}

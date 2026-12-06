@@ -1,0 +1,37 @@
+{
+  "acceptance_target": "Reject altered checkpoint/base bytes and unsupported qualification claims before activation; retain its own check state.",
+  "availability": "reference_simulation",
+  "capabilities": [
+    "check_artifact_integrity"
+  ],
+  "content_classes": [
+    "synthetic",
+    "public"
+  ],
+  "permissions": {
+    "cross_profile_state_read": false,
+    "hardware_control": false,
+    "network": false,
+    "process_execution": false
+  },
+  "physical_verified": false,
+  "production_enabled": false,
+  "profile_id": "verifier",
+  "qualified": false,
+  "resource_actuals": {
+    "financial_cost": null,
+    "host_power_watts": null,
+    "model_ram_bytes": null,
+    "switch_latency_ms": null
+  },
+  "role": "verifier",
+  "schema": "merlin-profile/0.1",
+  "shared_base": {
+    "path": "shared/base_model_fixture.json",
+    "sha256": "288a99e86dcb6138052a6478bc3c6be51349b244ccb8a84c2c46347e67d288ee",
+    "size_bytes": 328
+  },
+  "state_namespace": "profiles/verifier",
+  "state_schema": "merlin-profile-state/0.1",
+  "useful_task": "Record exact artifact-integrity checks and distinguish simulation from physical evidence."
+}

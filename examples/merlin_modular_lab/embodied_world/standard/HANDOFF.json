@@ -1,0 +1,112 @@
+{
+  "files": [
+    {
+      "bytes": 10691,
+      "path": "DRAFT_SPEC.md",
+      "sha256": "432fa6454b6225a768eba59109abf49d4bd3a86eea3c7fd548f05500446274e8"
+    },
+    {
+      "bytes": 1088,
+      "path": "LICENSE",
+      "sha256": "22b8415e631a073c9f1b3c414545cd16b34ba2adb2c3456b0d8cf9101fc4daab"
+    },
+    {
+      "bytes": 3211,
+      "path": "README.md",
+      "sha256": "c240389e4cac79cc263236145606a602aa82e8fcd42c4626a9dba0a03be56b6a"
+    },
+    {
+      "bytes": 2931,
+      "path": "author_fixtures.py",
+      "sha256": "d654b6d95686d9674398af44dd12d5db3b81baa7bf26eee0e731de095d6b0c46"
+    },
+    {
+      "bytes": 793,
+      "path": "bundle/bundle.json",
+      "sha256": "c8b003265acbff02d36ad8cc61597c4b9775421bed1a0b9b89d89a0582a36e8e"
+    },
+    {
+      "bytes": 1107,
+      "path": "bundle/profiles/builder.json",
+      "sha256": "9ad4b479599d73ce7dcb1d1f2da3f64911ab70ac8912bacca534427108fd1580"
+    },
+    {
+      "bytes": 1148,
+      "path": "bundle/profiles/researcher.json",
+      "sha256": "06723bd8e782ba29aeb9c297a917999226c96139b9833161efb6d5e6899ac37b"
+    },
+    {
+      "bytes": 1138,
+      "path": "bundle/profiles/verifier.json",
+      "sha256": "1459a7a7f5cb960c44999dde42d37f21a845b60165b38bd4c23757eac6c0a7d0"
+    },
+    {
+      "bytes": 328,
+      "path": "bundle/shared/base_model_fixture.json",
+      "sha256": "288a99e86dcb6138052a6478bc3c6be51349b244ccb8a84c2c46347e67d288ee"
+    },
+    {
+      "bytes": 1793,
+      "path": "demo_evidence.json",
+      "sha256": "8433ce73ae59531a690f05b394385b4691649b2dd7b49b7cfcea8d272d8ff665"
+    },
+    {
+      "bytes": 4106,
+      "path": "demo_state.json",
+      "sha256": "c8746e974adc4c40b151f816a7a0dc9af4519f22c385359ce3cccbb91906a968"
+    },
+    {
+      "bytes": 3461,
+      "path": "evidence.schema.json",
+      "sha256": "80dba616d8a4e746e52b5160fb4d54f1c9013a6aa871ff78521d0d132784fb48"
+    },
+    {
+      "bytes": 37126,
+      "path": "profile_handoff.py",
+      "sha256": "799a2bd959fd0377b764a0a4d7c06197f7092251defe4be3b6aae6101ea534de"
+    },
+    {
+      "bytes": 6877,
+      "path": "run_demo.py",
+      "sha256": "064856c7b2c78a1bfef2d5a7f731504a8c7c2fb62921484154f751c3582857c2"
+    },
+    {
+      "bytes": 2857,
+      "path": "storage_node_module.json",
+      "sha256": "6d116f0b2d03ee46ebbca14761764ae13d6f9491c9d983cdb74e677937108e3e"
+    },
+    {
+      "bytes": 15182,
+      "path": "test_profile_handoff.py",
+      "sha256": "86ccfe0869db2d4b2c8737b9eaf93bbb722f58b4ff475396da505eaadae8a5aa"
+    },
+    {
+      "bytes": 3439,
+      "path": "test_results.txt",
+      "sha256": "3228a237f77890651f4902a426b55f2726a7f8e644e239cf1716c43173303405"
+    },
+    {
+      "bytes": 1612,
+      "path": "verification.json",
+      "sha256": "da2bcd5ed251a4e197cf3bfcd541d0f9d49e0b0f89baa08396e2d7ccc5908012"
+    },
+    {
+      "bytes": 2935,
+      "path": "verify.py",
+      "sha256": "6023df295d057b71ddbc93f1335da0c10b04ba6f10b8ccc7bd2deaeb512fcf09"
+    }
+  ],
+  "independent_review": {
+    "basis": "peer reviewer report; separate from the 20-case saved suite",
+    "reported_boundary_probes_passed": 8,
+    "scope": "before/after control commit at freeze, checkpoint publication, verification and activation"
+  },
+  "payload_bytes_excluding_manifest": 101823,
+  "payload_file_count_excluding_manifest": 19,
+  "physical_tests_run": 0,
+  "production_enabled": false,
+  "qualified": false,
+  "schema": "merlin-modular-draft-handoff/0.1",
+  "scope": "original draft; software tests and synthetic profile handoff only",
+  "tests_passed": 20
+}

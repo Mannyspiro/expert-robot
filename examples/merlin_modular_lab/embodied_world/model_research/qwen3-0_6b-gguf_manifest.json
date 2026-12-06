@@ -1,0 +1,60 @@
+{
+  "schema": "merlin-public-model-manifest/1",
+  "model_id": "Qwen/Qwen3-0.6B-GGUF",
+  "revision": "23749fefcc72300e3a2ad315e1317431b06b590a",
+  "model_card_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/README.md",
+  "license_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/blob/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE",
+  "metadata_source_url": "https://huggingface.co/api/models/Qwen/Qwen3-0.6B-GGUF?blobs=true",
+  "metadata_sha256": "8eb8f069205c507cdc353c2250e18cb0078940b21d73824402160382e9796020",
+  "license_identifier": "apache-2.0",
+  "gated": false,
+  "private": false,
+  "library_name": null,
+  "pipeline_tag": "text-generation",
+  "last_modified": "2025-05-09T07:15:43.000Z",
+  "weights_total_bytes": 639446688,
+  "weight_file_count": 1,
+  "all_files": [
+    {
+      "path": ".gitattributes",
+      "size_bytes": 1808,
+      "sha256": null,
+      "git_blob_sha1": "e1d1e4f56dfb09e2f8179b74589e7533dff34072",
+      "resolve_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/.gitattributes"
+    },
+    {
+      "path": "LICENSE",
+      "size_bytes": 11544,
+      "sha256": null,
+      "git_blob_sha1": "6f9739bb281a3d2ade8fb5f6dd6dde597a739c80",
+      "resolve_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/LICENSE"
+    },
+    {
+      "path": "Qwen3-0.6B-Q8_0.gguf",
+      "size_bytes": 639446688,
+      "sha256": "9465e63a22add5354d9bb4b99e90117043c7124007664907259bd16d043bb031",
+      "git_blob_sha1": "11bf194c8059f3b03e4454376ac67813a1e0eb52",
+      "resolve_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/Qwen3-0.6B-Q8_0.gguf"
+    },
+    {
+      "path": "README.md",
+      "size_bytes": 6236,
+      "sha256": null,
+      "git_blob_sha1": "249fd4077b71e5870ffd09f9627982065925ceef",
+      "resolve_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/README.md"
+    },
+    {
+      "path": "params",
+      "size_bytes": 270,
+      "sha256": null,
+      "git_blob_sha1": "b79a3bdde8373ca566bd404904abbd5270d7825d",
+      "resolve_url": "https://huggingface.co/Qwen/Qwen3-0.6B-GGUF/resolve/23749fefcc72300e3a2ad315e1317431b06b590a/params"
+    }
+  ],
+  "weights_downloaded": true,
+  "executed": false,
+  "drive_uploaded": false,
+  "transfer_receipt": "pilot_transfer_receipt.json",
+  "local_artifact": "qwen3_0_6b_q8/Qwen3-0.6B-Q8_0.gguf",
+  "role": "transfer and integration pilot; not frontier selection"
+}
